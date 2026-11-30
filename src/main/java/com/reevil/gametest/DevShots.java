@@ -47,10 +47,11 @@ public final class DevShots {
         if (phase == 0) {          // spawn + start the move
             server.execute(() -> {
                 ServerPlayer p = server.getPlayerList().getPlayers().get(0);
-                p.setGameMode(GameType.CREATIVE); p.setInvulnerable(true);
+                p.setGameMode(GameType.SPECTATOR); p.setInvulnerable(true);   // free camera: floats above terrain
                 var type = BuiltInRegistries.ENTITY_TYPE.get(new ResourceLocation(ReEvilMod.MODID, j[0]));
                 Entity en = type.create(p.serverLevel());
-                double d = Math.max(4.5, en.getBbHeight() * 1.5 + 2);
+                double d = Math.min(24, Math.max(2.5, Math.max(en.getBbHeight(), en.getBbWidth()) * 2.3 + 1.5));   // frame small and huge creatures alike
+                if (en instanceof BioMonster sb && sb.canonSize() != null) d = Math.min(24, d * Math.max(1f, Math.max(sb.canonSize()[2], sb.canonSize()[3])));   // the model renders larger than its hitbox
                 var lv = p.serverLevel();
                 lv.getEntitiesOfClass(BioMonster.class, p.getBoundingBox().inflate(96)).forEach(Entity::discard);   // natural spawns / earlier jobs
                 double x = Math.floor(p.getX()) + 0.5, z = Math.floor(p.getZ()) + 0.5;
@@ -63,7 +64,8 @@ public final class DevShots {
                     b.addTag("reevil_iso");
                 }
                 lv.addFreshEntity(en);
-                p.teleportTo(lv, x, y, z, 0f, (float) Math.toDegrees(Math.atan2(-(ey + en.getBbHeight() * 0.5 - (y + 1.62)), d)));
+                double cy = Math.max(y, ey) + 1.62 + en.getBbHeight() * 0.35;   // look over the dunes
+                p.teleportTo(lv, x, cy - 1.62, z, 0f, (float) Math.toDegrees(Math.atan2(-(ey + en.getBbHeight() * 0.5 - cy), d)));
                 if (j.length > 5 && en instanceof BioMonster b) b.setHealth(b.getMaxHealth() * Float.parseFloat(j[5]));   // optional 6th column: health fraction (passives such as mutations then trigger on the real tick)
                 cur = en;
                 int mv = Integer.parseInt(j[3]);
