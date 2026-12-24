@@ -21,5 +21,10 @@ public final class ClientEvents {
     }
     @SubscribeEvent
     public static void reload(RegisterClientReloadListenersEvent e) { e.registerReloadListener((ResourceManagerReloadListener) rm -> CreatureLook.clearMaterials()); }
+    @SubscribeEvent
+    public static void particles(net.minecraftforge.client.event.RegisterParticleProvidersEvent e) {
+        e.registerSpriteSet(com.reevil.registry.ModParticles.BLOOD.get(), sprites -> { BloodParticle.sprites = sprites; return (type, level, x, y, z, vx, vy, vz) -> com.reevil.ReConfig.BLOOD.get() && BloodParticle.room() ? new BloodParticle(level, x, y, z, vx, vy, vz, 0x8a0a0a) : null; });
+        com.reevil.entity.BioMonster.fx = new ClientFx();
+    }
     private ClientEvents() {}
 }

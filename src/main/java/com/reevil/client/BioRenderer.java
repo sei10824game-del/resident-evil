@@ -23,12 +23,14 @@ public class BioRenderer<T extends BioMonster, M extends BioModel<T>> extends Mo
     public void render(T e, float yaw, float partial, com.mojang.blaze3d.vertex.PoseStack ps, net.minecraft.client.renderer.MultiBufferSource buf, int light) {
         float[] sz = e.canonSize();
         look.lodFor(Math.sqrt(entityRenderDispatcher.distanceToSqr(e)), sz == null ? 1f : Math.max(sz[2], sz[3]));
-        model.bodyState = bodyState(e, partial);
-        if (sz == null) { super.render(e, yaw, partial, ps, buf, light); return; }
+        model.bodyState = bodyState(e, partial); model.flash = e.hurtTime > 5 || e.deathTime > 0 && e.deathTime < 4;
+        model.hurt = 1f - net.minecraft.util.Mth.clamp(e.getHealth() / Math.max(1f, e.getMaxHealth()), 0f, 1f); model.tall = e.getBbHeight();
+        org.joml.Matrix4f entry = new org.joml.Matrix4f(ps.last().pose());
         ps.pushPose();
-        ps.scale(sz[2], sz[3], sz[2]);
+        if (sz != null) ps.scale(sz[2], sz[3], sz[2]);
         super.render(e, yaw, partial, ps, buf, light);
         ps.popPose();
+        if (!e.isInvisible() && model.motion() != null) model.motion().trails(e, look, entry, model.drawn, e.getPosition(partial), buf, com.reevil.ReConfig.TRAILS.get());
     }
 
     private float bodyState(T e, float partial) {

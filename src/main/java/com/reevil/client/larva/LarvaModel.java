@@ -70,7 +70,7 @@ public class LarvaModel extends BioModel<LarvaEntity> {
     @Override
     protected void extraAnim(LarvaEntity e, float ls, float amt, float age, float yaw, float pitch) {
         if (e.deathTime <= 0) return;
-        float d = Mth.clamp(e.deathTime / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
+        float d = Mth.clamp((e.deathTime + age - e.tickCount) / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
         for (int i = 0; i < 6; i++) { String n = i == 0 ? "head" : "s" + i; bone(n).zRot += s * 0.4f * (i % 2 == 0 ? 1 : -1); }
         bone("head").zRot += s * 1.0f; bone("head").y += s * 2f;
     }

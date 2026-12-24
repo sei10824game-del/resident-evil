@@ -108,7 +108,7 @@ public class NemesisModel extends BioModel<NemesisEntity> {
     @Override
     protected void extraAnim(NemesisEntity e, float ls, float amt, float age, float yaw, float pitch) {
         if (e.deathTime <= 0) return;
-        float d = Mth.clamp(e.deathTime / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
+        float d = Mth.clamp((e.deathTime + age - e.tickCount) / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
         bone("base").xRot += s * 1.0f; bone("base").y += s * 12f;
         bone("thighL").xRot += -s * 1.3f; bone("thighR").xRot += -s * 0.9f; bone("shinL").xRot += s * 1.5f; bone("shinR").xRot += s * 1.2f;
         bone("head").xRot += s * 0.8f; bone("armL").xRot += s * 0.5f; bone("armR").xRot += s * 0.4f;

@@ -61,6 +61,18 @@ public final class CreatureLook {
         return true;
     }
 
+    public int tipCount() { return rig.tips().size(); }
+    public float tipStrength(int i) { return rig.tips().get(i).strength; }
+
+    /** both ends {ax, ay, az, bx, by, bz} of every trail edge under the pose the model was last drawn with; NaN = part not shown */
+    public void tips(org.joml.Matrix4f pose, float[] out) {
+        org.joml.Matrix4f[] m = SkinMesh.globals(rig, pose); rig.hidden(hidden); org.joml.Vector3f v = new org.joml.Vector3f(); int k = 0;
+        for (Rig.Tip t : rig.tips()) for (int e = 0; e < 2; e++) {
+            float[] p = e == 0 ? t.a : t.b; m[t.bone].transformPosition(v.set(p[0] / 16, p[1] / 16, p[2] / 16));
+            out[k++] = hidden[t.bone] ? Float.NaN : v.x; out[k++] = v.y; out[k++] = v.z;
+        }
+    }
+
     /** distance (blocks) -> level of detail, relative to how coarse this body is */
     public void lodFor(double distance, float scale) {
         double d = distance / (ReConfig.DETAIL.get() * Noise.clamp(voxel * scale / 0.75f, 0.7f, 5f));

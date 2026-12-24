@@ -36,7 +36,13 @@ public abstract class BioMonster extends Monster {
     private static final EntityDataAccessor<Integer> DATA_FORM = SynchedEntityData.defineId(BioMonster.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_MUT = SynchedEntityData.defineId(BioMonster.class, EntityDataSerializers.INT);
     /** how long a body stays before it is gone (it dissolves during the last second) */
-    public static final int CORPSE_TICKS = 20;
+    public static final int CORPSE_TICKS = 70;
+    /** client only: animation memory (com.reevil.client.Motion), when and from which side (degrees, 0 = front) the last hit came */
+    public Object motion; public int flinchAt = -100; public float flinchYaw;
+    /** client effects, set by the client setup; stays null on a dedicated server */
+    public interface Fx { void tick(BioMonster e); void hurt(BioMonster e, DamageSource src); void impact(BioMonster e); }
+    public static Fx fx;
+    private static final byte IMPACT_EVENT = 100;
     private int persistentStage, chrysalisTicks;
     /** next tick at which parry/dodge may trigger again */
     public int canonCd;
@@ -154,6 +160,23 @@ public abstract class BioMonster extends Monster {
     }
 
     @Override
+    public void handleDamageEvent(DamageSource src) {
+        super.handleDamageEvent(src);
+        Vec3 p = src.getSourcePosition(); flinchAt = tickCount;
+        flinchYaw = p == null ? 0f : net.minecraft.util.Mth.wrapDegrees((float) (Math.toDegrees(Math.atan2(p.z - getZ(), p.x - getX())) - 90.0) - yBodyRot);
+        if (fx != null) fx.hurt(this, src);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) { if (id == IMPACT_EVENT) { if (fx != null) fx.impact(this); } else super.handleEntityEvent(id); }
+
+    /** bodies stay for a while and then dissolve; nothing can be hit "through" them meanwhile */
+    @Override
+    protected void tickDeath() { if (++deathTime >= CORPSE_TICKS && !level().isClientSide && !isRemoved()) remove(RemovalReason.KILLED); }
+    @Override
+    public boolean isPickable() { return super.isPickable() && !isDeadOrDying(); }
+
+    @Override
     public void die(DamageSource src) {
         super.die(src);
         if (!level().isClientSide) CanonMoves.death(this);
@@ -163,7 +186,7 @@ public abstract class BioMonster extends Monster {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level().isClientSide) return;
+        if (level().isClientSide) { if (fx != null) fx.tick(this); return; }
         CanonMoves.passives(this);
         if (tickCount % 8 == 0 && !isMoving() && com.reevil.ReConfig.RETARGET.get()) retarget();
         if (isAlive() && !isMoving() && random.nextInt(getTarget() != null ? 180 : 320) == 0) playVoice("ambient", getTarget() != null ? 1.0f : 0.7f);
@@ -184,7 +207,7 @@ public abstract class BioMonster extends Monster {
         AttackMove run = current;
         if (run.id >= 40) CanonMoves.tick(this, run, t, target); else onMoveTick(run, t, target);
         for (int i = 0; i < run.hitTicks.length && current == run; i++) {
-            if (run.hitTicks[i] == t) { if (run.id >= 40) CanonMoves.hit(this, run, i, target); else onMoveHit(run, i, target); }
+            if (run.hitTicks[i] == t) { level().broadcastEntityEvent(this, IMPACT_EVENT); if (run.id >= 40) CanonMoves.hit(this, run, i, target); else onMoveHit(run, i, target); }
         }
         if (current != run) return; // the move cancelled itself (death, mutation, suicide)
         if (t >= current.duration) endMove();
@@ -247,6 +270,8 @@ public abstract class BioMonster extends Monster {
     protected boolean strike(LivingEntity target, float dmg, double kb) {
         boolean ok = target.hurt(damageSources().mobAttack(this), dmg * (float) (double) com.reevil.ReConfig.DAMAGE_SCALE.get());
         if (ok) level().playSound(null, target.getX(), target.getY(), target.getZ(), ModSounds.IMPACT.get(), getSoundSource(), 0.6f + Math.min(0.8f, dmg / 20f), 1.15f - Math.min(0.5f, dmg / 40f));
+        if (ok && level() instanceof net.minecraft.server.level.ServerLevel sl && !(target instanceof BioMonster))   // creatures bleed by themselves (Fx.hurt)
+            for (int i = 0; i < 9; i++) sl.sendParticles(com.reevil.registry.ModParticles.BLOOD.get(), target.getX(), target.getY(0.65), target.getZ(), 0, (target.getX() - getX()) * 0.05 + random.nextGaussian() * 0.09, 0.05 + random.nextDouble() * 0.18, (target.getZ() - getZ()) * 0.05 + random.nextGaussian() * 0.09, 1);
         if (ok && kb > 0) {
             Vec3 d = target.position().subtract(position()).multiply(1, 0, 1).normalize().scale(kb);
             target.push(d.x, 0.15 + kb * 0.2, d.z);

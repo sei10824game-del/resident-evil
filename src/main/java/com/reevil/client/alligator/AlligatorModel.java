@@ -89,7 +89,7 @@ public class AlligatorModel extends BioModel<AlligatorEntity> {
     @Override
     protected void extraAnim(AlligatorEntity e, float ls, float amt, float age, float yaw, float pitch) {
         if (e.deathTime <= 0) return;
-        float d = Mth.clamp(e.deathTime / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
+        float d = Mth.clamp((e.deathTime + age - e.tickCount) / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
         bone("body").zRot += s * Mth.PI; bone("body").y += s * 5f;
         bone("jaw").xRot += s * 0.8f;
         for (String n : new String[]{"L", "R"}) { bone("fl" + n).zRot += s * 1.0f; bone("hl" + n).zRot += s * 1.0f; }

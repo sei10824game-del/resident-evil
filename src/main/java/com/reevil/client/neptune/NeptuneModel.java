@@ -117,7 +117,7 @@ public class NeptuneModel extends BioModel<NeptuneEntity> {
     @Override
     protected void extraAnim(NeptuneEntity e, float ls, float amt, float age, float yaw, float pitch) {
         if (e.deathTime <= 0) return;
-        float d = Mth.clamp(e.deathTime / 20f, 0f, 1f);
+        float d = Mth.clamp((e.deathTime + age - e.tickCount) / 20f, 0f, 1f);
         float s = d * d * (3 - 2 * d);
         bone("body").zRot = s * 3.14159f;
         bone("body").xRot += s * 0.25f;

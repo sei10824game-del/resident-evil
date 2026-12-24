@@ -183,7 +183,7 @@ public final class Rig {
         else if (min > 0.05f && min <= 2.6f && min <= 0.45f * mid && FINLIKE.matcher(b.name).matches()) b.kind = Kind.FIN;
         else if (POINTED.matcher(b.name).matches() && !MACHINE.matcher(b.name).matches() && lopsided && mid <= 3.1f && max >= 1.5f * mid && min > 0.2f) { b.kind = Kind.TUBE; b.r = 0.1f; }
         else if (min > 0.2f && mid <= 1.35f && max >= 2.5f) { b.kind = Kind.TUBE; b.r = 1f; }
-        else if (min <= 1.3f) b.kind = Kind.BOX;
+        else if (min <= 1.3f) { b.kind = min > 0.45f && !MACHINE.matcher(b.name).matches() ? Kind.BEVEL : Kind.BOX; b.r = min * 0.40f; }   // paws, toes, teeth, plates: soft edges
         else if (MACHINE.matcher(b.name).matches()) { b.kind = Kind.BEVEL; b.r = Math.min(0.9f, min * 0.16f); }
         else {
             b.kind = Kind.ORGANIC;
@@ -314,6 +314,30 @@ public final class Rig {
         for (int i = 0; i < boxes.size(); i++) for (int a = 0; a < 3; a++) {
             Box b = boxes.get(i); b.c[a] += (ext[i][a * 2 + 1] - ext[i][a * 2]) / 2; b.h[a] += (ext[i][a * 2 + 1] + ext[i][a * 2]) / 2;
         }
+    }
+
+    /** the edges that leave a motion trail when they swing: claws, blades, fists, tail and tentacle ends */
+    static final class Tip { int bone; final float[] a = new float[3], b = new float[3]; float strength; }
+    private List<Tip> tips;
+    List<Tip> tips() {
+        if (tips != null) return tips;
+        List<Tip> l = new ArrayList<>(); Pattern weapon = Pattern.compile("(?i).*(axe|saw|blade|sword|hammer|scythe|sickle|shovel|halberd|club|knife|pitch|staff|claw|talon|stinger).*"), rope = Pattern.compile("(?i).*(tail|whip|tent|tongue|uro).*"), hand = Pattern.compile("(?i).*(hand|fist|paw).*");
+        for (int pass = 0; pass < 2; pass++) for (int i = 0; i < n && l.size() < 14; i++) {
+            String path = paths.get(i), q = path.substring(path.lastIndexOf('/') + 1); boolean w = weapon.matcher(q).matches(), r = rope.matcher(q).matches(), h = hand.matcher(q).matches();
+            if (pass == 0 ? !w && !r : !h) continue;
+            boolean covered = false; for (Tip t : l) covered |= paths.get(t.bone).startsWith(path + "/") || paths.get(t.bone).equals(path);
+            if (r) for (Box b : boxes) covered |= paths.get(b.bone).startsWith(path + "/");
+            if (covered) continue;
+            Box big = null; for (Box b : boxes) if (b.bone == i && (big == null || b.size(b.longAxis) > big.size(big.longAxis))) big = b;
+            if (big == null) continue;
+            for (Box b : boxes) {
+                if (b.bone != i || b != big && !(q.toLowerCase().contains("claw") && b.size(b.longAxis) > 0.6f * big.size(big.longAxis))) continue;
+                Tip t = new Tip(); t.bone = i; t.strength = w ? 1 : r ? 0.7f : 0.45f; int a = b.longAxis; float len = b.size(a);
+                for (int c = 0; c < 3; c++) t.a[c] = t.b[c] = (b.lo[c] + b.hi[c]) / 2;
+                t.b[a] = b.farEnd > 0 ? b.hi[a] : b.lo[a]; t.a[a] = t.b[a] - b.farEnd * len * (w ? 0.65f : 0.5f); if (l.size() < 14) l.add(t);
+            }
+        }
+        return tips = l;
     }
 
     /** collects x,y,z (pixels), u,v, normal */

@@ -40,13 +40,13 @@ public final class MaterialBaker {
     }
 
     /** one painted face of a box: denoised texels {r, g, b, alpha} and which of them glow */
-    private static final class Grid { int x0, y0, w, h; float[][] tx; boolean[] glow; boolean empty; }
+    private static final class Grid { int x0, y0, w, h; float[][] tx; boolean[] glow; boolean empty; float[][] eye; /* per glowing texel: centre and half size of its patch */ }
 
-    private final Rig rig; private final int[] src; private final int w, h; private final Grid[][] grids; private final int[] mat; private final boolean[] headBox; private final FacePainter painter; private final boolean calm;
+    private final Rig rig; private final int[] src; private final int w, h; private final Grid[][] grids; private final int[] mat; private final boolean[] headBox; private final FacePainter painter; private final boolean calm, slit;
     private final float[] out = new float[8], cell = new float[3], res = new float[7], mix = new float[7], face = new float[6];
 
     private MaterialBaker(Rig rig, String creature, int[] src, int w, int h) {
-        this.rig = rig; this.src = src; this.w = w; this.h = h; int n = rig.boxes.size(); grids = new Grid[n][6]; mat = new int[n]; headBox = new boolean[n];
+        slit = creature.matches(".*(hunter|yawn|alligator|neptune|cerberus|lycan|napad|colmillos|adjule).*"); this.rig = rig; this.src = src; this.w = w; this.h = h; int n = rig.boxes.size(); grids = new Grid[n][6]; mat = new int[n]; headBox = new boolean[n];
         for (int i = 0; i < n; i++) { String q = rig.boxes.get(i).name; mat[i] = rig.boxes.get(i).shell != null && !q.toLowerCase().matches(".*(cap|mask|hood|band).*") ? HAIR : material(creature, q); headBox[i] = Rig.HEAD.matcher(q).matches(); rig.boxes.get(i).index = i; }
         FacePainter.Style st = rig.skull == null || rig.skull.faces[4] == null || Math.abs(rig.skull.faces[4].uc[0]) < 1e-7f ? null : FacePainter.style(creature, rig.jaw);
         painter = st == null ? null : new FacePainter(rig, st, src, w, h); calm = painter != null && painter.clean;
@@ -112,7 +112,7 @@ public final class MaterialBaker {
 
     /** o: r g b height gloss glow alpha of one box at a local point; fi = the face to use, -1 = blend the faces by the normal */
     private void part(Rig.Box b, int fi, float x, float y, float z, float nx, float ny, float nz, float px, float py, float pz, float[] o) {
-        int id = b.index, k = mat[id]; boolean head = headBox[id]; float r = 0, g = 0, bl = 0, al = 0, lit = 0, sum = 0; float warp = k == METAL ? 0.15f : head ? 0.28f : 0.55f;
+        int id = b.index, k = mat[id]; boolean head = headBox[id]; float r = 0, g = 0, bl = 0, al = 0, lit = 0, dark = 0, sum = 0; float warp = k == METAL ? 0.15f : head ? 0.28f : 0.55f;
         float du = warp * 1.25f * Noise.n3(px * 0.9f + 3, py * 0.9f, pz * 0.9f + 9) + warp * 0.5f * Noise.n3(px * 2.3f, py * 2.3f + 5, pz * 2.3f), dv = warp * 1.25f * Noise.n3(px * 0.9f + 31, py * 0.9f + 17, pz * 0.9f) + warp * 0.5f * Noise.n3(px * 2.3f + 41, py * 2.3f, pz * 2.3f + 3);
         for (int a = 0; a < 3; a++) {
             float na = a == 0 ? nx : a == 1 ? ny : nz, wt; int f = a * 2 + (na > 0 ? 1 : 0);
@@ -124,10 +124,13 @@ public final class MaterialBaker {
             for (int i = 0; i < 4; i++) { float[] e = t.tx[(i < 2 ? ya : yb) + ((i & 1) == 0 ? xa : xb)]; float we = ((i & 1) == 0 ? 1 - tu : tu) * (i < 2 ? 1 - tv : tv) ; rr += e[0] * we; gg += e[1] * we; bb += e[2] * we; ws += we; }
             int cx = clampi(Math.round(su), t.w), cy = clampi(Math.round(sv), t.h);
             r += rr / ws * wt; g += gg / ws * wt; bl += bb / ws * wt; al += (t.tx[cy * t.w + cx][3] > 100 ? 1 : 0) * wt; sum += wt;
-            if (t.glow[cy * t.w + cx]) { float ox = cx - su, oy = cy - sv; lit += wt * (1.25f - (ox * ox + oy * oy) * 1.6f); }
+            if (t.glow[cy * t.w + cx]) {   // the glowing patch becomes one round eye with a pupil in a dark socket
+                float[] e = t.eye[cy * t.w + cx]; float ex = (su - du * 0.8f - e[0]) / e[2], ey = (sv - dv * 0.8f - e[1]) / e[3], d = (float) Math.sqrt(ex * ex + ey * ey), pupil = Noise.smooth(0.34f, 0.18f, (float) Math.sqrt(ex * ex * (slit ? 5 : 1) + ey * ey * (slit ? 0.35f : 1)));
+                lit += wt * Noise.smooth(1.0f, 0.82f, d) * (1.25f - 0.5f * d * d); dark += wt * Math.max(Noise.smooth(0.80f, 1.0f, d) * 0.75f, pupil);
+            }
         }
         if (sum <= 0) { sum = 1; al = 1; }
-        r /= sum; g /= sum; bl /= sum; lit /= sum;
+        r /= sum; g /= sum; bl /= sum; lit /= sum; dark /= sum;
         // what is this point made of
         float mx = Math.max(r, Math.max(g, bl)), mn = Math.min(r, Math.min(g, bl)), sat = mx < 1 ? 0 : (mx - mn) / mx, raw = r > 48 ? Noise.smooth(1.7f, 2.5f, r / (Math.max(g, bl) + 1)) : 0;
         if (k == METAL && sat > 0.3f && r > bl * 1.35f && r > g) k = 20;                 // wooden shafts and grips
@@ -144,8 +147,8 @@ public final class MaterialBaker {
         r *= out[1] * grime; g *= out[2] * grime; bl *= out[3] * grime;
         float lum = 0.3f * r + 0.59f * g + 0.11f * bl, keep = raw > 0.5f ? 1f : 0.9f;   // slightly less candy-coloured
         r = lum + (r - lum) * keep; g = lum + (g - lum) * keep; bl = lum + (bl - lum) * keep;
-        if (lit > 0) { r = Math.min(255, r * lit * 1.1f + 16); g *= lit; bl *= lit; out[0] = 0; out[4] = 0.9f; }
-        o[0] = r; o[1] = g; o[2] = bl; o[3] = out[0]; o[4] = out[4]; o[5] = lit > 0 ? 0.82f : 0; o[6] = fi < 0 ? 1 : al / sum;
+        if (lit > 0 || dark > 0) { float m = Math.max(lit, 1 - dark); r = Math.min(255, r * m * 1.1f + 16 * lit); g *= m; bl *= m; r *= 1 - dark * 0.9f; g *= 1 - dark * 0.9f; bl *= 1 - dark * 0.9f; out[0] = lit * 0.3f; out[4] = 0.95f; lit *= 1 - dark; }
+        o[0] = r; o[1] = g; o[2] = bl; o[3] = out[0]; o[4] = out[4]; o[5] = Math.min(0.82f, lit); o[6] = fi < 0 ? 1 : al / sum;
         if (painter != null && b == rig.skull && nz < -0.05f) {
             float f = Noise.smooth(-0.12f, -0.42f, nz) * Noise.smooth(1.02f, 0.9f, (y - b.c[1]) / b.h[1]); if (f <= 0) return;
             painter.at(x, y, z, face); for (int i = 0; i < 6; i++) o[i] = Noise.lerp(o[i], face[i], f);
@@ -175,6 +178,12 @@ public final class MaterialBaker {
             for (int a = 0; a < 3; a++) t.tx[i][a] = t.tx[best][a];
         }
         if (lit > (eye ? 64 : 8) || !eye && lit > t.w * t.h / 5 || painter != null && !eye) java.util.Arrays.fill(t.glow, false);   // a red mask is not an eye
+        t.eye = new float[t.glow.length][]; int[] stack = new int[t.glow.length];
+        for (int i = 0; i < t.glow.length; i++) if (t.glow[i] && t.eye[i] == null) {
+            float[] e = new float[4]; int n = 0, x0 = 99999, x1 = -1, y0 = 99999, y1 = -1; stack[n++] = i; t.eye[i] = e;
+            while (n > 0) { int q = stack[--n], x = q % t.w, y = q / t.w; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); for (int d = 0; d < 4; d++) { int nx = x + (d == 0 ? 1 : d == 1 ? -1 : 0), ny = y + (d == 2 ? 1 : d == 3 ? -1 : 0), o = ny * t.w + nx; if (nx >= 0 && ny >= 0 && nx < t.w && ny < t.h && t.glow[o] && t.eye[o] == null) { t.eye[o] = e; stack[n++] = o; } } }
+            e[0] = (x0 + x1) / 2f; e[1] = (y0 + y1) / 2f; e[2] = (x1 - x0 + 1) / 2f; e[3] = (y1 - y0 + 1) / 2f;
+        }
         return t;
     }
 

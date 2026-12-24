@@ -68,7 +68,7 @@ public class BrainSuckerModel extends BioModel<BrainSuckerEntity> {
     @Override
     protected void extraAnim(BrainSuckerEntity e, float ls, float amt, float age, float yaw, float pitch) {
         if (e.deathTime <= 0) return;
-        float d = Mth.clamp(e.deathTime / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
+        float d = Mth.clamp((e.deathTime + age - e.tickCount) / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
         bone("body").zRot += s * 2.8f; bone("body").y += s * 6f;
         for (String n : new String[]{"L", "R"}) { float sg = n.equals("L") ? 1 : -1; bone("wing" + n).zRot += sg * s; bone("wingOut" + n).zRot += sg * s * 0.6f; }
     }

@@ -30,7 +30,7 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = ReEvilMod.MODID, value = Dist.CLIENT)
 public final class DevShots {
     private static List<String[]> jobs;
-    private static int idx, wait, phase, tries;
+    private static int idx, wait, phase, tries, frame, left;
     private static Entity cur;
 
     @SubscribeEvent
@@ -75,16 +75,19 @@ public final class DevShots {
             if (com.reevil.client.organic.CreatureLook.busy()) return;
             int mv = Integer.parseInt(j[3]);
             server.execute(() -> { if (mv > 0 && cur instanceof BioMonster b) for (AttackMove m : b.allMoves()) if (m.id == mv) { b.startMove(m); break; } });
-            phase = 2; wait = 3;
+            // optional 7th column: "hurt" / "die" = struck from the front, photographed <clipPercent> ticks later; "burst" = a picture every 2nd tick for <clipPercent> ticks
+            String act = j.length > 6 ? j[6] : "";
+            if (act.equals("hurt") || act.equals("die")) server.execute(() -> { ServerPlayer p = server.getPlayerList().getPlayers().get(0); cur.hurt(p.damageSources().playerAttack(p), act.equals("die") ? 1e6f : 1f); });
+            frame = 0; left = act.isEmpty() ? 0 : Integer.parseInt(j[4]); phase = 2; wait = act.isEmpty() ? 3 : act.equals("burst") ? 1 : left;
         } else if (phase == 2) {   // let the move run to the requested point, then capture
             if (com.reevil.client.organic.CreatureLook.busy() && tries++ < 3) { phase = 1; wait = 20; return; }   // the move showed new parts
-            int pct = Integer.parseInt(j[4]);
+            int pct = left > 0 ? 0 : Integer.parseInt(j[4]);
             if (cur instanceof BioMonster b && b.isMoving() && b.getMoveDuration() > 0 && b.getMoveTick() * 100 < pct * b.getMoveDuration()) return;
-            phase = 3;
+            boolean burst = j.length > 6 && j[6].equals("burst") && (left -= 2) > 0; if (!burst) phase = 3;
             File dir = new File(System.getProperty("reevil.shotdir", "shots")); dir.mkdirs();
-            String name = j[0] + "_m" + j[3] + "_u" + j[1] + "_f" + j[2] + (j.length > 5 ? "_h" + j[5] : "") + ".png";
+            String name = j[0] + "_m" + j[3] + "_u" + j[1] + "_f" + j[2] + (j.length > 5 ? "_h" + j[5] : "") + (j.length > 6 ? "_" + j[6] + (j[6].equals("burst") ? String.format("%02d", frame++) : j[4]) : "") + ".png";
             Screenshot.grab(dir, name, mc.getMainRenderTarget(), c -> {});
-            wait = 6;
+            wait = burst ? 1 : 6;
         } else {                   // clean up
             server.execute(() -> { if (cur != null) cur.discard(); });
             phase = 0; idx++; wait = 6;

@@ -208,7 +208,7 @@ public final class SkinMesh {
             for (Rig.Blob x : rig.blobs.get(b)) if (!x.carve) for (int c = 0; c < 8; c++) {
                 rig.bind.get(b).transformPosition(p.set(x.x + ((c & 1) * 2 - 1) * x.rx, x.y + ((c >> 1 & 1) * 2 - 1) * x.ry, x.z + ((c >> 2) * 2 - 1) * x.rz)); for (int a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p.get(a)); hi[a] = Math.max(hi[a], p.get(a)); }
             }
-            float h = voxel; while (h > 0.52f * thin) h /= 2;
+            float h = voxel; while (h > 0.60f * thin && h > voxel * 0.45f) h /= 2;
             float m = k / 6 + 0.4f + h * 1.01f;
             int x0 = Noise.floor((lo[0] - m) / h), y0 = Noise.floor((lo[1] - m) / h), z0 = Noise.floor((lo[2] - m) / h);
             int nx = Noise.floor((hi[0] + m) / h) + 2 - x0, ny = Noise.floor((hi[1] + m) / h) + 2 - y0, nz = Noise.floor((hi[2] + m) / h) + 2 - z0;
@@ -305,7 +305,7 @@ public final class SkinMesh {
         }
 
         void solid(Rig.Box b) {
-            if (b.kind == Rig.Kind.BOX || b.kind == Rig.Kind.TUBE) settle(b); else ox = oy = oz = 0;
+            if (b.kind == Rig.Kind.BOX || b.kind == Rig.Kind.TUBE || b.kind == Rig.Kind.BEVEL && !Rig.MACHINE.matcher(b.name).matches()) settle(b); else ox = oy = oz = 0;
             switch (b.kind) { case TUBE -> tube(b); case DISC -> disc(b); case BEVEL -> bevel(b); case CLOTH -> sheet(b, false); case FIN -> sheet(b, true); default -> box(b); }
         }
 

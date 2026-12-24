@@ -128,7 +128,7 @@ public class GanadoModel extends BioModel<GanadoEntity> {
     @Override
     protected void extraAnim(GanadoEntity e, float ls, float amt, float age, float yaw, float pitch) {
         if (e.deathTime <= 0) return;
-        float d = Mth.clamp(e.deathTime / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
+        float d = Mth.clamp((e.deathTime + age - e.tickCount) / 20f, 0f, 1f), s = d * d * (3 - 2 * d);
         bone("base").xRot += s * 1.4f; bone("base").y += s * 9f;
         bone("thighL").xRot += -s * 0.8f; bone("thighR").xRot += -s * 0.5f; bone("shinL").xRot += s * 0.9f; bone("shinR").xRot += s * 0.6f;
         bone("armL").xRot += s * 1.2f; bone("armR").xRot += s * 0.8f;

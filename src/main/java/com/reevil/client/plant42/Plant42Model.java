@@ -140,7 +140,7 @@ public class Plant42Model extends BioModel<Plant42Entity> {
     @Override
     protected void extraAnim(Plant42Entity e, float ls, float amt, float age, float yaw, float pitch) {
         if (e.deathTime <= 0) return;
-        float d = Mth.clamp(e.deathTime / (float) Plant42Entity.WILT_TICKS, 0f, 1f);
+        float d = Mth.clamp((e.deathTime + age - e.tickCount) / (float) Plant42Entity.WILT_TICKS, 0f, 1f);
         float s = d * d * (3 - 2 * d);
         bone("stem1").xRot += s * 0.45f;
         bone("stem2").xRot += s * 0.8f;
