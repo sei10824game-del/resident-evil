@@ -138,7 +138,7 @@ public abstract class BioMonster extends Monster {
         if (level().isClientSide) return;
         String id = BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
         float big = Math.min(1f, Math.max(0f, (getBbHeight() - 1f) / 3.5f));
-        float pitch = (1.12f - 0.4f * big) + (random.nextFloat() - 0.5f) * 0.12f;
+        float pitch = (id.equals("jill") || id.equals("mia") ? 1.55f : 1.12f) - 0.4f * big + (random.nextFloat() - 0.5f) * 0.12f;
         level().playSound(null, getX(), getY(), getZ(), ModSounds.get(id, kind), getSoundSource(), volume * (0.9f + 0.6f * big), pitch);
     }
 
@@ -183,10 +183,13 @@ public abstract class BioMonster extends Monster {
         playVoice("death", 1.0f);
     }
 
+    private boolean leaping;
     @Override
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide) { if (fx != null) fx.tick(this); return; }
+        leaping = isMoving() || leaping && !onGround();
+        if (leaping) fallDistance = 0f;   // nobody breaks a leg on the own leap
         CanonMoves.passives(this);
         if (tickCount % 8 == 0 && !isMoving() && com.reevil.ReConfig.RETARGET.get()) retarget();
         if (isAlive() && !isMoving() && random.nextInt(getTarget() != null ? 180 : 320) == 0) playVoice("ambient", getTarget() != null ? 1.0f : 0.7f);
@@ -207,6 +210,7 @@ public abstract class BioMonster extends Monster {
         AttackMove run = current;
         if (run.id >= 40) CanonMoves.tick(this, run, t, target); else onMoveTick(run, t, target);
         for (int i = 0; i < run.hitTicks.length && current == run; i++) {
+            if (run.hitTicks[i] - 2 == t && run.maxRange <= 7) playSound(ModSounds.SWING.get(), 0.35f + 0.12f * getBbHeight(), 1.25f - 0.12f * Math.min(4f, getBbHeight()) + random.nextFloat() * 0.15f);
             if (run.hitTicks[i] == t) { level().broadcastEntityEvent(this, IMPACT_EVENT); if (run.id >= 40) CanonMoves.hit(this, run, i, target); else onMoveHit(run, i, target); }
         }
         if (current != run) return; // the move cancelled itself (death, mutation, suicide)

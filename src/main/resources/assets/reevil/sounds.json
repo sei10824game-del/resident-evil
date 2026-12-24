@@ -1,292 +1,349 @@
 {
  "voice.groan.ambient": {
   "sounds": [
-   {
-    "name": "reevil:voice/groan_ambient0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/groan_ambient1",
-    "volume": 1.0
-   }
+   "reevil:voice/groan_ambient0",
+   "reevil:voice/groan_ambient1",
+   "reevil:voice/groan_ambient2",
+   "reevil:voice/groan_ambient3"
   ],
   "subtitle": "subtitles.reevil.voice.groan"
  },
  "voice.groan.hurt": {
   "sounds": [
-   {
-    "name": "reevil:voice/groan_hurt0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/groan_hurt1",
-    "volume": 1.0
-   }
+   "reevil:voice/groan_hurt0",
+   "reevil:voice/groan_hurt1",
+   "reevil:voice/groan_hurt2"
   ],
   "subtitle": "subtitles.reevil.voice.groan"
  },
  "voice.groan.death": {
   "sounds": [
-   {
-    "name": "reevil:voice/groan_death0",
-    "volume": 1.0
-   }
+   "reevil:voice/groan_death0",
+   "reevil:voice/groan_death1"
   ],
   "subtitle": "subtitles.reevil.voice.groan"
  },
  "voice.groan.attack": {
   "sounds": [
-   {
-    "name": "reevil:voice/groan_attack0",
-    "volume": 1.0
-   }
+   "reevil:voice/groan_attack0",
+   "reevil:voice/groan_attack1",
+   "reevil:voice/groan_attack2"
   ],
   "subtitle": "subtitles.reevil.voice.groan"
  },
  "voice.growl.ambient": {
   "sounds": [
-   {
-    "name": "reevil:voice/growl_ambient0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/growl_ambient1",
-    "volume": 1.0
-   }
+   "reevil:voice/growl_ambient0",
+   "reevil:voice/growl_ambient1",
+   "reevil:voice/growl_ambient2",
+   "reevil:voice/growl_ambient3"
   ],
   "subtitle": "subtitles.reevil.voice.growl"
  },
  "voice.growl.hurt": {
   "sounds": [
-   {
-    "name": "reevil:voice/growl_hurt0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/growl_hurt1",
-    "volume": 1.0
-   }
+   "reevil:voice/growl_hurt0",
+   "reevil:voice/growl_hurt1",
+   "reevil:voice/growl_hurt2"
   ],
   "subtitle": "subtitles.reevil.voice.growl"
  },
  "voice.growl.death": {
   "sounds": [
-   {
-    "name": "reevil:voice/growl_death0",
-    "volume": 1.0
-   }
+   "reevil:voice/growl_death0",
+   "reevil:voice/growl_death1"
   ],
   "subtitle": "subtitles.reevil.voice.growl"
  },
  "voice.growl.attack": {
   "sounds": [
-   {
-    "name": "reevil:voice/growl_attack0",
-    "volume": 1.0
-   }
+   "reevil:voice/growl_attack0",
+   "reevil:voice/growl_attack1",
+   "reevil:voice/growl_attack2"
   ],
   "subtitle": "subtitles.reevil.voice.growl"
  },
  "voice.hiss.ambient": {
   "sounds": [
-   {
-    "name": "reevil:voice/hiss_ambient0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/hiss_ambient1",
-    "volume": 1.0
-   }
+   "reevil:voice/hiss_ambient0",
+   "reevil:voice/hiss_ambient1",
+   "reevil:voice/hiss_ambient2",
+   "reevil:voice/hiss_ambient3"
   ],
   "subtitle": "subtitles.reevil.voice.hiss"
  },
  "voice.hiss.hurt": {
   "sounds": [
-   {
-    "name": "reevil:voice/hiss_hurt0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/hiss_hurt1",
-    "volume": 1.0
-   }
+   "reevil:voice/hiss_hurt0",
+   "reevil:voice/hiss_hurt1",
+   "reevil:voice/hiss_hurt2"
   ],
   "subtitle": "subtitles.reevil.voice.hiss"
  },
  "voice.hiss.death": {
   "sounds": [
-   {
-    "name": "reevil:voice/hiss_death0",
-    "volume": 1.0
-   }
+   "reevil:voice/hiss_death0",
+   "reevil:voice/hiss_death1"
   ],
   "subtitle": "subtitles.reevil.voice.hiss"
  },
  "voice.hiss.attack": {
   "sounds": [
-   {
-    "name": "reevil:voice/hiss_attack0",
-    "volume": 1.0
-   }
+   "reevil:voice/hiss_attack0",
+   "reevil:voice/hiss_attack1",
+   "reevil:voice/hiss_attack2"
   ],
   "subtitle": "subtitles.reevil.voice.hiss"
  },
  "voice.roar.ambient": {
   "sounds": [
-   {
-    "name": "reevil:voice/roar_ambient0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/roar_ambient1",
-    "volume": 1.0
-   }
+   "reevil:voice/roar_ambient0",
+   "reevil:voice/roar_ambient1",
+   "reevil:voice/roar_ambient2",
+   "reevil:voice/roar_ambient3"
   ],
   "subtitle": "subtitles.reevil.voice.roar"
  },
  "voice.roar.hurt": {
   "sounds": [
-   {
-    "name": "reevil:voice/roar_hurt0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/roar_hurt1",
-    "volume": 1.0
-   }
+   "reevil:voice/roar_hurt0",
+   "reevil:voice/roar_hurt1",
+   "reevil:voice/roar_hurt2"
   ],
   "subtitle": "subtitles.reevil.voice.roar"
  },
  "voice.roar.death": {
   "sounds": [
-   {
-    "name": "reevil:voice/roar_death0",
-    "volume": 1.0
-   }
+   "reevil:voice/roar_death0",
+   "reevil:voice/roar_death1"
   ],
   "subtitle": "subtitles.reevil.voice.roar"
  },
  "voice.roar.attack": {
   "sounds": [
-   {
-    "name": "reevil:voice/roar_attack0",
-    "volume": 1.0
-   }
+   "reevil:voice/roar_attack0",
+   "reevil:voice/roar_attack1",
+   "reevil:voice/roar_attack2"
   ],
   "subtitle": "subtitles.reevil.voice.roar"
  },
  "voice.screech.ambient": {
   "sounds": [
-   {
-    "name": "reevil:voice/screech_ambient0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/screech_ambient1",
-    "volume": 1.0
-   }
+   "reevil:voice/screech_ambient0",
+   "reevil:voice/screech_ambient1",
+   "reevil:voice/screech_ambient2",
+   "reevil:voice/screech_ambient3"
   ],
   "subtitle": "subtitles.reevil.voice.screech"
  },
  "voice.screech.hurt": {
   "sounds": [
-   {
-    "name": "reevil:voice/screech_hurt0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/screech_hurt1",
-    "volume": 1.0
-   }
+   "reevil:voice/screech_hurt0",
+   "reevil:voice/screech_hurt1",
+   "reevil:voice/screech_hurt2"
   ],
   "subtitle": "subtitles.reevil.voice.screech"
  },
  "voice.screech.death": {
   "sounds": [
-   {
-    "name": "reevil:voice/screech_death0",
-    "volume": 1.0
-   }
+   "reevil:voice/screech_death0",
+   "reevil:voice/screech_death1"
   ],
   "subtitle": "subtitles.reevil.voice.screech"
  },
  "voice.screech.attack": {
   "sounds": [
-   {
-    "name": "reevil:voice/screech_attack0",
-    "volume": 1.0
-   }
+   "reevil:voice/screech_attack0",
+   "reevil:voice/screech_attack1",
+   "reevil:voice/screech_attack2"
   ],
   "subtitle": "subtitles.reevil.voice.screech"
  },
  "voice.squelch.ambient": {
   "sounds": [
-   {
-    "name": "reevil:voice/squelch_ambient0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/squelch_ambient1",
-    "volume": 1.0
-   }
+   "reevil:voice/squelch_ambient0",
+   "reevil:voice/squelch_ambient1",
+   "reevil:voice/squelch_ambient2",
+   "reevil:voice/squelch_ambient3"
   ],
   "subtitle": "subtitles.reevil.voice.squelch"
  },
  "voice.squelch.hurt": {
   "sounds": [
-   {
-    "name": "reevil:voice/squelch_hurt0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/squelch_hurt1",
-    "volume": 1.0
-   }
+   "reevil:voice/squelch_hurt0",
+   "reevil:voice/squelch_hurt1",
+   "reevil:voice/squelch_hurt2"
   ],
   "subtitle": "subtitles.reevil.voice.squelch"
  },
  "voice.squelch.death": {
   "sounds": [
-   {
-    "name": "reevil:voice/squelch_death0",
-    "volume": 1.0
-   }
+   "reevil:voice/squelch_death0",
+   "reevil:voice/squelch_death1"
   ],
   "subtitle": "subtitles.reevil.voice.squelch"
  },
  "voice.squelch.attack": {
   "sounds": [
-   {
-    "name": "reevil:voice/squelch_attack0",
-    "volume": 1.0
-   }
+   "reevil:voice/squelch_attack0",
+   "reevil:voice/squelch_attack1",
+   "reevil:voice/squelch_attack2"
   ],
   "subtitle": "subtitles.reevil.voice.squelch"
  },
+ "voice.insect.ambient": {
+  "sounds": [
+   "reevil:voice/insect_ambient0",
+   "reevil:voice/insect_ambient1",
+   "reevil:voice/insect_ambient2",
+   "reevil:voice/insect_ambient3"
+  ],
+  "subtitle": "subtitles.reevil.voice.insect"
+ },
+ "voice.insect.hurt": {
+  "sounds": [
+   "reevil:voice/insect_hurt0",
+   "reevil:voice/insect_hurt1",
+   "reevil:voice/insect_hurt2"
+  ],
+  "subtitle": "subtitles.reevil.voice.insect"
+ },
+ "voice.insect.death": {
+  "sounds": [
+   "reevil:voice/insect_death0",
+   "reevil:voice/insect_death1"
+  ],
+  "subtitle": "subtitles.reevil.voice.insect"
+ },
+ "voice.insect.attack": {
+  "sounds": [
+   "reevil:voice/insect_attack0",
+   "reevil:voice/insect_attack1",
+   "reevil:voice/insect_attack2"
+  ],
+  "subtitle": "subtitles.reevil.voice.insect"
+ },
+ "voice.metal.ambient": {
+  "sounds": [
+   "reevil:voice/metal_ambient0",
+   "reevil:voice/metal_ambient1",
+   "reevil:voice/metal_ambient2",
+   "reevil:voice/metal_ambient3"
+  ],
+  "subtitle": "subtitles.reevil.voice.metal"
+ },
+ "voice.metal.hurt": {
+  "sounds": [
+   "reevil:voice/metal_hurt0",
+   "reevil:voice/metal_hurt1",
+   "reevil:voice/metal_hurt2"
+  ],
+  "subtitle": "subtitles.reevil.voice.metal"
+ },
+ "voice.metal.death": {
+  "sounds": [
+   "reevil:voice/metal_death0",
+   "reevil:voice/metal_death1"
+  ],
+  "subtitle": "subtitles.reevil.voice.metal"
+ },
+ "voice.metal.attack": {
+  "sounds": [
+   "reevil:voice/metal_attack0",
+   "reevil:voice/metal_attack1",
+   "reevil:voice/metal_attack2"
+  ],
+  "subtitle": "subtitles.reevil.voice.metal"
+ },
+ "voice.human.ambient": {
+  "sounds": [
+   "reevil:voice/human_ambient0",
+   "reevil:voice/human_ambient1",
+   "reevil:voice/human_ambient2",
+   "reevil:voice/human_ambient3"
+  ],
+  "subtitle": "subtitles.reevil.voice.human"
+ },
+ "voice.human.hurt": {
+  "sounds": [
+   "reevil:voice/human_hurt0",
+   "reevil:voice/human_hurt1",
+   "reevil:voice/human_hurt2"
+  ],
+  "subtitle": "subtitles.reevil.voice.human"
+ },
+ "voice.human.death": {
+  "sounds": [
+   "reevil:voice/human_death0",
+   "reevil:voice/human_death1"
+  ],
+  "subtitle": "subtitles.reevil.voice.human"
+ },
+ "voice.human.attack": {
+  "sounds": [
+   "reevil:voice/human_attack0",
+   "reevil:voice/human_attack1",
+   "reevil:voice/human_attack2"
+  ],
+  "subtitle": "subtitles.reevil.voice.human"
+ },
+ "voice.witch.ambient": {
+  "sounds": [
+   "reevil:voice/witch_ambient0",
+   "reevil:voice/witch_ambient1",
+   "reevil:voice/witch_ambient2",
+   "reevil:voice/witch_ambient3"
+  ],
+  "subtitle": "subtitles.reevil.voice.witch"
+ },
+ "voice.witch.hurt": {
+  "sounds": [
+   "reevil:voice/witch_hurt0",
+   "reevil:voice/witch_hurt1",
+   "reevil:voice/witch_hurt2"
+  ],
+  "subtitle": "subtitles.reevil.voice.witch"
+ },
+ "voice.witch.death": {
+  "sounds": [
+   "reevil:voice/witch_death0",
+   "reevil:voice/witch_death1"
+  ],
+  "subtitle": "subtitles.reevil.voice.witch"
+ },
+ "voice.witch.attack": {
+  "sounds": [
+   "reevil:voice/witch_attack0",
+   "reevil:voice/witch_attack1",
+   "reevil:voice/witch_attack2"
+  ],
+  "subtitle": "subtitles.reevil.voice.witch"
+ },
  "misc.impact": {
   "sounds": [
-   {
-    "name": "reevil:voice/misc_impact0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/misc_impact1",
-    "volume": 1.0
-   }
+   "reevil:voice/misc_impact0",
+   "reevil:voice/misc_impact1",
+   "reevil:voice/misc_impact2",
+   "reevil:voice/misc_impact3"
   ],
   "subtitle": "subtitles.reevil.misc.impact"
  },
  "misc.step": {
   "sounds": [
-   {
-    "name": "reevil:voice/misc_step0",
-    "volume": 1.0
-   },
-   {
-    "name": "reevil:voice/misc_step1",
-    "volume": 1.0
-   }
+   "reevil:voice/misc_step0",
+   "reevil:voice/misc_step1",
+   "reevil:voice/misc_step2",
+   "reevil:voice/misc_step3"
   ],
   "subtitle": "subtitles.reevil.misc.step"
+ },
+ "misc.swing": {
+  "sounds": [
+   "reevil:voice/misc_swing0",
+   "reevil:voice/misc_swing1",
+   "reevil:voice/misc_swing2",
+   "reevil:voice/misc_swing3"
+  ],
+  "subtitle": "subtitles.reevil.misc.swing"
  }
 }

@@ -40,6 +40,7 @@ public final class Rig {
     }
 
     static final class Box {
+        List<Integer> claws = List.of();
         int bone, index; String name; Kind kind;
         final float[] lo = {1e9f, 1e9f, 1e9f}, hi = {-1e9f, -1e9f, -1e9f};
         final Face[] faces = new Face[6];    // axis * 2 + (sign > 0 ? 1 : 0), null when degenerate
@@ -94,6 +95,8 @@ public final class Rig {
     final List<Box> boxes = new ArrayList<>();
     final List<List<Blob>> blobs = new ArrayList<>();
     boolean human, jaw;
+    /** claws of the Mr. X family (clawA-D) only grow when it mutates; until then the hand has fingers */
+    private boolean sprouts;
     Box skull;
     public final int n;
 
@@ -114,10 +117,11 @@ public final class Rig {
             }
             classify(box); boxes.add(box);
         });
-        n = parts.size();
+        n = parts.size(); boxes.removeIf(b -> b.size(b.longAxis) < 0.35f);   // stubs of parts this creature does not have
         for (Matrix4f m : bind) inverse.add(new Matrix4f(m).invert());
         organic = new boolean[n]; for (Box b : boxes) if (b.kind == Kind.ORGANIC) organic[b.bone] = true;
         for (int i = 0; i < n; i++) blobs.add(new ArrayList<>());
+        for (String q : paths) sprouts |= q.endsWith("handR/clawD");
         anatomy();
         fuseEnds();
     }
@@ -260,7 +264,10 @@ public final class Rig {
         if (!b.name.toLowerCase().matches(".*hand.*") || b.size(0) > 9 || Math.max(b.size(0), b.size(2)) > 2.2f * Math.min(b.size(0), b.size(2))) return;
         String path = paths.get(b.bone);
         for (Box o : boxes) if (paths.get(o.bone).startsWith(path + "/") && o.name.toLowerCase().endsWith("fingers")) { b.r = Math.min(b.h[0], b.h[1]) * 0.8f; o.kind = Kind.BOX; o.hand = 2; return; }   // an articulated finger plate: drawn as four fingers
-        for (Box o : boxes) if (o != b && (o.bone == b.bone || paths.get(o.bone).startsWith(path + "/")) && o.name.toLowerCase().matches(".*(claw|finger|thumb|talon|blade|hand).*")) return;
+        List<Integer> grown = new ArrayList<>();
+        for (Box o : boxes) if (o != b && o.name.toLowerCase().matches(".*(claw|finger|thumb|talon|blade|hand).*")) { if (o.bone == b.bone) return; if (paths.get(o.bone).startsWith(path + "/")) grown.add(o.bone); }
+        if (!grown.isEmpty() && !sprouts) return;
+        b.claws = grown; for (int c : grown) organic[c] = true;   // part of the look key: fingers and claws replace each other
         b.hand = bind.get(b.bone).m30() > 0 ? -1 : 1;
         float len = b.size(1); b.lo[1] = b.lo[1] - 0f; b.h[1] = len * 0.32f; b.c[1] = b.lo[1] + b.h[1]; b.h[0] *= 0.66f; b.h[2] *= 0.96f; b.r = Math.min(b.h[0], b.h[1]) * 0.85f; b.limb = false;
     }

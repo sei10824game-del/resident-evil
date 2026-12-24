@@ -27,10 +27,13 @@ minecraft {
             ['autoshot', 'shotdir', 'shotzoom'].each { k -> if (project.hasProperty('reevil.' + k)) property 'reevil.' + k, project.property('reevil.' + k) as String }
             if (project.hasProperty('reevil.world')) args '--quickPlaySingleplayer', project.property('reevil.world') as String
         }
-        gameTestServer { property 'forge.enabledGameTestNamespaces', 'reevil' }
+        gameTestServer { property 'forge.enabledGameTestNamespaces', 'reevil'; workingDirectory project.file('run/gametest') }
         server { property 'forge.enabledGameTestNamespaces', 'reevil'; args '--nogui' }
     }
 }
+
+// every test run starts in a fresh world: creatures left over from the last run used to disturb the next one
+tasks.matching { it.name == 'runGameTestServer' }.configureEach { doFirst { delete 'run/gametest'; mkdir 'run/gametest' } }
 
 repositories { }
 

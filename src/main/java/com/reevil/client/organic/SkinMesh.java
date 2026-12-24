@@ -148,7 +148,7 @@ public final class SkinMesh {
                 if (hidden[b]) continue;
                 begin(b);
                 if (!soft.get(b).isEmpty()) skin(b);
-                for (Rig.Box x : rig.boxes) if (x.bone == b) { prim = x; if (x.hand != 0) fingers(x); else if (x.kind != Rig.Kind.ORGANIC) solid(x); }
+                for (Rig.Box x : rig.boxes) if (x.bone == b) { prim = x; if (x.hand != 0) { if (x.claws.stream().allMatch(c -> hidden[c])) fingers(x); } else if (x.kind != Rig.Kind.ORGANIC) solid(x); }
             }
             vRange[rig.n] = first.n; qRange[rig.n] = quads.n / 4;
             SkinMesh m = new SkinMesh(); m.nv = first.n; m.nq = quads.n / 4; first.add(ibone.n);

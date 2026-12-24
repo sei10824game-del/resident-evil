@@ -49,7 +49,7 @@ void main() {
     // wounds open where the blotch noise is highest first
     vec3 base = albedo.rgb;
     if (hurt > 0.02) {
-        float cut = 1.0 - hurt * 0.62, w = smoothstep(cut, cut + 0.10, b), rim = smoothstep(cut - 0.09, cut, b) * (1.0 - w);
+        float cut = 1.0 - hurt * 0.42, w = smoothstep(cut, cut + 0.10, b), rim = smoothstep(cut - 0.09, cut, b) * (1.0 - w);
         vec3 flesh = mix(vec3(0.30, 0.02, 0.02), vec3(0.52, 0.07, 0.06), 0.5 + 0.5 * sin(b * 60.0));
         float dark = clamp(dot(base, vec3(0.6)) * 2.2 + 0.25, 0.25, 1.0);
         base = mix(base, base * vec3(0.55, 0.22, 0.20), rim * 0.8 * (1.0 - glow));

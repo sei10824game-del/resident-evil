@@ -163,6 +163,7 @@ public class ModelShot {
                     Object e = unsafe.allocateInstance(ec);
                     Field tf = net.minecraft.world.entity.Entity.class.getDeclaredField("type"); tf.setAccessible(true); tf.set(e, typeFor(id));
                     Field df = net.minecraft.world.entity.Entity.class.getDeclaredField("entityData"); df.setAccessible(true);
+                    Field pf = net.minecraft.world.entity.Entity.class.getDeclaredField("position"); pf.setAccessible(true); pf.set(e, net.minecraft.world.phys.Vec3.ZERO);
                     df.set(e, new net.minecraft.network.syncher.SynchedEntityData((net.minecraft.world.entity.Entity) e));
                     Method dm = null;
                     for (Class<?> k = ec; dm == null; k = k.getSuperclass()) try { dm = k.getDeclaredMethod("defineSynchedData"); } catch (NoSuchMethodException x) { }

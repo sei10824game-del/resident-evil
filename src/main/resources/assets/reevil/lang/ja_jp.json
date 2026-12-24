@@ -228,5 +228,10 @@
  "subtitles.reevil.voice.screech": "クリーチャーの金切り声",
  "subtitles.reevil.voice.squelch": "クリーチャーのぬめる音",
  "subtitles.reevil.misc.impact": "クリーチャーの打撃",
- "subtitles.reevil.misc.step": "重い足音"
+ "subtitles.reevil.misc.step": "重い足音",
+ "subtitles.reevil.voice.insect": "クリーチャーの羽音と顎の音",
+ "subtitles.reevil.voice.metal": "鎧の中のうめき声",
+ "subtitles.reevil.voice.human": "誰かの唸り声",
+ "subtitles.reevil.voice.witch": "誰かの叫び声",
+ "subtitles.reevil.misc.swing": "空を切る音"
 }

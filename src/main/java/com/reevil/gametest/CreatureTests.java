@@ -33,7 +33,7 @@ public class CreatureTests {
         Player p = h.makeMockPlayer();
         Vec3 ppos = h.absoluteVec(new Vec3(12, 1, 12));
         p.moveTo(ppos.x, ppos.y, ppos.z);
-        Set<Integer> seen = new TreeSet<>();
+        Set<Integer> seen = new TreeSet<>(); float[] hp = {0}; StringBuilder losses = new StringBuilder();
         h.runAfterDelay(3, () -> { mob.hurt(mob.damageSources().generic(), 1f); if (hpFrac < 1f) mob.setHealth(Math.max(2f, mob.getMaxHealth() * hpFrac)); });
         for (int t = 1; t <= 600; t++) {
             final int tick = t;
@@ -41,6 +41,7 @@ public class CreatureTests {
                 p.setHealth(20f);
                 if (tick % 10 == 0) for (net.minecraft.world.entity.animal.IronGolem g : mob.level().getEntitiesOfClass(net.minecraft.world.entity.animal.IronGolem.class, mob.getBoundingBox().inflate(48))) if (!g.getTags().contains("reevil_iso")) g.discard(); // world-gen village golems kill mod mobs -> flaky
                 p.moveTo(ppos.x, ppos.y, ppos.z);
+                if (mob.getHealth() < hp[0]) losses.append(' ').append(tick).append(':').append(hp[0] - mob.getHealth()).append(' ').append(mob.getLastDamageSource()).append(" by ").append(mob.getLastDamageSource() == null ? null : mob.getLastDamageSource().getEntity()).append(" move ").append(mob.getMoveId()).append(" mut ").append(Integer.toHexString(mob.getMut())).append(" y ").append(mob.getY() - ppos.y); hp[0] = mob.getHealth();
                 if (mob.isAlive()) {
                     if (tick % 10 == 0) mob.setTarget(p);
                     if (mob.getMoveId() > 0) seen.add(mob.getMoveId());
@@ -49,7 +50,7 @@ public class CreatureTests {
         }
         h.runAfterDelay(601, () -> {
             System.out.println("[REEVIL-TEST] " + (hpFrac < 1f ? "LOWHP " : "") + type.builtInRegistryHolder().key().location() + " moves seen=" + seen + " tgt=" + mob.getTarget() + " d=" + (int) mob.distanceTo(p) + " dim=" + mob.getBbWidth() + "x" + mob.getBbHeight() + " alive=" + mob.isAlive() + " hp=" + mob.getHealth());
-            if (!mob.isAlive()) h.fail("died unprovoked, last damage: " + mob.getLastDamageSource());
+            if (!mob.isAlive()) h.fail("died unprovoked:" + losses);
             else if (seen.isEmpty()) h.fail("never started an attack");
             else h.succeed();
         });
@@ -59,7 +60,8 @@ public class CreatureTests {
     private static void flat(GameTestHelper h) {
         for (int x = 0; x < 24; x++) for (int z = 0; z < 24; z++) {
             h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
-            for (int y = 1; y <= 5; y++) h.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+            boolean edge = x == 0 || z == 0 || x == 23 || z == 23;   // loose zombies used to wander into the neighbouring test
+            for (int y = 1; y <= 5; y++) h.setBlock(new BlockPos(x, y, z), edge ? Blocks.STONE : Blocks.AIR);
         }
     }
     private static void fight(GameTestHelper h, net.minecraft.world.entity.LivingEntity a, net.minecraft.world.entity.LivingEntity b, boolean expectDamage) {
@@ -287,5 +289,28 @@ public class CreatureTests {
         z.die(z.damageSources().generic());
         h.runAfterDelay(5, () -> { z.hurt(z.damageSources().generic(), 100f); });
         h.runAfterDelay(15, () -> { if (!z.isAlive() || z.isRemoved()) h.succeed(); else h.fail("corpse survived hp=" + z.getHealth()); });
+    }
+    /** a pack coming from one side ends up around its prey and varies its attacks */
+    @GameTest(template = "empty", timeoutTicks = 500) public static void packSurrounds(GameTestHelper h) {
+        flat(h);
+        Player p = h.makeMockPlayer(); Vec3 pp = h.absoluteVec(new Vec3(12, 1, 6)); p.moveTo(pp.x, pp.y, pp.z);
+        java.util.List<BioMonster> pack = new java.util.ArrayList<>(); double[] widest = {0}; int[] last = new int[4], starts = {0}, repeats = {0}; boolean[] busy = new boolean[4];
+        for (int i = 0; i < 4; i++) { BioMonster m = (BioMonster) h.spawn(ent("cerberus"), new BlockPos(9 + 2 * i, 1, 20)); m.addTag("reevil_iso"); pack.add(m); }
+        for (int t = 1; t <= 400; t++) h.runAfterDelay(t, () -> {
+            p.setHealth(20f); p.moveTo(pp.x, pp.y, pp.z);
+            for (int i = 0; i < 4; i++) {
+                BioMonster a = pack.get(i); a.setTarget(p);
+                if (a.isMoving() && !busy[i]) { starts[0]++; if (last[i] == a.getMoveId()) repeats[0]++; last[i] = a.getMoveId(); }
+                busy[i] = a.isMoving();
+                for (BioMonster b : pack) if (a.distanceTo(p) < 5 && b.distanceTo(p) < 5) widest[0] = Math.max(widest[0], Math.abs(net.minecraft.util.Mth.wrapDegrees(Math.toDegrees(Math.atan2(a.getZ() - pp.z, a.getX() - pp.x) - Math.atan2(b.getZ() - pp.z, b.getX() - pp.x)))));
+            }
+        });
+        h.runAfterDelay(401, () -> { System.out.println("[REEVIL-TEST] PACK spread=" + (int) widest[0] + " attacks=" + starts[0] + " repeats=" + repeats[0]); if (widest[0] > 80 && starts[0] >= 8 && repeats[0] * 2 < starts[0]) h.succeed(); else h.fail("spread " + widest[0] + " attacks " + starts[0] + " repeats " + repeats[0]); });
+    }
+    @GameTest(template = "empty", timeoutTicks = 120) public static void corpseFades(GameTestHelper h) {
+        flat(h);
+        BioMonster m = (BioMonster) h.spawn(ent("hunter"), new BlockPos(12, 1, 12)); m.hurt(m.damageSources().genericKill(), 1e6f);
+        h.runAfterDelay(40, () -> { if (m.isRemoved()) h.fail("corpse vanished too early"); });
+        h.runAfterDelay(BioMonster.CORPSE_TICKS + 5, () -> { if (m.isRemoved()) h.succeed(); else h.fail("corpse stays"); });
     }
 }

@@ -228,5 +228,10 @@
  "entity.reevil.insect_nest": "Insect Nest",
  "item.reevil.insect_nest_spawn_egg": "Insect Nest Spawn Egg",
  "entity.reevil.mia": "Mia Winters",
- "item.reevil.mia_spawn_egg": "Mia Winters Spawn Egg"
+ "item.reevil.mia_spawn_egg": "Mia Winters Spawn Egg",
+ "subtitles.reevil.voice.insect": "Creature chitters",
+ "subtitles.reevil.voice.metal": "Armour groans",
+ "subtitles.reevil.voice.human": "Someone grunts",
+ "subtitles.reevil.voice.witch": "Someone shrieks",
+ "subtitles.reevil.misc.swing": "Something swings"
 }
