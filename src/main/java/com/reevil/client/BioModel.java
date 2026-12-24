@@ -23,6 +23,11 @@ public abstract class BioModel<T extends BioMonster> extends EntityModel<T> {
     /** Initial (rest) pose cache so clips are always additive over the rest pose and never accumulate. */
     private final Map<String, float[]> rest = new HashMap<>();
 
+    /** smooth body + HD material, set by BioRenderer */
+    com.reevil.client.organic.CreatureLook look;
+    /** vertex alpha for the creature shader: 1 .. 0.5 = unhurt .. torn open, below = dissolving */
+    float bodyState = 1f;
+
     protected BioModel(ModelPart root) { this.root = root; }
 
     /** Register a bone by logical name. path: slash separated child names from root, e.g. "body/head". */
@@ -90,6 +95,7 @@ public abstract class BioModel<T extends BioMonster> extends EntityModel<T> {
 
     @Override
     public void renderToBuffer(PoseStack ps, VertexConsumer vc, int light, int overlay, float r, float g, float b, float a) {
+        if (look != null && com.reevil.client.organic.CreatureLook.enabled() && look.render(ps, vc, light, overlay, r, g, b, a >= 1f && com.reevil.client.organic.CreatureLook.useShader() ? bodyState : a)) return;
         root.render(ps, vc, light, overlay, r, g, b, a);
     }
 }

@@ -35,6 +35,8 @@ public abstract class BioMonster extends Monster {
     private static final EntityDataAccessor<Integer> DATA_MOVE_DUR = SynchedEntityData.defineId(BioMonster.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_FORM = SynchedEntityData.defineId(BioMonster.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_MUT = SynchedEntityData.defineId(BioMonster.class, EntityDataSerializers.INT);
+    /** how long a body stays before it is gone (it dissolves during the last second) */
+    public static final int CORPSE_TICKS = 20;
     private int persistentStage, chrysalisTicks;
     /** next tick at which parry/dodge may trigger again */
     public int canonCd;

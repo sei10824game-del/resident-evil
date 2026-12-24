@@ -13,7 +13,7 @@ public class CerberusRenderer extends BioRenderer<CerberusEntity, CerberusModel>
 
     public CerberusRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new CerberusModel(ctx.bakeLayer(CerberusModel.LAYER)), 0.45f, "cerberus");
-        addLayer(new EyesLayer<CerberusEntity, CerberusModel>(this) {
+        if (!com.reevil.client.organic.CreatureLook.enabled()) addLayer(new EyesLayer<CerberusEntity, CerberusModel>(this) {
             @Override public RenderType renderType() { return EYES; }
         });
     }

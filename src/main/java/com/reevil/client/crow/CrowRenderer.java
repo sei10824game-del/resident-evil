@@ -13,7 +13,7 @@ public class CrowRenderer extends BioRenderer<CrowEntity, CrowModel> {
 
     public CrowRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new CrowModel(ctx.bakeLayer(CrowModel.LAYER)), 0.25f, "crow");
-        addLayer(new EyesLayer<CrowEntity, CrowModel>(this) {
+        if (!com.reevil.client.organic.CreatureLook.enabled()) addLayer(new EyesLayer<CrowEntity, CrowModel>(this) {
             @Override public RenderType renderType() { return EYES; }
         });
     }

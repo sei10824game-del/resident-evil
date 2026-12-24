@@ -14,7 +14,7 @@ public class CrimsonHeadRenderer extends BioRenderer<CrimsonHeadEntity, CrimsonH
     public CrimsonHeadRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new CrimsonHeadModel(ctx.bakeLayer(CrimsonHeadModel.LAYER)), 0.5f, "crimson_head");
         // glowing yellow eyes (full-bright overlay)
-        addLayer(new EyesLayer<CrimsonHeadEntity, CrimsonHeadModel>(this) {
+        if (!com.reevil.client.organic.CreatureLook.enabled()) addLayer(new EyesLayer<CrimsonHeadEntity, CrimsonHeadModel>(this) {
             @Override
             public RenderType renderType() { return EYES; }
         });
