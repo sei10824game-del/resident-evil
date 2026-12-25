@@ -34,6 +34,8 @@ public final class SkinMesh {
         return pool;
     }
 
+    public int quads() { return nq; }
+
     public void render(Rig rig, boolean[] hidden, PoseStack ps, VertexConsumer vc, int light, int overlay, float r, float g, float b, float a) {
         Matrix4f[] m = globals(rig, ps.last().pose());
         if (out == null) out = new float[nv * 6];
@@ -208,7 +210,7 @@ public final class SkinMesh {
             for (Rig.Blob x : rig.blobs.get(b)) if (!x.carve) for (int c = 0; c < 8; c++) {
                 rig.bind.get(b).transformPosition(p.set(x.x + ((c & 1) * 2 - 1) * x.rx, x.y + ((c >> 1 & 1) * 2 - 1) * x.ry, x.z + ((c >> 2) * 2 - 1) * x.rz)); for (int a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], p.get(a)); hi[a] = Math.max(hi[a], p.get(a)); }
             }
-            float h = voxel; while (h > 0.60f * thin && h > voxel * 0.45f) h /= 2;
+            float h = voxel, fine = voxel > 2.5f * voxelFor(rig, 3600) ? 0.85f : 0.60f; while (h > fine * thin && h > voxel * 0.45f) h /= 2;   // far away thin limbs need not be round
             float m = k / 6 + 0.4f + h * 1.01f;
             int x0 = Noise.floor((lo[0] - m) / h), y0 = Noise.floor((lo[1] - m) / h), z0 = Noise.floor((lo[2] - m) / h);
             int nx = Noise.floor((hi[0] + m) / h) + 2 - x0, ny = Noise.floor((hi[1] + m) / h) + 2 - y0, nz = Noise.floor((hi[2] + m) / h) + 2 - z0;

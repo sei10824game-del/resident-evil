@@ -18,6 +18,13 @@ public class BioRenderer<T extends BioMonster, M extends BioModel<T>> extends Mo
         look = new CreatureLook(model.root, texBase); model.look = look;
     }
 
+    /** start building the look before the creature comes into view, so it never pops up as cubes */
+    public void prepare(T e) {
+        if (!CreatureLook.enabled()) return;
+        float[] sz = e.canonSize(); look.lodFor(Math.sqrt(entityRenderDispatcher.distanceToSqr(e)), sz == null ? 1f : Math.max(sz[2], sz[3]));
+        model.setupAnim(e, 0f, 0f, e.tickCount, 0f, 0f); look.renderType(getTextureLocation(e));
+    }
+
     /** canonical size: extra scale on top of the creature's own renderer scale (heights and builds from CreatureSizes) */
     @Override
     public void render(T e, float yaw, float partial, com.mojang.blaze3d.vertex.PoseStack ps, net.minecraft.client.renderer.MultiBufferSource buf, int light) {

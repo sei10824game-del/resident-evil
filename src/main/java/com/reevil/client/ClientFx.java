@@ -33,6 +33,8 @@ public final class ClientFx implements BioMonster.Fx {
         return 0x8a0a0a;
     }
 
+    @SuppressWarnings("unchecked") private static <T extends BioMonster> void prepare(BioRenderer<T, ?> r, BioMonster e) { r.prepare((T) e); }
+
     private static void drop(BioMonster e, double x, double y, double z, double vx, double vy, double vz, int rgb) {
         if (BloodParticle.room()) Minecraft.getInstance().particleEngine.add(new BloodParticle((ClientLevel) e.level(), x, y, z, vx, vy, vz, rgb));
     }
@@ -50,6 +52,7 @@ public final class ClientFx implements BioMonster.Fx {
 
     @Override
     public void tick(BioMonster e) {
+        if (e.tickCount == 2 && Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e) instanceof BioRenderer<?, ?> r) prepare(r, e);
         if (far(e, 32)) return;
         RandomSource r = e.getRandom(); double h = e.getBbHeight(), w = e.getBbWidth();
         if (ReConfig.BLOOD.get()) {
@@ -81,6 +84,9 @@ public final class ClientFx implements BioMonster.Fx {
         double d = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceTo(e.position()), reach = 7 + 3 * e.getBbHeight();
         if (d < reach) trauma = Math.min(0.9f, trauma + power * (float) (1 - d / reach));
     }
+
+    @SubscribeEvent
+    public static void frame(net.minecraftforge.event.TickEvent.RenderTickEvent ev) { if (ev.phase == net.minecraftforge.event.TickEvent.Phase.START) com.reevil.client.organic.CreatureLook.frame(); }
 
     @SubscribeEvent
     public static void camera(ViewportEvent.ComputeCameraAngles ev) {

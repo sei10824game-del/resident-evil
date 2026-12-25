@@ -123,6 +123,7 @@ public final class Rig {
         for (int i = 0; i < n; i++) blobs.add(new ArrayList<>());
         for (String q : paths) sprouts |= q.endsWith("handR/clawD");
         anatomy();
+        if (skull != null) for (Box b : boxes) if (b.name.equals("helm") && b.kind == Kind.ORGANIC) { for (int a = 0; a < 3; a++) skull.h[a] *= 0.72f; skull.r *= 0.72f; break; }   // must not show through the iron
         fuseEnds();
     }
 
@@ -188,6 +189,7 @@ public final class Rig {
         else if (POINTED.matcher(b.name).matches() && !MACHINE.matcher(b.name).matches() && lopsided && mid <= 3.1f && max >= 1.5f * mid && min > 0.2f) { b.kind = Kind.TUBE; b.r = 0.1f; }
         else if (min > 0.2f && mid <= 1.35f && max >= 2.5f) { b.kind = Kind.TUBE; b.r = 1f; }
         else if (min <= 1.3f) { b.kind = min > 0.45f && !MACHINE.matcher(b.name).matches() ? Kind.BEVEL : Kind.BOX; b.r = min * 0.40f; }   // paws, toes, teeth, plates: soft edges
+        else if (min > 5 && b.name.matches("(helm|cage).*")) { b.kind = Kind.ORGANIC; b.r = min / 2 * 0.62f; }   // hammered iron grown together with the body
         else if (MACHINE.matcher(b.name).matches()) { b.kind = Kind.BEVEL; b.r = Math.min(0.9f, min * 0.16f); }
         else {
             b.kind = Kind.ORGANIC;

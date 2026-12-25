@@ -26,7 +26,7 @@ public class CreatureTests {
         for (int x = 0; x < 24; x++) for (int z = 0; z < 24; z++) {
             h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
             boolean edge = x == 0 || z == 0 || x == 23 || z == 23;
-            for (int y = 1; y <= wd + 1; y++) h.setBlock(new BlockPos(x, y, z), edge ? Blocks.STONE : water && y <= wd ? Blocks.WATER : Blocks.AIR); // walled cell: water leaking from neighbouring pools drowns mobs
+            for (int y = 1; y <= wd + 2; y++) h.setBlock(new BlockPos(x, y, z), edge || y == wd + 2 ? Blocks.STONE : water && y <= wd ? Blocks.WATER : Blocks.AIR); // walled cell: water leaking from neighbouring pools drowns mobs
         }
         BioMonster mob = (BioMonster) h.spawn(type, new BlockPos(12, water ? 2 : 1, water ? 12 - dist : 12 + dist));
         mob.addTag("reevil_iso");
@@ -41,7 +41,7 @@ public class CreatureTests {
                 p.setHealth(20f);
                 if (tick % 10 == 0) for (net.minecraft.world.entity.animal.IronGolem g : mob.level().getEntitiesOfClass(net.minecraft.world.entity.animal.IronGolem.class, mob.getBoundingBox().inflate(48))) if (!g.getTags().contains("reevil_iso")) g.discard(); // world-gen village golems kill mod mobs -> flaky
                 p.moveTo(ppos.x, ppos.y, ppos.z);
-                if (mob.getHealth() < hp[0]) losses.append(' ').append(tick).append(':').append(hp[0] - mob.getHealth()).append(' ').append(mob.getLastDamageSource()).append(" by ").append(mob.getLastDamageSource() == null ? null : mob.getLastDamageSource().getEntity()).append(" move ").append(mob.getMoveId()).append(" mut ").append(Integer.toHexString(mob.getMut())).append(" y ").append(mob.getY() - ppos.y); hp[0] = mob.getHealth();
+                if (mob.getHealth() < hp[0]) losses.append(' ').append(tick).append(':').append(hp[0] - mob.getHealth()).append(' ').append(mob.getLastDamageSource()).append(" by ").append(mob.getLastDamageSource() == null ? null : mob.getLastDamageSource().getEntity()).append(" move ").append(mob.getMoveId()).append(" mut ").append(Integer.toHexString(mob.getMut())).append(" at ").append(mob.position().subtract(ppos)).append(" in ").append(BlockPos.betweenClosedStream(mob.getBoundingBox()).filter(b -> mob.level().getBlockState(b).isSuffocating(mob.level(), b)).map(b -> b.subtract(BlockPos.containing(ppos)).toShortString() + "=" + mob.level().getBlockState(b).getBlock()).toList()); hp[0] = mob.getHealth();
                 if (mob.isAlive()) {
                     if (tick % 10 == 0) mob.setTarget(p);
                     if (mob.getMoveId() > 0) seen.add(mob.getMoveId());
@@ -61,7 +61,7 @@ public class CreatureTests {
         for (int x = 0; x < 24; x++) for (int z = 0; z < 24; z++) {
             h.setBlock(new BlockPos(x, 0, z), Blocks.STONE);
             boolean edge = x == 0 || z == 0 || x == 23 || z == 23;   // loose zombies used to wander into the neighbouring test
-            for (int y = 1; y <= 5; y++) h.setBlock(new BlockPos(x, y, z), edge ? Blocks.STONE : Blocks.AIR);
+            for (int y = 1; y <= 6; y++) h.setBlock(new BlockPos(x, y, z), edge || y == 6 ? Blocks.STONE : Blocks.AIR);   // roof: the cells lie underground, gravel used to fall in and suffocate the creature
         }
     }
     private static void fight(GameTestHelper h, net.minecraft.world.entity.LivingEntity a, net.minecraft.world.entity.LivingEntity b, boolean expectDamage) {

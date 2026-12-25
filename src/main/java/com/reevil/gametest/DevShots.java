@@ -69,16 +69,18 @@ public final class DevShots {
                 p.teleportTo(lv, x, cy - 1.62, z, 0f, (float) Math.toDegrees(Math.atan2(-(ey + en.getBbHeight() * 0.5 - cy), d)));
                 if (j.length > 5 && en instanceof BioMonster b) b.setHealth(b.getMaxHealth() * Float.parseFloat(j[5]));   // optional 6th column: health fraction (passives such as mutations then trigger on the real tick)
                 cur = en;
+                if (j.length > 6 && j[6].equals("crowd")) for (int i = 1, n = Integer.parseInt(j[4]); i < n; i++) if (type.create(lv) instanceof BioMonster b) { b.moveTo(x + (i % 7 - 3) * 1.6, ey, z + d + 1.5 + i / 7 * 2, 180f, 0f); b.addTag("reevil_iso"); lv.addFreshEntity(b); }
             });
             phase = 1; tries = 0; wait = j.length > 5 ? 50 : 8;
         } else if (phase == 1) {   // the body is built in the background: start the move once it is there
             if (com.reevil.client.organic.CreatureLook.busy()) return;
             int mv = Integer.parseInt(j[3]);
             server.execute(() -> { if (mv > 0 && cur instanceof BioMonster b) for (AttackMove m : b.allMoves()) if (m.id == mv) { b.startMove(m); break; } });
-            // optional 7th column: "hurt" / "die" = struck from the front, photographed <clipPercent> ticks later; "burst" = a picture every 2nd tick for <clipPercent> ticks
+            // optional 7th column: "hurt" / "die" = struck from the front, photographed <clipPercent> ticks later; "crowd" = that many creatures with a villager among them, 100 ticks later; "burst" = a picture every 2nd tick for <clipPercent> ticks
             String act = j.length > 6 ? j[6] : "";
             if (act.equals("hurt") || act.equals("die")) server.execute(() -> { ServerPlayer p = server.getPlayerList().getPlayers().get(0); cur.hurt(p.damageSources().playerAttack(p), act.equals("die") ? 1e6f : 1f); });
-            frame = 0; left = act.isEmpty() ? 0 : Integer.parseInt(j[4]); phase = 2; wait = act.isEmpty() ? 3 : act.equals("burst") ? 1 : left;
+            frame = 0; left = act.isEmpty() ? 0 : Integer.parseInt(j[4]); phase = 2; wait = act.isEmpty() ? 3 : act.equals("burst") ? 1 : act.equals("crowd") ? 100 : left;
+            if (act.equals("crowd")) server.execute(() -> { var v = net.minecraft.world.entity.EntityType.VILLAGER.create(cur.level()); v.moveTo(cur.getX(), cur.getY(), cur.getZ() + 2); v.setInvulnerable(true); cur.level().addFreshEntity(v); for (BioMonster b : cur.level().getEntitiesOfClass(BioMonster.class, cur.getBoundingBox().inflate(40))) b.setTarget(v); });
         } else if (phase == 2) {   // let the move run to the requested point, then capture
             if (com.reevil.client.organic.CreatureLook.busy() && tries++ < 3) { phase = 1; wait = 20; return; }   // the move showed new parts
             int pct = left > 0 ? 0 : Integer.parseInt(j[4]);
@@ -86,6 +88,7 @@ public final class DevShots {
             boolean burst = j.length > 6 && j[6].equals("burst") && (left -= 2) > 0; if (!burst) phase = 3;
             File dir = new File(System.getProperty("reevil.shotdir", "shots")); dir.mkdirs();
             String name = j[0] + "_m" + j[3] + "_u" + j[1] + "_f" + j[2] + (j.length > 5 ? "_h" + j[5] : "") + (j.length > 6 ? "_" + j[6] + (j[6].equals("burst") ? String.format("%02d", frame++) : j[4]) : "") + ".png";
+            if (j.length > 6 && j[6].equals("crowd")) System.out.println("[REEVIL-SHOT] " + name + " " + com.reevil.client.organic.CreatureLook.load() + " fps=" + mc.getFps());
             Screenshot.grab(dir, name, mc.getMainRenderTarget(), c -> {});
             wait = burst ? 1 : 6;
         } else {                   // clean up

@@ -37,6 +37,8 @@ public final class CreatureLook {
     private final Rig rig;
     private final String creature;
     private final boolean[] hidden;
+    /** 10 bytes per texel (two maps, one smaller level each): about 400 MB of video memory */
+    private static final long BUDGET = 40_000_000; private static long texels;
     private final float voxel;
     private final Map<String, SkinMesh> meshes = new ConcurrentHashMap<>();
     private final Map<ResourceLocation, Skin> last = new HashMap<>();
@@ -57,7 +59,7 @@ public final class CreatureLook {
     /** draws the smooth body chosen by renderType; false = not ready, draw the cubes instead */
     public boolean render(PoseStack ps, VertexConsumer vc, int light, int overlay, float r, float g, float b, float a) {
         if (current == null) return false;
-        rig.hidden(hidden); current.mesh.render(rig, hidden, ps, vc, light, overlay, r, g, b, a);
+        drawn += current.mesh.quads(); rig.hidden(hidden); current.mesh.render(rig, hidden, ps, vc, light, overlay, r, g, b, a);
         return true;
     }
 
@@ -73,9 +75,16 @@ public final class CreatureLook {
         }
     }
 
+    private static int drawn; private static float strain = 1;
+    /** once per frame: crowds get simpler bodies so they cost about 5 ms at most (a close-up body is 0.7 ms) */
+    public static void frame() { strain = step(strain, drawn); drawn = 0; }
+    /** for the screenshot tool */
+    public static String load() { return "quads=" + drawn + " strain=" + strain + " looks=" + SKINS.size() + " texels=" + texels; }
+    static float step(float strain, int quads) { return Noise.clamp(quads > 60_000 ? strain * 1.06f : quads < 36_000 ? strain * 0.98f : strain, 1, 8); }
+
     /** distance (blocks) -> level of detail, relative to how coarse this body is */
     public void lodFor(double distance, float scale) {
-        double d = distance / (ReConfig.DETAIL.get() * Noise.clamp(voxel * scale / 0.75f, 0.7f, 5f));
+        double d = distance * strain / (ReConfig.DETAIL.get() * Noise.clamp(voxel * scale / 0.75f, 0.7f, 5f));
         lod = d < 13 ? 0 : d < 30 ? 1 : 2;
     }
 
@@ -96,7 +105,7 @@ public final class CreatureLook {
         Skin n = new Skin(); n.used = System.currentTimeMillis(); SKINS.put(state + lod, n); boolean[] h = hidden.clone();
         JOBS.incrementAndGet();
         POOL.execute(() -> { try { n.build(this, tex, h, key, lod); } catch (Throwable t) { LogUtils.getLogger().error("reevil: could not build the look of {}", creature, t); } finally { JOBS.decrementAndGet(); } });
-        if (SKINS.size() > 200) {   // forget what has not been on screen for the longest time
+        if (texels > BUDGET) {   // forget what has not been on screen for the longest time
             String old = null; long min = n.used - 30_000; for (var e : SKINS.entrySet()) if (e.getValue().used < min && e.getValue().fancy != null) { min = e.getValue().used; old = e.getKey(); }
             if (old != null) SKINS.remove(old).release();
         }
@@ -127,7 +136,7 @@ public final class CreatureLook {
     private static int swap(int c) { return c & 0xff00ff00 | (c & 255) << 16 | c >> 16 & 255; }
 
     private static final class Skin {
-        SkinMesh mesh; RenderType fancy, plain; ResourceLocation c, m; NativeImage[] cm, mm; volatile boolean ready, dead; long used;
+        SkinMesh mesh; RenderType fancy, plain; ResourceLocation c, m; NativeImage[] cm, mm; volatile boolean ready, dead; long used, area;
 
         void build(CreatureLook look, ResourceLocation tex, boolean[] hidden, long key, int lod) throws Exception {
             int[] s = new int[2], p = read(Minecraft.getInstance().getResourceManager(), tex, s);
@@ -142,11 +151,11 @@ public final class CreatureLook {
             if (!ready || dead) return false;
             String n = "hd/" + serial++; c = new ResourceLocation(ReEvilMod.MODID, n); m = new ResourceLocation(ReEvilMod.MODID, n + "_m");
             var tm = Minecraft.getInstance().getTextureManager(); tm.register(c, new Baked(cm)); tm.register(m, new Baked(mm)); cm = mm = null;
-            fancy = Types.creature(c, m); plain = RenderType.entityCutoutNoCull(c);
+            texels += area = (long) mesh.tw * mesh.th; fancy = Types.creature(c, m); plain = RenderType.entityCutoutNoCull(c);
             return true;
         }
 
-        void release() { dead = true; if (c != null) { var tm = Minecraft.getInstance().getTextureManager(); tm.release(c); tm.release(m); } }
+        void release() { dead = true; texels -= area; area = 0; if (c != null) { var tm = Minecraft.getInstance().getTextureManager(); tm.release(c); tm.release(m); } }
 
         /** the patches have a one texel border, so exactly one smaller level is free of bleeding */
         static NativeImage[] mips(int[] p, int w, int h) {
