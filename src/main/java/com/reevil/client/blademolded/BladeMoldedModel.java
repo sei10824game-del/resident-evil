@@ -15,17 +15,34 @@ import net.minecraft.resources.ResourceLocation;
 public class BladeMoldedModel extends GanadoModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "blade_molded"), "main");
     public BladeMoldedModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 104); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = GanadoModel.mesh();
         PartDefinition root = mesh.getRoot();
-        root.getChild("base").getChild("torso").addOrReplaceChild("shL", CubeListBuilder.create()
-            .texOffs(0, 64).addBox(-7, -12, -2, 3, 3, 4)
-            .texOffs(14, 64).addBox(-9, -14, -1, 2, 4, 2),
+        root.getChild("base").getChild("torso").addOrReplaceChild("armR", CubeListBuilder.create()
+            .texOffs(0, 64).addBox(-2.8f, -1.6f, -2.8f, 5.6f, 11, 5.6f)
+            .texOffs(24, 64).addBox(-3.6f, -2.6f, -3, 6, 5, 6),
+            PartPose.offsetAndRotation(-5.8f, -9.4f, 0f, 0f, 0f, 0.18f));
+        root.getChild("base").getChild("torso").getChild("armR").addOrReplaceChild("foreR", CubeListBuilder.create()
+            .texOffs(48, 64).addBox(-2.6f, 0, -2.6f, 5.2f, 8, 5.2f)
+            .texOffs(72, 64).addBox(-2, 6, -2, 4, 5, 4),
+            PartPose.offsetAndRotation(0f, 8.6f, 0f, -0.35f, 0f, 0f));
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").addOrReplaceChild("clawBig", CubeListBuilder.create()
+            .texOffs(88, 64).addBox(-1.1f, 0, -2, 2.2f, 20, 4),
+            PartPose.offsetAndRotation(0f, 8.4f, 0f, -0.35f, 0f, 0.1f));
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").addOrReplaceChild("clawMid", CubeListBuilder.create()
+            .texOffs(102, 64).addBox(-0.9f, 0, -1.6f, 1.8f, 15, 3.2f),
+            PartPose.offsetAndRotation(-1.4f, 5f, 0f, -0.2f, 0f, 0.75f));
+        root.getChild("base").getChild("torso").getChild("armR").addOrReplaceChild("clawUp", CubeListBuilder.create()
+            .texOffs(114, 64).addBox(-1, 0, -1.7f, 2, 15, 3.4f),
+            PartPose.offsetAndRotation(-2f, 0f, 0.6f, 0.2f, 0f, 2.25f));
+        root.getChild("base").getChild("torso").getChild("armR").addOrReplaceChild("clawTop", CubeListBuilder.create()
+            .texOffs(0, 88).addBox(-0.8f, 0, -1.4f, 1.6f, 10, 2.8f),
+            PartPose.offsetAndRotation(-1f, -1.4f, 0.4f, 0.3f, 0f, 2.95f));
+        root.getChild("base").getChild("torso").addOrReplaceChild("lumpL", CubeListBuilder.create()
+            .texOffs(10, 88).addBox(3, -11.4f, -2.6f, 4.4f, 4, 5),
             PartPose.ZERO);
-        root.getChild("base").getChild("torso").addOrReplaceChild("shR", CubeListBuilder.create()
-            .texOffs(22, 64).addBox(4, -12, -2, 3, 3, 4)
-            .texOffs(36, 64).addBox(7, -14, -1, 2, 4, 2),
-            PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 72);
+        return mesh;
     }
 }

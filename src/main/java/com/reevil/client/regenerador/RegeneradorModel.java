@@ -15,19 +15,21 @@ import net.minecraft.resources.ResourceLocation;
 public class RegeneradorModel extends ZombieModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "regenerador"), "main");
     public RegeneradorModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 80); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = ZombieModel.mesh();
         PartDefinition root = mesh.getRoot();
-        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("ribs", CubeListBuilder.create()
-            .texOffs(0, 64).addBox(-4, -5, -3, 8, 1, 1)
-            .texOffs(18, 64).addBox(-4, -3, -3, 8, 1, 1)
-            .texOffs(36, 64).addBox(-4, -1, -3, 8, 1, 1)
-            .texOffs(54, 64).addBox(-2, -4, -3.2f, 4, 3, 1),
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("maw", CubeListBuilder.create()
+            .texOffs(0, 64).addBox(-2.4f, -1.9f, -4.5f, 4.8f, 2.2f, 0.9f)
+            .texOffs(12, 64).addBox(-2.2f, -1.8f, -4.8f, 0.7f, 1, 0.6f)
+            .texOffs(16, 64).addBox(-1, -1.8f, -4.8f, 0.7f, 1.2f, 0.6f)
+            .texOffs(20, 64).addBox(0.3f, -1.8f, -4.8f, 0.7f, 1.2f, 0.6f)
+            .texOffs(24, 64).addBox(1.5f, -1.8f, -4.8f, 0.7f, 1, 0.6f),
             PartPose.ZERO);
-        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("crown", CubeListBuilder.create()
-            .texOffs(64, 64).addBox(-3, -8, -3, 6, 2, 6)
-            .texOffs(88, 64).addBox(-1, -10, -1, 2, 3, 2),
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("folds", CubeListBuilder.create()
+            .texOffs(28, 64).addBox(-4.2f, 1, -2.9f, 8.4f, 4, 5.8f),
             PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 72);
+        return mesh;
     }
 }

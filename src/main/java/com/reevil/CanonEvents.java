@@ -10,6 +10,7 @@ import net.minecraftforge.fml.common.Mod;
 
 /** Loot: toughness decides what a creature leaves behind (no custom items needed). */
 @Mod.EventBusSubscriber(modid = ReEvilMod.MODID)
+
 public final class CanonEvents {
     @SubscribeEvent
     public static void drops(LivingDropsEvent e) {
@@ -29,7 +30,14 @@ public final class CanonEvents {
     @SubscribeEvent
     public static void impact(net.minecraftforge.event.entity.ProjectileImpactEvent e) {
         var pr = e.getProjectile();
-        if (pr.level().isClientSide || !pr.getTags().contains("reevil_bomb")) return;
+        if (pr.level().isClientSide) return;
+        if (pr.getTags().contains("reevil_rock")) {   // shatters; a direct hit is the arrow's own damage
+            java.util.List.copyOf(pr.getPassengers()).forEach(net.minecraft.world.entity.Entity::discard);
+            pr.level().levelEvent(2001, pr.blockPosition(), net.minecraft.world.level.block.Block.getId(net.minecraft.world.level.block.Blocks.COBBLESTONE.defaultBlockState()));
+            if (e.getRayTraceResult() instanceof net.minecraft.world.phys.BlockHitResult) { pr.discard(); e.setCanceled(true); }
+            return;
+        }
+        if (!pr.getTags().contains("reevil_bomb")) return;
         pr.level().explode(pr.getOwner(), pr.getX(), pr.getY(), pr.getZ(), 2.4f, net.minecraft.world.level.Level.ExplosionInteraction.NONE);
         pr.discard(); e.setCanceled(true);
     }

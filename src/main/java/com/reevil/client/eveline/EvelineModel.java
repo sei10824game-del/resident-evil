@@ -15,22 +15,77 @@ import net.minecraft.resources.ResourceLocation;
 public class EvelineModel extends NemesisModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "eveline"), "main");
     public EvelineModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 128); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = NemesisModel.mesh();
         PartDefinition root = mesh.getRoot();
+        root.addOrReplaceChild("base", CubeListBuilder.create()
+            .texOffs(0, 64).addBox(-3.8f, -1.5f, -2.2f, 7.6f, 3, 4.4f),
+            PartPose.offset(0, 6, 0));
+        root.getChild("base").addOrReplaceChild("torso", CubeListBuilder.create()
+            .texOffs(26, 64).addBox(-3.9f, -11, -2.2f, 7.8f, 11, 4.4f),
+            PartPose.offset(0, -1.5f, 0));
+        root.getChild("base").getChild("torso").addOrReplaceChild("neck", CubeListBuilder.create()
+            .texOffs(52, 64).addBox(-1.2f, -1.4f, -1.2f, 2.4f, 2.4f, 2.4f),
+            PartPose.offset(0, -11, 0));
+        root.getChild("base").getChild("torso").getChild("neck").addOrReplaceChild("head", CubeListBuilder.create()
+            .texOffs(64, 64).addBox(-3.3f, -7, -3.3f, 6.6f, 7, 6.6f),
+            PartPose.offset(0, -1, 0));
+        root.getChild("base").getChild("torso").addOrReplaceChild("armL", CubeListBuilder.create()
+            .texOffs(92, 64).addBox(-1.6f, 0, -1.6f, 3.2f, 10, 3.2f),
+            PartPose.offsetAndRotation(7f, -10, 0, 0, 0, 0.04f));
+        root.getChild("base").getChild("torso").getChild("armL").addOrReplaceChild("foreL", CubeListBuilder.create()
+            .texOffs(108, 64).addBox(-1.4f, 0, -1.4f, 2.8f, 9, 2.8f)
+            .texOffs(0, 80).addBox(-1.2f, 8.6f, -1.2f, 2.4f, 1.6f, 2.4f),
+            PartPose.offsetAndRotation(0, 10, 0, -0.1f, 0, 0));
+        root.getChild("base").getChild("torso").getChild("armL").getChild("foreL").addOrReplaceChild("handL", CubeListBuilder.create()
+            .texOffs(12, 80).addBox(-1.3f, 0, -1.3f, 2.6f, 2.6f, 2.6f),
+            PartPose.offset(0, 10, 0));
+        root.getChild("base").addOrReplaceChild("thighL", CubeListBuilder.create()
+            .texOffs(24, 80).addBox(-1.7f, 0, -1.7f, 3.4f, 7, 3.4f),
+            PartPose.offset(2f, 1.5f, 0));
+        root.getChild("base").getChild("thighL").addOrReplaceChild("shinL", CubeListBuilder.create()
+            .texOffs(40, 80).addBox(-1.7f, 0, -1.7f, 3.4f, 7, 3.4f),
+            PartPose.offset(0, 7, 0));
+        root.getChild("base").getChild("thighL").getChild("shinL").addOrReplaceChild("footL", CubeListBuilder.create()
+            .texOffs(56, 80).addBox(-1.8f, 0, -4, 3.6f, 2, 5.4f),
+            PartPose.offset(0, 7, 0));
+        root.getChild("base").getChild("thighL").addOrReplaceChild("coatL", CubeListBuilder.create()
+            .texOffs(76, 80).addBox(-0.1f, 0, -0.1f, 0.2f, 0.2f, 0.2f),
+            PartPose.ZERO);
+        root.getChild("base").getChild("torso").addOrReplaceChild("armR", CubeListBuilder.create()
+            .texOffs(80, 80).addBox(-1.6f, 0, -1.6f, 3.2f, 10, 3.2f),
+            PartPose.offsetAndRotation(-7f, -10, 0, 0, 0, -0.04f));
+        root.getChild("base").getChild("torso").getChild("armR").addOrReplaceChild("foreR", CubeListBuilder.create()
+            .texOffs(96, 80).addBox(-1.4f, 0, -1.4f, 2.8f, 9, 2.8f)
+            .texOffs(108, 80).addBox(-1.2f, 8.6f, -1.2f, 2.4f, 1.6f, 2.4f),
+            PartPose.offsetAndRotation(0, 10, 0, -0.1f, 0, 0));
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").addOrReplaceChild("handR", CubeListBuilder.create()
+            .texOffs(0, 94).addBox(-1.3f, 0, -1.3f, 2.6f, 2.6f, 2.6f),
+            PartPose.offset(0, 10, 0));
+        root.getChild("base").addOrReplaceChild("thighR", CubeListBuilder.create()
+            .texOffs(12, 94).addBox(-1.7f, 0, -1.7f, 3.4f, 7, 3.4f),
+            PartPose.offset(-2f, 1.5f, 0));
+        root.getChild("base").getChild("thighR").addOrReplaceChild("shinR", CubeListBuilder.create()
+            .texOffs(28, 94).addBox(-1.7f, 0, -1.7f, 3.4f, 7, 3.4f),
+            PartPose.offset(0, 7, 0));
+        root.getChild("base").getChild("thighR").getChild("shinR").addOrReplaceChild("footR", CubeListBuilder.create()
+            .texOffs(44, 94).addBox(-1.8f, 0, -4, 3.6f, 2, 5.4f),
+            PartPose.offset(0, 7, 0));
+        root.getChild("base").getChild("thighR").addOrReplaceChild("coatR", CubeListBuilder.create()
+            .texOffs(64, 94).addBox(-0.1f, 0, -0.1f, 0.2f, 0.2f, 0.2f),
+            PartPose.ZERO);
         root.getChild("base").addOrReplaceChild("dress", CubeListBuilder.create()
-            .texOffs(0, 64).addBox(-6, -1, -3.5f, 12, 4, 7)
-            .texOffs(38, 64).addBox(-7.5f, 3, -4.5f, 15, 9, 9),
+            .texOffs(68, 94).addBox(-4.6f, -1, -3, 9.2f, 5, 6)
+            .texOffs(0, 105).addBox(-5.8f, 3, -4, 11.6f, 6.6f, 8),
             PartPose.ZERO);
         root.getChild("base").getChild("torso").getChild("neck").getChild("head").addOrReplaceChild("hair", CubeListBuilder.create()
-            .texOffs(86, 64).addBox(-4, -8, -4, 8, 2, 8)
-            .texOffs(0, 82).addBox(-4.5f, -7, -1, 9, 18, 5)
-            .texOffs(28, 82).addBox(-4.5f, -7, -4, 1.5f, 12, 4)
-            .texOffs(40, 82).addBox(3, -7, -4, 1.5f, 12, 4),
+            .texOffs(40, 105).addBox(-3.8f, -7.6f, -3.7f, 7.6f, 2.2f, 7.4f)
+            .texOffs(72, 105).addBox(-4, -6, 0.2f, 8, 17, 3.8f)
+            .texOffs(96, 105).addBox(-4.1f, -6.4f, -3.6f, 1.5f, 13, 4)
+            .texOffs(108, 105).addBox(2.6f, -6.4f, -3.6f, 1.5f, 13, 4),
             PartPose.ZERO);
-        root.getChild("base").getChild("torso").getChild("neck").getChild("head").addOrReplaceChild("bow", CubeListBuilder.create()
-            .texOffs(52, 82).addBox(-1, -10, -4, 2, 2, 2),
-            PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 112);
+        return mesh;
     }
 }

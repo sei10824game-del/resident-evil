@@ -15,24 +15,36 @@ import net.minecraft.resources.ResourceLocation;
 public class KipepeoModel extends GiantMothModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "kipepeo"), "main");
     public KipepeoModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 104); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = GiantMothModel.mesh();
         PartDefinition root = mesh.getRoot();
-        root.getChild("body").addOrReplaceChild("thorax", CubeListBuilder.create()
-            .texOffs(0, 64).addBox(-3, -3, -3.5f, 6, 6, 7),
-            PartPose.ZERO);
-        root.getChild("body").getChild("wingL").getChild("wingOutL").addOrReplaceChild("tail", CubeListBuilder.create()
-            .texOffs(26, 64).addBox(8, -0.5f, 3, 2, 1, 10),
-            PartPose.ZERO);
-        root.getChild("body").getChild("wingR").getChild("wingOutR").addOrReplaceChild("tail", CubeListBuilder.create()
-            .texOffs(50, 64).addBox(-10, -0.5f, 3, 2, 1, 10),
-            PartPose.ZERO);
-        root.getChild("body").getChild("wingL").addOrReplaceChild("spotL", CubeListBuilder.create()
-            .texOffs(74, 64).addBox(3, -0.7f, -2, 5, 1, 5),
-            PartPose.ZERO);
-        root.getChild("body").getChild("wingR").addOrReplaceChild("spotR", CubeListBuilder.create()
-            .texOffs(94, 64).addBox(-8, -0.7f, -2, 5, 1, 5),
-            PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 80);
+        root.getChild("body").addOrReplaceChild("abdomen", CubeListBuilder.create()
+            .texOffs(0, 64).addBox(-1.8f, -1.8f, 0, 3.6f, 3.6f, 8)
+            .texOffs(24, 64).addBox(-1.2f, -1.2f, 7, 2.4f, 2.4f, 7),
+            PartPose.offsetAndRotation(0f, 0.5f, 2.5f, -0.9f, 0f, 0f));
+        root.getChild("body").getChild("abdomen").addOrReplaceChild("tentK", CubeListBuilder.create()
+            .texOffs(44, 64).addBox(-0.7f, -0.7f, 0, 1.4f, 1.4f, 9),
+            PartPose.offsetAndRotation(0f, 0f, 13f, -0.4f, 0f, 0f));
+        root.getChild("body").addOrReplaceChild("wingL", CubeListBuilder.create()
+            .texOffs(66, 64).addBox(0, -0.4f, -6, 13, 0.8f, 12),
+            PartPose.offsetAndRotation(2.2f, -1.5f, 0f, 0f, 0f, -0.22f));
+        root.getChild("body").addOrReplaceChild("wingR", CubeListBuilder.create()
+            .texOffs(0, 77).addBox(-13, -0.4f, -6, 13, 0.8f, 12),
+            PartPose.offsetAndRotation(-2.2f, -1.5f, 0f, 0f, 0f, 0.22f));
+        root.getChild("body").getChild("wingL").addOrReplaceChild("wingOutL", CubeListBuilder.create()
+            .texOffs(50, 77).addBox(0, -0.4f, -7, 13, 0.8f, 11),
+            PartPose.offsetAndRotation(10f, 0f, 0f, 0f, 0f, -0.18f));
+        root.getChild("body").getChild("wingR").addOrReplaceChild("wingOutR", CubeListBuilder.create()
+            .texOffs(0, 90).addBox(-13, -0.4f, -7, 13, 0.8f, 11),
+            PartPose.offsetAndRotation(-10f, 0f, 0f, 0f, 0f, 0.18f));
+        root.getChild("body").addOrReplaceChild("wingBL", CubeListBuilder.create()
+            .texOffs(48, 90).addBox(0, -0.4f, -4, 11, 0.8f, 8),
+            PartPose.offsetAndRotation(2f, -1f, 3f, 0f, -0.55f, -0.12f));
+        root.getChild("body").addOrReplaceChild("wingBR", CubeListBuilder.create()
+            .texOffs(86, 90).addBox(-11, -0.4f, -4, 11, 0.8f, 8),
+            PartPose.offsetAndRotation(-2f, -1f, 3f, 0f, 0.55f, 0.12f));
+        return mesh;
     }
 }

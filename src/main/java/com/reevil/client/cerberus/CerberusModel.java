@@ -65,7 +65,7 @@ public class CerberusModel extends BioModel<CerberusEntity> {
 
         PartDefinition chest = body.addOrReplaceChild("chest", CubeListBuilder.create()
             .texOffs(0, 0).addBox(-3.5f, -3.5f, -10f, 7, 7, 10)
-            .texOffs(0, 28).addBox(-0.5f, -4.5f, -9f, 1, 1, 8), PartPose.ZERO);
+            .texOffs(0, 28).addBox(-0.5f, -4f, -9f, 1, 1, 8), PartPose.ZERO);
         PartDefinition hips = body.addOrReplaceChild("hips", CubeListBuilder.create()
             .texOffs(34, 0).addBox(-3f, -3f, 0f, 6, 6, 9), PartPose.ZERO);
 
@@ -79,9 +79,9 @@ public class CerberusModel extends BioModel<CerberusEntity> {
         head.addOrReplaceChild("jaw", CubeListBuilder.create()
             .texOffs(34, 28).addBox(-1.5f, 0f, -5f, 3, 2, 5), PartPose.offset(0f, 2f, -3.5f));
         head.addOrReplaceChild("earL", CubeListBuilder.create()
-            .texOffs(58, 28).addBox(-1f, -4f, -0.5f, 2, 4, 1), PartPose.offsetAndRotation(2f, -3f, -1f, 0f, 0f, 0.2f));
+            .texOffs(58, 28).addBox(-1f, -2.4f, -0.5f, 2, 4, 1), PartPose.offsetAndRotation(2f, -3f, -1f, 0f, 0f, 0.2f));
         head.addOrReplaceChild("earR", CubeListBuilder.create()
-            .texOffs(58, 28).addBox(-1f, -4f, -0.5f, 2, 4, 1), PartPose.offsetAndRotation(-2f, -3f, -1f, 0f, 0f, -0.2f));
+            .texOffs(58, 28).addBox(-1f, -2.4f, -0.5f, 2, 4, 1), PartPose.offsetAndRotation(-2f, -3f, -1f, 0f, 0f, -0.2f));
 
         for (int s = 0; s < 2; s++) {
             String p = s == 0 ? "fl" : "fr";
@@ -89,7 +89,7 @@ public class CerberusModel extends BioModel<CerberusEntity> {
             PartDefinition up = chest.addOrReplaceChild(p + "Upper", CubeListBuilder.create()
                 .texOffs(40, 17).addBox(-1f, -1f, -1.5f, 2, 6, 3), PartPose.offset(x, 2f, -7.5f));
             PartDefinition lo = up.addOrReplaceChild(p + "Lower", CubeListBuilder.create()
-                .texOffs(0, 37).addBox(-1f, 0f, -1f, 2, 3, 2), PartPose.offset(0f, 5f, 0f));
+                .texOffs(0, 37).addBox(-1f, 0f, -1f, 2, 3, 2, new net.minecraft.client.model.geom.builders.CubeDeformation(0f, 0.6f, 0f)), PartPose.offset(0f, 5f, 0f));
             lo.addOrReplaceChild(p + "Paw", CubeListBuilder.create()
                 .texOffs(18, 37).addBox(-1f, 0f, -2f, 2, 1, 3), PartPose.offset(0f, 3f, 0f));
 

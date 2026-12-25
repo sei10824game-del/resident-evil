@@ -20,7 +20,7 @@ public class Re4rKrauserModel extends KrauserModel {
         com.reevil.anim.AnimClip c = com.reevil.client.remake.RemakeClips.re4r_krauser(id);
         return c != null ? c : super.clip(e, id);
     }
-    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 192); }
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 184); }
     /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
     public static MeshDefinition ownMesh() {
         MeshDefinition mesh = KrauserModel.ownMesh();
@@ -36,11 +36,6 @@ public class Re4rKrauserModel extends KrauserModel {
             .texOffs(60, 168).addBox(-3.6f, -5, -3.7f, 1, 4, 0.8f)
             .texOffs(64, 168).addBox(-4, -8, -4, 8, 2, 8),
             PartPose.ZERO);
-        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").addOrReplaceChild("blade", CubeListBuilder.create()
-            .texOffs(96, 168).addBox(-0.8f, -2, -1.5f, 1.6f, 4, 3)
-            .texOffs(106, 168).addBox(-0.4f, 2, -1, 0.8f, 22, 2)
-            .texOffs(112, 168).addBox(-0.4f, 20, -1.5f, 0.8f, 4, 1),
-            PartPose.offsetAndRotation(0, 2, -1, -0.4f, 0, 0));
         return mesh;
     }
 }

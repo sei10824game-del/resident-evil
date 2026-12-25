@@ -50,8 +50,22 @@ public abstract class BioModel<T extends BioMonster> extends EntityModel<T> {
 
     protected ModelPart bone(String name) { return bones.get(name); }
 
+    private static final java.util.regex.Pattern SOLE = java.util.regex.Pattern.compile("(?i).*/((foot|paw|hand|shin|toe)[^/]*|[fh]l[LR](/[^/]*)*)");
+    private boolean grounded;
+    /** Several rigs were built with legs longer than the hip is high: raise the whole body until the lowest foot or hand of the rest pose stands on the floor (y = 24). */
+    private void ground() {
+        grounded = true; float[] low = {0};
+        root.visit(new PoseStack(), (pose, path, i, c) -> {
+            if (!SOLE.matcher(path).matches()) return;
+            for (int k = 0; k < 8; k++) low[0] = Math.max(low[0], new org.joml.Vector4f(((k & 1) == 0 ? c.minX : c.maxX) / 16f, ((k & 2) == 0 ? c.minY : c.maxY) / 16f, ((k & 4) == 0 ? c.minZ : c.maxZ) / 16f, 1).mul(pose.pose()).y * 16f - 24f);
+        });
+        if (low[0] < 0.5f) return;
+        for (int i = 0; i < names.size(); i++) if (paths.get(i).indexOf('/') < 0) rest.get(names.get(i))[1] -= low[0];
+    }
+
     /** Reset all registered bones to rest pose. Call at the start of setupAnim. */
     protected void resetPose() {
+        if (!grounded) ground();
         for (Map.Entry<String, ModelPart> e : bones.entrySet()) {
             float[] r = rest.get(e.getKey()); ModelPart p = e.getValue();
             p.x = r[0]; p.y = r[1]; p.z = r[2]; p.xRot = r[3]; p.yRot = r[4]; p.zRot = r[5];
@@ -95,7 +109,7 @@ public abstract class BioModel<T extends BioMonster> extends EntityModel<T> {
         }
         extraAnim(e, limbSwing, limbSwingAmount, age, headYaw, headPitch);
         motion.finish(e, hurt, tall);
-        com.reevil.client.canon.CanonVisuals.apply(root, e);
+        com.reevil.client.canon.CanonVisuals.apply(root, e, age, limbSwing * 0.66f, Math.min(1f, limbSwingAmount));
     }
 
     /** Hook after clip application (e.g. death pose, form-specific tweaks). */

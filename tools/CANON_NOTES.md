@@ -35,3 +35,11 @@ Corrections found when auditing against the wiki (fandom pages are blocked for c
   Mia picks up the chainsaw once wounded (mut 1: chainsaw swing / lunge). Del Lago's boat attack is Neptune's tail slap (ejects boat passengers), inherited.
 - Ustanak: attachments by mut (claw + cage / gun / needle claw) with the wiki attack table (Shot, Battering Ram, Grenade, Kick, Overhead Smash, Cage Deposit, Blood Drain, Extending Claw).
 - Ivy (Plant 43 page): ranged acid glob added; vine lash and grab-with-acid already present. Tyrant T-002, Mr. X: the wiki has no attack table beyond what is implemented; Salazar has no gameplay page.
+- Fourth pass (size / shape / attack audit of all 105 creatures against reference pictures and /gameplay pages):
+  - Wrong body plan, rebuilt on another rig: Drain Deimos, Brain Sucker, Novistador (insects, were lickers/moths), Hunter Gamma (hunter), Quick Molded (crawls on all fours), Reaper, Napad, HAOS (7 m), Uroboros Mkono, Moreau.
+  - Whole-body transformations with their own hitbox and scale: Dimitrescu (dragon), Heisenberg (scrap machine with drill and saw), Moreau (giant fish), Saddler (eye stalk and spider legs), Armadura (Plaga out of the helmet).
+  - Rebuilt silhouettes: Garrador, Crow, Plant 42, Ivy, Salazar, Regenerador, Iron Maiden, Pale Head, Verdugo, Hunter Beta, Grave Digger, Sturm, Urias, Miranda, Mia, Ndesu and the remake versions of these.
+  - The ganado and licker rigs stood 0.4-0.7 m deep in the floor: `BioModel.ground()` now lifts any rig until its soles touch the ground.
+  - Creatures no longer keep moves inherited from the rig they were built on (REPL): see the audit block in `canon_moves.py`. New effects: `execute` (finishers on weak prey), `shot("rock")` (visible boulder).
+  - Kept on purpose: finishers need prey at 30-60 % health instead of killing outright; transformed bosses (4-6 m) stay smaller than in the games so that they still fit into the structures.
+

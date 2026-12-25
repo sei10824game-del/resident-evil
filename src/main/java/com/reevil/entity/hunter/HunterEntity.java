@@ -120,9 +120,9 @@ public class HunterEntity extends BioMonster {
     public boolean hurt(DamageSource src, float amount) {
         boolean r = super.hurt(src, amount);
         if (r && !level().isClientSide && isAlive()) {
-            if (getForm() == 0 && getHealth() < getMaxHealth() * 0.4f) {
+            if (canEnrage() && getForm() == 0 && getHealth() < getMaxHealth() * 0.4f) {
                 enrage();
-            } else if (src.is(DamageTypeTags.IS_PROJECTILE) && dodgeCd <= 0 && onGround() && !isMoving()) {
+            } else if (acrobatic() && src.is(DamageTypeTags.IS_PROJECTILE) && dodgeCd <= 0 && onGround() && !isMoving()) {
                 dodgeCd = 50;
                 int pick = getRandom().nextInt(3);
                 startMove(byId(pick == 0 ? BACKFLIP : pick == 1 ? SIDE_L : SIDE_R));
@@ -130,6 +130,10 @@ public class HunterEntity extends BioMonster {
         }
         return r;
     }
+
+    /** relatives built on this rig: red enraged form / backflips and side hops out of the line of fire */
+    protected boolean canEnrage() { return true; }
+    protected boolean acrobatic() { return true; }
 
     private void enrage() {
         setForm(1);

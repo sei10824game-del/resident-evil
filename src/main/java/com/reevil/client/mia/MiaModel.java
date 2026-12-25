@@ -15,78 +15,83 @@ import net.minecraft.resources.ResourceLocation;
 public class MiaModel extends JillModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "mia"), "main");
     public MiaModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 144); }
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 128); }
     /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
     public static MeshDefinition ownMesh() {
         MeshDefinition mesh = JillModel.mesh();
         PartDefinition root = mesh.getRoot();
         root.getChild("base").getChild("torso").getChild("neck").getChild("head").getChild("hatBrim").addOrReplaceChild("hatCrown", CubeListBuilder.create(), PartPose.ZERO);
         root.getChild("base").getChild("torso").getChild("neck").getChild("head").addOrReplaceChild("hatBrim", CubeListBuilder.create(), PartPose.ZERO);
+        root.getChild("base").getChild("torso").getChild("neck").getChild("head").addOrReplaceChild("bob", CubeListBuilder.create(), PartPose.ZERO);
+        root.getChild("base").getChild("torso").addOrReplaceChild("device", CubeListBuilder.create(), PartPose.ZERO);
         root.addOrReplaceChild("base", CubeListBuilder.create()
-            .texOffs(0, 64).addBox(-3.8f, -1.5f, -2.2f, 7.6f, 3, 4.4f),
+            .texOffs(0, 64).addBox(-3.8f, -1.5f, -2.2f, 7.6f, 3.4f, 4.4f),
             PartPose.offset(0, 6.5f, 0));
         root.getChild("base").addOrReplaceChild("torso", CubeListBuilder.create()
-            .texOffs(26, 64).addBox(-3.8f, -10, -2.2f, 7.6f, 10, 4.4f),
+            .texOffs(26, 64).addBox(-3.8f, -10, -2.3f, 7.6f, 10.4f, 4.6f),
             PartPose.offset(0, -1.5f, 0));
         root.getChild("base").getChild("torso").addOrReplaceChild("neck", CubeListBuilder.create()
-            .texOffs(52, 64).addBox(-1.4f, -1, -1.4f, 2.8f, 2, 2.8f),
+            .texOffs(52, 64).addBox(-1.2f, -2, -1.2f, 2.4f, 3, 2.4f),
             PartPose.offset(0, -10, 0));
         root.getChild("base").getChild("torso").getChild("neck").addOrReplaceChild("head", CubeListBuilder.create()
-            .texOffs(64, 64).addBox(-3.3f, -7, -3.3f, 6.6f, 7, 6.6f)
-            .texOffs(92, 64).addBox(-3.6f, -8, -3.6f, 7.2f, 2.4f, 7.2f)
-            .texOffs(0, 79).addBox(-3.6f, -6, 2.4f, 7.2f, 8, 1.4f)
-            .texOffs(20, 79).addBox(-3.8f, -7, -3.2f, 1, 7, 6.4f)
-            .texOffs(36, 79).addBox(2.8f, -7, -3.2f, 1, 7, 6.4f),
+            .texOffs(64, 64).addBox(-3, -6.8f, -3, 6, 6.8f, 6),
             PartPose.offset(0, -1, 0));
         root.getChild("base").getChild("torso").addOrReplaceChild("armL", CubeListBuilder.create()
-            .texOffs(52, 79).addBox(-1.7f, 0, -1.7f, 3.4f, 5, 3.4f)
-            .texOffs(68, 79).addBox(-1.8f, 5, -1.8f, 3.6f, 4, 3.6f),
+            .texOffs(88, 64).addBox(-1.5f, 0, -1.5f, 3, 9, 3),
             PartPose.offsetAndRotation(6.5f, -9, 0, 0, 0, 0.04f));
         root.getChild("base").getChild("torso").getChild("armL").addOrReplaceChild("foreL", CubeListBuilder.create()
-            .texOffs(84, 79).addBox(-1.7f, 0, -1.7f, 3.4f, 9, 3.4f),
+            .texOffs(100, 64).addBox(-1.3f, 0, -1.3f, 2.6f, 9, 2.6f),
             PartPose.offsetAndRotation(0, 9, 0, -0.1f, 0, 0));
         root.getChild("base").getChild("torso").getChild("armL").getChild("foreL").addOrReplaceChild("handL", CubeListBuilder.create()
-            .texOffs(100, 79).addBox(-1.7f, 0, -1.7f, 3.4f, 3, 3.4f),
+            .texOffs(112, 64).addBox(-1.3f, 0, -1.3f, 2.6f, 3, 2.6f),
             PartPose.offset(0, 9, 0));
         root.getChild("base").addOrReplaceChild("thighL", CubeListBuilder.create()
-            .texOffs(0, 93).addBox(-2, 0, -2, 4, 7, 4),
+            .texOffs(0, 80).addBox(-1.9f, 0, -1.9f, 3.8f, 7, 3.8f),
             PartPose.offset(2f, 1.5f, 0));
         root.getChild("base").getChild("thighL").addOrReplaceChild("shinL", CubeListBuilder.create()
-            .texOffs(16, 93).addBox(-1.9f, 0, -1.9f, 3.8f, 7, 3.8f),
+            .texOffs(16, 80).addBox(-1.7f, 0, -1.7f, 3.4f, 7, 3.4f),
             PartPose.offset(0, 7, 0));
         root.getChild("base").getChild("thighL").getChild("shinL").addOrReplaceChild("footL", CubeListBuilder.create()
-            .texOffs(32, 93).addBox(-2, 0, -4.4f, 4, 2.4f, 6),
+            .texOffs(32, 80).addBox(-1.7f, 0, -4.2f, 3.4f, 2, 5.6f),
             PartPose.offset(0, 7, 0));
         root.getChild("base").getChild("thighL").addOrReplaceChild("coatL", CubeListBuilder.create()
-            .texOffs(52, 93).addBox(-0.1f, 0, -0.1f, 0.2f, 0.2f, 0.2f),
+            .texOffs(52, 80).addBox(-0.1f, 0, -0.1f, 0.2f, 0.2f, 0.2f),
             PartPose.ZERO);
         root.getChild("base").getChild("torso").addOrReplaceChild("armR", CubeListBuilder.create()
-            .texOffs(56, 93).addBox(-1.7f, 0, -1.7f, 3.4f, 5, 3.4f)
-            .texOffs(72, 93).addBox(-1.8f, 5, -1.8f, 3.6f, 4, 3.6f),
+            .texOffs(56, 80).addBox(-1.5f, 0, -1.5f, 3, 9, 3),
             PartPose.offsetAndRotation(-6.5f, -9, 0, 0, 0, -0.04f));
         root.getChild("base").getChild("torso").getChild("armR").addOrReplaceChild("foreR", CubeListBuilder.create()
-            .texOffs(88, 93).addBox(-1.7f, 0, -1.7f, 3.4f, 9, 3.4f),
+            .texOffs(68, 80).addBox(-1.3f, 0, -1.3f, 2.6f, 9, 2.6f),
             PartPose.offsetAndRotation(0, 9, 0, -0.1f, 0, 0));
         root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").addOrReplaceChild("handR", CubeListBuilder.create()
-            .texOffs(104, 93).addBox(-1.7f, 0, -1.7f, 3.4f, 3, 3.4f),
+            .texOffs(80, 80).addBox(-1.3f, 0, -1.3f, 2.6f, 3, 2.6f),
             PartPose.offset(0, 9, 0));
         root.getChild("base").addOrReplaceChild("thighR", CubeListBuilder.create()
-            .texOffs(0, 106).addBox(-2, 0, -2, 4, 7, 4),
+            .texOffs(92, 80).addBox(-1.9f, 0, -1.9f, 3.8f, 7, 3.8f),
             PartPose.offset(-2f, 1.5f, 0));
         root.getChild("base").getChild("thighR").addOrReplaceChild("shinR", CubeListBuilder.create()
-            .texOffs(16, 106).addBox(-1.9f, 0, -1.9f, 3.8f, 7, 3.8f),
+            .texOffs(108, 80).addBox(-1.7f, 0, -1.7f, 3.4f, 7, 3.4f),
             PartPose.offset(0, 7, 0));
         root.getChild("base").getChild("thighR").getChild("shinR").addOrReplaceChild("footR", CubeListBuilder.create()
-            .texOffs(32, 106).addBox(-2, 0, -4.4f, 4, 2.4f, 6),
+            .texOffs(0, 92).addBox(-1.7f, 0, -4.2f, 3.4f, 2, 5.6f),
             PartPose.offset(0, 7, 0));
         root.getChild("base").getChild("thighR").addOrReplaceChild("coatR", CubeListBuilder.create()
-            .texOffs(52, 106).addBox(-0.1f, 0, -0.1f, 0.2f, 0.2f, 0.2f),
+            .texOffs(20, 92).addBox(-0.1f, 0, -0.1f, 0.2f, 0.2f, 0.2f),
             PartPose.ZERO);
+        root.getChild("base").getChild("torso").getChild("neck").getChild("head").addOrReplaceChild("hair", CubeListBuilder.create()
+            .texOffs(24, 92).addBox(-3.5f, -7.3f, -3.4f, 7, 2, 7)
+            .texOffs(52, 92).addBox(-3.6f, -6, 0.2f, 7.2f, 13, 3.4f)
+            .texOffs(76, 92).addBox(-3.6f, -6, -3.2f, 1.2f, 9, 3.4f)
+            .texOffs(88, 92).addBox(2.4f, -6, -3.2f, 1.2f, 9, 3.4f),
+            PartPose.ZERO);
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").addOrReplaceChild("knife", CubeListBuilder.create()
+            .texOffs(100, 92).addBox(-0.6f, -2, -0.6f, 1.2f, 3.6f, 1.2f)
+            .texOffs(108, 92).addBox(-0.4f, 1.4f, -0.9f, 0.8f, 7, 1.8f),
+            PartPose.offsetAndRotation(0f, 1.5f, 0f, -1.6f, 0f, 0f));
         root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").addOrReplaceChild("csaw", CubeListBuilder.create()
-            .texOffs(56, 106).addBox(-1.8f, -3, -3, 3.6f, 5, 10)
-            .texOffs(84, 106).addBox(-1, -2, -17, 2, 3, 14)
-            .texOffs(0, 123).addBox(-1.5f, -2.5f, -17, 3, 1, 14),
-            PartPose.offsetAndRotation(0, 2, -1, 1.74f, 0, 0));
+            .texOffs(0, 109).addBox(-1.8f, -3, -2, 3.6f, 7, 5)
+            .texOffs(18, 109).addBox(-0.6f, 4, -1, 1.2f, 15, 3.4f),
+            PartPose.offsetAndRotation(0f, 1.5f, 0f, -1.6f, 0f, 0f));
         return mesh;
     }
 }

@@ -111,6 +111,27 @@ public class ModelShot {
         return net.minecraft.core.Registry.register(reg, rl, net.minecraft.world.entity.EntityType.Builder.createNothing(net.minecraft.world.entity.MobCategory.MONSTER).build(id));
     }
 
+    /** -Dshot.sizes=true: size of the body as drawn (blocks = metres) next to the hitbox, and every attack */
+    static void sizes(String id, Path src, Path renderer, Rig rig, int[] px, int tw, int th, com.reevil.entity.BioMonster e) throws Exception {
+        rig.dropInvisible(px, tw, th); boolean[] hid = new boolean[rig.n]; rig.hidden(hid);
+        PoseStack ps = new PoseStack(); float[] cs = e.canonSize(); if (cs != null) ps.scale(cs[2], cs[3], cs[2]);
+        Class<?> rc = Class.forName("com.reevil.client." + src.relativize(renderer).toString().replace(".java", "").replace('/', '.')); Object r = unsafe.allocateInstance(rc);
+        find: for (Class<?> k = rc; k != Object.class; k = k.getSuperclass()) for (Method m : k.getDeclaredMethods()) if (m.getName().equals("scale") && m.getParameterCount() == 3 && !m.isBridge()) { m.setAccessible(true); m.invoke(r, e, ps, 0f); break find; }
+        org.joml.Matrix4f at = new org.joml.Matrix4f(ps.last().pose());
+        Q q = new Q(); SkinMesh.build(rig, hid, SkinMesh.voxelFor(rig, 3600) * 1.7f).render(rig, hid, ps, q, 0, 0, 1, 1, 1, 1);
+        float[] lo = {1e9f, 1e9f, 1e9f}, hi = {-1e9f, -1e9f, -1e9f}; for (float[] v : q.v) for (int i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], v[i]); hi[i] = Math.max(hi[i], v[i]); }
+        float top = Float.NaN; Field sf = Rig.class.getDeclaredField("skull"), pf = Rig.class.getDeclaredField("parts"), rf = Rig.class.getDeclaredField("parent"); sf.setAccessible(true); pf.setAccessible(true); rf.setAccessible(true); Object sk = sf.get(rig);
+        if (sk != null) {   // top of the head without hats and raised weapons, measured from the ground
+            Class<?> bc = sk.getClass(); Field bf = bc.getDeclaredField("bone"), cf = bc.getDeclaredField("c"), hf = bc.getDeclaredField("h"); bf.setAccessible(true); cf.setAccessible(true); hf.setAccessible(true);
+            List<Integer> chain = new ArrayList<>(); for (int k = bf.getInt(sk); k >= 0; k = ((List<Integer>) rf.get(rig)).get(k)) chain.add(0, k);
+            float ground = new org.joml.Vector4f(0, 1.5f, 0, 1).mul(ps.last().pose()).y; for (int k : chain) ((List<ModelPart>) pf.get(rig)).get(k).translateAndRotate(ps);
+            float[] c = (float[]) cf.get(sk), h = (float[]) hf.get(sk); top = -1e9f; for (int k = 0; k < 8; k++) top = Math.max(top, ground - new org.joml.Vector4f((c[0] + ((k & 1) * 2 - 1) * h[0]) / 16, (c[1] + ((k >> 1 & 1) * 2 - 1) * h[1]) / 16, (c[2] + ((k >> 2) * 2 - 1) * h[2]) / 16, 1).mul(ps.last().pose()).y);
+        }
+        StringBuilder b = new StringBuilder(); try { for (var m : e.allMoves()) b.append(' ').append(m.id).append(':').append(m.name).append('(').append(m.damage).append(',').append(m.maxRange).append(')'); } catch (Throwable x) { b.append(" moves? ").append(x); }
+        float floor = new org.joml.Vector4f(0, 1.5f, 0, 1).mul(at).y;
+        System.out.printf("%nSIZE %s head=%.2f h=%.2f sunk=%.2f w=%.2f d=%.2f hit=%s moves%s%n", id, top, floor - lo[1], hi[1] - floor, hi[0] - lo[0], hi[2] - lo[2], cs == null ? "type" : cs[0] + "x" + cs[1], b);
+    }
+
     static Map<String, Integer> vars;
     static sun.misc.Unsafe unsafe;
     static int bad, pct;
@@ -156,11 +177,12 @@ public class ModelShot {
                     if (im2.getWidth() * lh != im2.getHeight() * lw) { System.out.println("TEXSIZE " + id + ": " + fn + ".png is " + im2.getWidth() + "x" + im2.getHeight() + " but the model layer is " + lw + "x" + lh); bad++; }
                 } }
                 // real setupAnim on a constructor-less entity (no world needed): idle pose + the model's own hide/scale logic
+                Object ent = null;
                 Matcher em = Pattern.compile("import (com\\.reevil\\.entity\\.[\\w.]+Entity);").matcher(txt);
                 if (em.find()) try {
                     Class<?> ec;   // the creature's own entity class (it may override what its renderer's generic parent shows, e.g. hasHat)
                     try { ec = Class.forName("com.reevil.entity." + id.replace("_", "") + "." + reg.group(2).replace("Renderer", "Entity")); } catch (ClassNotFoundException x) { ec = Class.forName(em.group(1)); }
-                    Object e = unsafe.allocateInstance(ec);
+                    Object e = unsafe.allocateInstance(ec); ent = e;
                     Field tf = net.minecraft.world.entity.Entity.class.getDeclaredField("type"); tf.setAccessible(true); tf.set(e, typeFor(id));
                     Field df = net.minecraft.world.entity.Entity.class.getDeclaredField("entityData"); df.setAccessible(true);
                     Field pf = net.minecraft.world.entity.Entity.class.getDeclaredField("position"); pf.setAccessible(true); pf.set(e, net.minecraft.world.phys.Vec3.ZERO);
@@ -168,7 +190,8 @@ public class ModelShot {
                     Method dm = null;
                     for (Class<?> k = ec; dm == null; k = k.getSuperclass()) try { dm = k.getDeclaredMethod("defineSynchedData"); } catch (NoSuchMethodException x) { }
                     dm.setAccessible(true); dm.invoke(e);
-                    ((com.reevil.entity.BioMonster) e).setMut(vars.get("mut")); ((com.reevil.entity.BioMonster) e).setForm(vars.get("form"));
+                    try { ((com.reevil.entity.BioMonster) e).setMut(vars.get("mut")); } catch (NullPointerException poseless) { }   // the value is stored; only the hitbox refresh needs a real entity
+                    ((com.reevil.entity.BioMonster) e).setForm(vars.get("form"));
                     if (vars.get("move") > 0) {   // attack pose: move id at pct% of its clip
                         var ed = ((net.minecraft.world.entity.Entity) e).getEntityData(); int[] val = {vars.get("move"), pct, 100}; String[] fn = {"DATA_MOVE", "DATA_MOVE_TICK", "DATA_MOVE_DUR"};
                         for (int i = 0; i < 3; i++) { Field f = com.reevil.entity.BioMonster.class.getDeclaredField(fn[i]); f.setAccessible(true); ed.set((net.minecraft.network.syncher.EntityDataAccessor<Integer>) f.get(null), val[i]); }
@@ -183,6 +206,7 @@ public class ModelShot {
                 if (Boolean.getBoolean("shot.heads")) { System.out.println("HEAD " + id + " " + t.getFileName() + " " + rig.headRect(tw, th)); continue; }
                 Q q = new Q();
                 long t0 = System.nanoTime();
+                if (Boolean.getBoolean("shot.sizes")) { sizes(id, src, renderers.get(reg.group(2)), rig, px, tw, th, (com.reevil.entity.BioMonster) ent); continue; }
                 if (CUBES || tex == null) root.render(new PoseStack(), q, 0, 0);
                 else {
                     rig.dropInvisible(px, tw, th);

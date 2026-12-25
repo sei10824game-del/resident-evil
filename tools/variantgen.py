@@ -33,7 +33,7 @@ def paint_cube(t, u, v, w, h, d, sty, tint, rng):
             for _ in range(max(1, ww * hh // 18)):
                 px, py = x + rng.randrange(ww), y + rng.randrange(hh)
                 for _ in range(rng.randint(2, 5)):
-                    t.px_set(px, py, (200, 36, 30)); px = min(max(px + rng.choice((-1, 0, 1)), x), x + ww - 1); py = min(max(py + 1, y), y + hh - 1)
+                    t.px_set(px, py, sty.get('vc', (200, 36, 30))); px = min(max(px + rng.choice((-1, 0, 1)), x), x + ww - 1); py = min(max(py + 1, y), y + hh - 1)
     elif det == 'face':
         hc = sty.get('hc', (40, 36, 34)); ec = sty.get('ec', (16, 10, 10)); mc = sty.get('mc', (70, 20, 24))
         for nm in ('top', 'back'): x, y, ww, hh = fc[nm]; t.rect(x, y, ww, hh, hc, 0.08)
@@ -46,8 +46,8 @@ def paint_cube(t, u, v, w, h, d, sty, tint, rng):
         else:
             t.rect(fx + max(1, fw // 5), ey, max(1, fw // 5), 1, ec, 0); t.rect(fx + fw - 2 * max(1, fw // 5), ey, max(1, fw // 5), 1, ec, 0)
         if sty.get('beard'):
-            t.rect(fx, fy + int(fh * 0.62), fw, fh - int(fh * 0.62), hc, 0.08)
-            for nm in ('left', 'right'): x, y, ww, hh = fc[nm]; t.rect(x, y + hh // 2, ww, hh - hh // 2, hc, 0.08)
+            bc = sty.get('bc', hc); t.rect(fx, fy + int(fh * 0.62), fw, fh - int(fh * 0.62), bc, 0.08)
+            for nm in ('left', 'right'): x, y, ww, hh = fc[nm]; q = max(1, ww * 5 // 9); t.rect(x + ww - q if x < fx else x, y + hh // 2, q, hh - hh // 2, bc, 0.08)
         t.rect(fx + fw // 4, fy + int(fh * 0.8), max(2, fw // 2), 1, mc, 0.05)
         if sty.get('fringe'): t.rect(fx, fy, fw, max(2, int(fh * 0.5)), hc, 0.08)
     elif det == 'bruise':

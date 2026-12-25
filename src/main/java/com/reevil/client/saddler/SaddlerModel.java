@@ -15,7 +15,9 @@ import net.minecraft.resources.ResourceLocation;
 public class SaddlerModel extends NemesisModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "saddler"), "main");
     public SaddlerModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 368); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = NemesisModel.mesh();
         PartDefinition root = mesh.getRoot();
         root.getChild("base").getChild("torso").getChild("neck").getChild("head").addOrReplaceChild("hatBrim", CubeListBuilder.create(), PartPose.ZERO);
@@ -92,15 +94,15 @@ public class SaddlerModel extends NemesisModel {
             .texOffs(0, 194).addBox(-3.9f, 0, -4, 7.8f, 1.2f, 8),
             PartPose.ZERO);
         root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").addOrReplaceChild("staff", CubeListBuilder.create()
-            .texOffs(32, 194).addBox(-0.5f, -14, -0.5f, 1, 40, 1)
-            .texOffs(36, 194).addBox(-1, -10, -1, 2, 1.2f, 2)
-            .texOffs(44, 194).addBox(-1.5f, -19, -1.5f, 3, 6, 3)
-            .texOffs(56, 194).addBox(-3, -22, -0.5f, 1, 7, 1)
-            .texOffs(60, 194).addBox(2, -22, -0.5f, 1, 7, 1)
-            .texOffs(64, 194).addBox(-0.5f, -26, -0.5f, 1, 6, 1)
-            .texOffs(68, 194).addBox(-2, -25, 1, 1, 6, 1)
-            .texOffs(72, 194).addBox(1, -24, -2, 1, 6, 1)
-            .texOffs(76, 194).addBox(-1, -21, -2.5f, 1, 5, 1),
+            .texOffs(32, 194).addBox(-0.5f, -40, -0.5f, 1, 40, 1)
+            .texOffs(36, 194).addBox(-1, -36, -1, 2, 1.2f, 2)
+            .texOffs(44, 194).addBox(-1.5f, -45, -1.5f, 3, 6, 3)
+            .texOffs(56, 194).addBox(-3, -48, -0.5f, 1, 7, 1)
+            .texOffs(60, 194).addBox(2, -48, -0.5f, 1, 7, 1)
+            .texOffs(64, 194).addBox(-0.5f, -52, -0.5f, 1, 6, 1)
+            .texOffs(68, 194).addBox(-2, -51, 1, 1, 6, 1)
+            .texOffs(72, 194).addBox(1, -50, -2, 1, 6, 1)
+            .texOffs(76, 194).addBox(-1, -47, -2.5f, 1, 5, 1),
             PartPose.offsetAndRotation(0, 2, -1, 0, 0, 0));
         root.getChild("base").addOrReplaceChild("robe", CubeListBuilder.create()
             .texOffs(80, 194).addBox(-5.5f, -1, -3.5f, 11, 7, 7)
@@ -118,6 +120,58 @@ public class SaddlerModel extends NemesisModel {
             .texOffs(32, 254).addBox(-6, -12.5f, -3, 12, 3, 6)
             .texOffs(68, 254).addBox(-4.5f, -9, -2.6f, 9, 5, 1),
             PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 264);
+        root.getChild("base").addOrReplaceChild("legMA", CubeListBuilder.create()
+            .texOffs(88, 254).addBox(-2, 0, -2, 4, 22, 4),
+            PartPose.offsetAndRotation(4f, -2f, -3f, 0f, 0.55f, -2.2f));
+        root.getChild("base").getChild("legMA").addOrReplaceChild("legNA", CubeListBuilder.create()
+            .texOffs(104, 254).addBox(-1.6f, 0, -1.6f, 3.2f, 24, 3.2f),
+            PartPose.offsetAndRotation(0f, 21f, 0f, 0f, 0f, 1.75f));
+        root.getChild("base").getChild("legMA").getChild("legNA").addOrReplaceChild("clawMA", CubeListBuilder.create()
+            .texOffs(0, 282).addBox(-1.1f, 0, -1.1f, 2.2f, 11, 2.2f),
+            PartPose.offsetAndRotation(0f, 23f, 0f, 0f, 0f, 0.35f));
+        root.getChild("base").addOrReplaceChild("legMB", CubeListBuilder.create()
+            .texOffs(12, 282).addBox(-2, 0, -2, 4, 22, 4),
+            PartPose.offsetAndRotation(-4f, -2f, -3f, 0f, -0.55f, 2.2f));
+        root.getChild("base").getChild("legMB").addOrReplaceChild("legNB", CubeListBuilder.create()
+            .texOffs(28, 282).addBox(-1.6f, 0, -1.6f, 3.2f, 24, 3.2f),
+            PartPose.offsetAndRotation(0f, 21f, 0f, 0f, 0f, -1.75f));
+        root.getChild("base").getChild("legMB").getChild("legNB").addOrReplaceChild("clawMB", CubeListBuilder.create()
+            .texOffs(44, 282).addBox(-1.1f, 0, -1.1f, 2.2f, 11, 2.2f),
+            PartPose.offsetAndRotation(0f, 23f, 0f, 0f, 0f, -0.35f));
+        root.getChild("base").addOrReplaceChild("legMC", CubeListBuilder.create()
+            .texOffs(56, 282).addBox(-2, 0, -2, 4, 22, 4),
+            PartPose.offsetAndRotation(4f, -2f, 3f, 0f, -0.55f, -2.2f));
+        root.getChild("base").getChild("legMC").addOrReplaceChild("legNC", CubeListBuilder.create()
+            .texOffs(72, 282).addBox(-1.6f, 0, -1.6f, 3.2f, 24, 3.2f),
+            PartPose.offsetAndRotation(0f, 21f, 0f, 0f, 0f, 1.75f));
+        root.getChild("base").getChild("legMC").getChild("legNC").addOrReplaceChild("clawMC", CubeListBuilder.create()
+            .texOffs(88, 282).addBox(-1.1f, 0, -1.1f, 2.2f, 11, 2.2f),
+            PartPose.offsetAndRotation(0f, 23f, 0f, 0f, 0f, 0.35f));
+        root.getChild("base").addOrReplaceChild("legMD", CubeListBuilder.create()
+            .texOffs(100, 282).addBox(-2, 0, -2, 4, 22, 4),
+            PartPose.offsetAndRotation(-4f, -2f, 3f, 0f, 0.55f, 2.2f));
+        root.getChild("base").getChild("legMD").addOrReplaceChild("legND", CubeListBuilder.create()
+            .texOffs(0, 310).addBox(-1.6f, 0, -1.6f, 3.2f, 24, 3.2f),
+            PartPose.offsetAndRotation(0f, 21f, 0f, 0f, 0f, -1.75f));
+        root.getChild("base").getChild("legMD").getChild("legND").addOrReplaceChild("clawMD", CubeListBuilder.create()
+            .texOffs(16, 310).addBox(-1.1f, 0, -1.1f, 2.2f, 11, 2.2f),
+            PartPose.offsetAndRotation(0f, 23f, 0f, 0f, 0f, -0.35f));
+        root.getChild("base").addOrReplaceChild("massM", CubeListBuilder.create()
+            .texOffs(28, 310).addBox(-7, -5, -6, 14, 9, 13),
+            PartPose.ZERO);
+        root.getChild("base").getChild("torso").getChild("neck").addOrReplaceChild("stalkM", CubeListBuilder.create()
+            .texOffs(82, 310).addBox(-1.8f, -11, -1.8f, 3.6f, 12, 3.6f),
+            PartPose.offsetAndRotation(0f, -3f, 0f, -0.3f, 0f, 0f));
+        root.getChild("base").getChild("torso").getChild("neck").getChild("stalkM").addOrReplaceChild("orbM", CubeListBuilder.create()
+            .texOffs(98, 310).addBox(-3, -3, -3, 6, 6, 6)
+            .texOffs(0, 338).addBox(-1, -1, -3.5f, 2, 2, 1.2f),
+            PartPose.offsetAndRotation(0f, -12f, 0f, 0.3f, 0f, 0f));
+        root.getChild("base").getChild("torso").addOrReplaceChild("tentMR", CubeListBuilder.create()
+            .texOffs(8, 338).addBox(-1.2f, 0, -1.2f, 2.4f, 20, 2.4f),
+            PartPose.offsetAndRotation(-5f, -9f, 2f, 2.4f, 0.4f, 0f));
+        root.getChild("base").getChild("torso").addOrReplaceChild("tentML", CubeListBuilder.create()
+            .texOffs(20, 338).addBox(-1.2f, 0, -1.2f, 2.4f, 20, 2.4f),
+            PartPose.offsetAndRotation(5f, -9f, 2f, 2.4f, -0.4f, 0f));
+        return mesh;
     }
 }

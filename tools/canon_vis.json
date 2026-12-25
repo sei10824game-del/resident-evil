@@ -74,6 +74,64 @@
     "move == 40"
    ]
   ],
+  "insect_nest": [
+   [
+    "base/stem1",
+    "false"
+   ],
+   [
+    "base/root0",
+    "false"
+   ],
+   [
+    "base/root1",
+    "false"
+   ],
+   [
+    "base/root2",
+    "false"
+   ],
+   [
+    "base/root3",
+    "false"
+   ]
+  ],
+  "lycan": [
+   [
+    "base/hips/chest/armR/foreR/handR/axe",
+    "e.getId() % 4 != 0"
+   ],
+   [
+    "base/hips/chest/armL/foreL/handL/bow",
+    "e.getId() % 4 == 0"
+   ]
+  ],
+  "ustanak": [
+   [
+    "base/torso/armR/foreR/handR/gun",
+    "mut == 1"
+   ],
+   [
+    "base/torso/armR/foreR/handR/needles",
+    "mut == 2"
+   ],
+   [
+    "base/torso/armR/foreR/handR/clawA",
+    "mut != 1"
+   ],
+   [
+    "base/torso/armR/foreR/handR/clawB",
+    "mut != 1"
+   ],
+   [
+    "base/torso/armR/foreR/handR/clawC",
+    "mut != 1"
+   ],
+   [
+    "base/torso/armR/foreR/handR/clawD",
+    "mut != 1"
+   ]
+  ],
   "re4r_krauser": [
    [
     "base/torso/armR/foreR/mutBlade",
@@ -238,36 +296,68 @@
   ],
   "dimitrescu": [
    [
-    "base/torso/wingL",
+    "base/dragon",
     "mut == 1"
    ],
    [
-    "base/torso/wingR",
-    "mut == 1"
+    "base/hipsM",
+    "mut != 1"
    ],
    [
-    "base/torso/neck/head/dhorn",
-    "mut == 1"
+    "base/skirt",
+    "mut != 1"
    ],
    [
-    "base/dtail",
-    "mut == 1"
+    "base/thighL",
+    "mut != 1"
+   ],
+   [
+    "base/thighR",
+    "mut != 1"
+   ],
+   [
+    "base/torso",
+    "mut != 1"
    ]
   ],
   "heisenberg": [
    [
-    "base/slug",
+    "base/mechan",
     "mut == 1"
    ],
    [
-    "base/slugGun",
-    "mut == 1"
+    "base/hipsM",
+    "mut != 1"
+   ],
+   [
+    "base/thighL",
+    "mut != 1"
+   ],
+   [
+    "base/thighR",
+    "mut != 1"
+   ],
+   [
+    "base/torso",
+    "mut != 1"
    ]
   ],
   "moreau": [
    [
-    "body/head/maw",
+    "base/fish",
     "mut == 1"
+   ],
+   [
+    "base/torso",
+    "mut != 1"
+   ],
+   [
+    "base/thighL",
+    "mut != 1"
+   ],
+   [
+    "base/thighR",
+    "mut != 1"
    ]
   ],
   "krauser": [
@@ -282,14 +372,6 @@
   ],
   "miranda": [
    [
-    "base/torso/wingL",
-    "mut >= 1"
-   ],
-   [
-    "base/torso/wingR",
-    "mut >= 1"
-   ],
-   [
     "base/torso/mass",
     "mut == 2"
    ],
@@ -300,15 +382,19 @@
    [
     "base/torso/tentB",
     "mut == 2"
+   ],
+   [
+    "base/torso/wingCL",
+    "mut >= 1"
+   ],
+   [
+    "base/torso/wingCR",
+    "mut >= 1"
    ]
   ],
   "uroboros": [
    [
-    "base/stem1/mutSpikes",
-    "mut >= 1"
-   ],
-   [
-    "base/mutRoots",
+    "base/torso/mutSpikes",
     "mut >= 1"
    ]
   ],
@@ -329,6 +415,58 @@
     "base/torso/neck/head/jawmass",
     "form >= 1"
    ]
+  ],
+  "saddler": [
+   [
+    "base/legMA",
+    "mut == 1"
+   ],
+   [
+    "base/legMB",
+    "mut == 1"
+   ],
+   [
+    "base/legMC",
+    "mut == 1"
+   ],
+   [
+    "base/legMD",
+    "mut == 1"
+   ],
+   [
+    "base/massM",
+    "mut == 1"
+   ],
+   [
+    "base/torso/neck/stalkM",
+    "mut == 1"
+   ],
+   [
+    "base/torso/tentMR",
+    "mut == 1"
+   ],
+   [
+    "base/torso/tentML",
+    "mut == 1"
+   ],
+   [
+    "base/torso/neck/head",
+    "mut == 0"
+   ],
+   [
+    "base/torso/armR/foreR/handR/staff",
+    "mut == 0"
+   ]
+  ],
+  "mia": [
+   [
+    "base/torso/armR/foreR/handR/csaw",
+    "mut == 1"
+   ],
+   [
+    "base/torso/armR/foreR/handR/knife",
+    "mut == 0"
+   ]
   ]
  },
  "SPIN": {
@@ -338,6 +476,537 @@
     "z",
     0.9
    ]
+  ],
+  "heisenberg": [
+   [
+    "base/mechan/hammerUR/hammerFR/drillM",
+    "y",
+    0.6
+   ],
+   [
+    "base/mechan/hammerUL/hammerFL/sawM",
+    "x",
+    0.9
+   ],
+   [
+    "base/mechan/gearA",
+    "z",
+    0.12
+   ],
+   [
+    "base/mechan/gearB",
+    "x",
+    -0.1
+   ]
   ]
+ },
+ "SWING": {
+  "verdugo": [
+   [
+    "base/tail1",
+    0.5,
+    0.5,
+    {
+     "41": 1,
+     "42": 4
+    }
+   ],
+   [
+    "base/tail1/tail2",
+    0.55,
+    0.35,
+    {
+     "41": 1,
+     "42": 4
+    }
+   ],
+   [
+    "base/tail1/tail2/tail3",
+    0.6,
+    0.35,
+    {
+     "41": 1,
+     "42": 4
+    }
+   ],
+   [
+    "base/tail1/tail2/tail3/tail4",
+    0.55,
+    0.3,
+    {
+     "41": 1,
+     "42": 4
+    }
+   ],
+   [
+    "base/tail1/tail2/tail3/tail4/tail5",
+    0.5,
+    0.3,
+    {
+     "41": 1,
+     "42": 4
+    }
+   ]
+  ],
+  "re4r_verdugo": [
+   [
+    "base/tail1",
+    0.5,
+    0.5,
+    {
+     "40": 1,
+     "41": 4
+    }
+   ],
+   [
+    "base/tail1/tail2",
+    0.55,
+    0.35,
+    {
+     "40": 1,
+     "41": 4
+    }
+   ],
+   [
+    "base/tail1/tail2/tail3",
+    0.6,
+    0.35,
+    {
+     "40": 1,
+     "41": 4
+    }
+   ],
+   [
+    "base/tail1/tail2/tail3/tail4",
+    0.55,
+    0.3,
+    {
+     "40": 1,
+     "41": 4
+    }
+   ],
+   [
+    "base/tail1/tail2/tail3/tail4/tail5",
+    0.5,
+    0.3,
+    {
+     "40": 1,
+     "41": 4
+    }
+   ]
+  ],
+  "haos": [
+   [
+    "base/tentA",
+    0.35,
+    0.3,
+    {}
+   ],
+   [
+    "base/tentB",
+    0.35,
+    0.3,
+    {}
+   ],
+   [
+    "base/tentC",
+    0.55,
+    0.3,
+    {}
+   ],
+   [
+    "base/tentD",
+    0.55,
+    0.3,
+    {}
+   ],
+   [
+    "base/tentE",
+    0.75,
+    0.3,
+    {}
+   ],
+   [
+    "base/tentF",
+    0.75,
+    0.3,
+    {}
+   ]
+  ],
+  "uroboros": [
+   [
+    "base/tentA",
+    0.35,
+    0.3,
+    {}
+   ],
+   [
+    "base/tentB",
+    0.35,
+    0.3,
+    {}
+   ],
+   [
+    "base/tentC",
+    0.55,
+    0.3,
+    {}
+   ],
+   [
+    "base/tentD",
+    0.55,
+    0.3,
+    {}
+   ]
+  ],
+  "saddler": [
+   [
+    "base/torso/tentMR",
+    2.4,
+    1.6,
+    {
+     "41": 1,
+     "42": 1,
+     "43": 2
+    }
+   ],
+   [
+    "base/torso/tentML",
+    2.4,
+    1.6,
+    {
+     "41": 1,
+     "43": 2
+    }
+   ]
+  ],
+  "moreau": [
+   [
+    "base/fish/fHead/fJaw",
+    0.35,
+    0.5,
+    {
+     "41": 1,
+     "42": 1,
+     "44": 1
+    }
+   ]
+  ],
+  "dimitrescu": [
+   [
+    "base/dragon/neckD/headD/jawD",
+    0.3,
+    0.6,
+    {
+     "42": 1,
+     "43": 1,
+     "44": 2,
+     "45": 1
+    }
+   ]
+  ]
+ },
+ "HOLD": {
+  "gatling_majini": [
+   [
+    "base/torso/armR/foreR/handR/gatling",
+    0.35,
+    1.74,
+    [
+     10
+    ]
+   ]
+  ]
+ },
+ "GAIT": {
+  "dimitrescu": [
+   [
+    "base/dragon/legDL0",
+    "x",
+    0.3,
+    0.0,
+    0.05,
+    0.5,
+    0.0,
+    {
+     "43": -0.9
+    }
+   ],
+   [
+    "base/dragon/legDR0",
+    "x",
+    0.3,
+    0.0,
+    0.05,
+    0.5,
+    3.14,
+    {
+     "43": -0.9
+    }
+   ],
+   [
+    "base/dragon/legDL1",
+    "x",
+    -0.2,
+    0.0,
+    0.05,
+    0.5,
+    3.14,
+    {
+     "43": -0.0
+    }
+   ],
+   [
+    "base/dragon/legDR1",
+    "x",
+    -0.2,
+    0.0,
+    0.05,
+    0.5,
+    0.0,
+    {
+     "43": -0.0
+    }
+   ],
+   [
+    "base/dragon/wingDL",
+    "z",
+    -0.75,
+    0.12,
+    0.09,
+    0.1,
+    0.0,
+    {
+     "42": 1.1,
+     "43": -0.6
+    }
+   ],
+   [
+    "base/dragon/wingDR",
+    "z",
+    0.75,
+    -0.12,
+    0.09,
+    -0.1,
+    0.0,
+    {
+     "42": -1.1,
+     "43": 0.6
+    }
+   ],
+   [
+    "base/dragon/neckD",
+    "x",
+    -0.45,
+    0.06,
+    0.07,
+    0.05,
+    1.0,
+    {
+     "43": 0.5,
+     "44": 0.7,
+     "45": 0.3
+    }
+   ],
+   [
+    "base/dragon/tailD",
+    "y",
+    0.0,
+    0.18,
+    0.06,
+    0.2,
+    0.5,
+    {
+     "42": 0.8
+    }
+   ],
+   [
+    "base/dragon/tailD/tailD1",
+    "y",
+    0.0,
+    0.2,
+    0.06,
+    0.2,
+    1.1,
+    {}
+   ],
+   [
+    "base/dragon/tailD/tailD1/tailD2",
+    "y",
+    0.0,
+    0.22,
+    0.06,
+    0.2,
+    1.7,
+    {}
+   ]
+  ],
+  "heisenberg": [
+   [
+    "base/mechan/plateTL0",
+    "x",
+    -0.35,
+    0.0,
+    0.05,
+    0.4,
+    0.0,
+    {}
+   ],
+   [
+    "base/mechan/plateTL1",
+    "x",
+    0.35,
+    0.0,
+    0.05,
+    0.4,
+    3.14,
+    {}
+   ],
+   [
+    "base/mechan/plateTR0",
+    "x",
+    -0.35,
+    0.0,
+    0.05,
+    0.4,
+    3.14,
+    {}
+   ],
+   [
+    "base/mechan/plateTR1",
+    "x",
+    0.35,
+    0.0,
+    0.05,
+    0.4,
+    0.0,
+    {}
+   ],
+   [
+    "base/mechan/hammerUR",
+    "x",
+    -0.55,
+    0.05,
+    0.05,
+    0.1,
+    0.0,
+    {
+     "40": -0.8,
+     "42": -0.9,
+     "43": -1.6,
+     "44": -1.2
+    }
+   ],
+   [
+    "base/mechan/hammerUL",
+    "x",
+    -0.55,
+    0.05,
+    0.05,
+    0.1,
+    3.14,
+    {
+     "40": -0.8,
+     "43": -1.6,
+     "44": -1.2,
+     "45": -0.7
+    }
+   ],
+   [
+    "base/mechan/hammerUL/hammerFL",
+    "x",
+    -0.75,
+    0.04,
+    0.05,
+    0.05,
+    1.0,
+    {
+     "43": 0.6,
+     "45": 0.5
+    }
+   ],
+   [
+    "base/mechan/hammerUR/hammerFR",
+    "x",
+    -0.75,
+    0.04,
+    0.05,
+    0.05,
+    1.0,
+    {
+     "42": 0.6,
+     "43": 0.6
+    }
+   ]
+  ],
+  "moreau": [
+   [
+    "base/fish/legFL0",
+    "x",
+    0.0,
+    0.0,
+    0.05,
+    0.6,
+    0.0,
+    {}
+   ],
+   [
+    "base/fish/legFL1",
+    "x",
+    0.0,
+    0.0,
+    0.05,
+    0.6,
+    3.14,
+    {}
+   ],
+   [
+    "base/fish/legFR0",
+    "x",
+    0.0,
+    0.0,
+    0.05,
+    0.6,
+    3.14,
+    {}
+   ],
+   [
+    "base/fish/legFR1",
+    "x",
+    0.0,
+    0.0,
+    0.05,
+    0.6,
+    0.0,
+    {}
+   ],
+   [
+    "base/fish/fBack",
+    "y",
+    0.0,
+    0.05,
+    0.06,
+    0.12,
+    0.0,
+    {
+     "42": 0.2,
+     "45": 0.2
+    }
+   ],
+   [
+    "base/fish/fBack/fTail",
+    "y",
+    0.0,
+    0.12,
+    0.06,
+    0.25,
+    0.8,
+    {
+     "42": 0.4,
+     "45": 0.4
+    }
+   ]
+  ],
+  "saddler": []
  }
 }

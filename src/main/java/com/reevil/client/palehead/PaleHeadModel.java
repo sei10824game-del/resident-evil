@@ -15,17 +15,18 @@ import net.minecraft.resources.ResourceLocation;
 public class PaleHeadModel extends ZombieModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "pale_head"), "main");
     public PaleHeadModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 80); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = ZombieModel.mesh();
         PartDefinition root = mesh.getRoot();
-        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("dome", CubeListBuilder.create()
-            .texOffs(0, 64).addBox(-3.5f, -12, -3.5f, 7, 7, 7)
-            .texOffs(28, 64).addBox(-4, -9, -4, 8, 2, 8),
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("capDome", CubeListBuilder.create()
+            .texOffs(0, 64).addBox(-4, -7.6f, -3.8f, 8, 3, 8.2f),
             PartPose.ZERO);
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("fangs", CubeListBuilder.create()
-            .texOffs(60, 64).addBox(-2.5f, 0, -5.8f, 1, 2, 1)
-            .texOffs(64, 64).addBox(1.5f, 0, -5.8f, 1, 2, 1),
+            .texOffs(34, 64).addBox(-2.2f, -1, -4.7f, 0.8f, 1.4f, 0.7f)
+            .texOffs(38, 64).addBox(1.4f, -1, -4.7f, 0.8f, 1.4f, 0.7f),
             PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 80);
+        return mesh;
     }
 }

@@ -20,4 +20,5 @@ public class LycanEntity extends HunterEntity {
     }
 
     @Override public String getTextureSuffix() { return ""; }
+    @Override protected boolean canEnrage() { return false; }
 }

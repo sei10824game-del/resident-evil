@@ -55,7 +55,8 @@ public class CrowModel extends BioModel<CrowEntity> {
         footR = reg("footR", "body/legR/shinR/footR");
     }
 
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return CrowBodyModel.createBodyLayer(); }   // body shape: tools/variants_shape.py
+    public static MeshDefinition mesh() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
@@ -94,7 +95,7 @@ public class CrowModel extends BioModel<CrowEntity> {
             .texOffs(16, 12).addBox(-1.5f, -0.5f, 0f, 3, 1, 4), PartPose.offsetAndRotation(0f, -1f, 4f, -0.1f, 0f, 0f));
         tail.addOrReplaceChild("tailTip", CubeListBuilder.create()
             .texOffs(38, 12).addBox(-2f, -0.5f, 0f, 4, 1, 3), PartPose.offset(0f, 0f, 4f));
-        return LayerDefinition.create(mesh, 64, 32);
+        return mesh;
     }
 
     // ------------------------------------------------------------------ flight / perch

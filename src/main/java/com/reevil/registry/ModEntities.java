@@ -204,11 +204,11 @@ public final class ModEntities {
     public static final RegistryObject<Item> GRAVE_DIGGER_EGG = egg("grave_digger", GRAVE_DIGGER, 0x6a6256, 0xc8b890);
 
     public static final RegistryObject<EntityType<DrainDeimosEntity>> DRAIN_DEIMOS = ENTITIES.register("drain_deimos",
-        () -> EntityType.Builder.of(DrainDeimosEntity::new, MobCategory.MONSTER).sized(1.0f, 1.0f).clientTrackingRange(10).build("drain_deimos"));
+        () -> EntityType.Builder.of(DrainDeimosEntity::new, MobCategory.MONSTER).sized(1.0f, 1.7f).clientTrackingRange(10).build("drain_deimos"));
     public static final RegistryObject<Item> DRAIN_DEIMOS_EGG = egg("drain_deimos", DRAIN_DEIMOS, 0x405040, 0xc03030);
 
     public static final RegistryObject<EntityType<BrainSuckerEntity>> BRAIN_SUCKER = ENTITIES.register("brain_sucker",
-        () -> EntityType.Builder.of(BrainSuckerEntity::new, MobCategory.MONSTER).sized(0.8f, 0.8f).clientTrackingRange(10).build("brain_sucker"));
+        () -> EntityType.Builder.of(BrainSuckerEntity::new, MobCategory.MONSTER).sized(1.0f, 1.7f).clientTrackingRange(10).build("brain_sucker"));
     public static final RegistryObject<Item> BRAIN_SUCKER_EGG = egg("brain_sucker", BRAIN_SUCKER, 0x504050, 0xc05080);
 
     public static final RegistryObject<EntityType<PaleHeadEntity>> PALE_HEAD = ENTITIES.register("pale_head",
@@ -220,7 +220,7 @@ public final class ModEntities {
     public static final RegistryObject<Item> HUNTER_BETA_EGG = egg("hunter_beta", HUNTER_BETA, 0xa08a50, 0x402c20);
 
     public static final RegistryObject<EntityType<HunterGammaEntity>> HUNTER_GAMMA = ENTITIES.register("hunter_gamma",
-        () -> EntityType.Builder.of(HunterGammaEntity::new, MobCategory.MONSTER).sized(1.0f, 1.2f).clientTrackingRange(10).build("hunter_gamma"));
+        () -> EntityType.Builder.of(HunterGammaEntity::new, MobCategory.MONSTER).sized(0.8f, 1.6f).clientTrackingRange(10).build("hunter_gamma"));
     public static final RegistryObject<Item> HUNTER_GAMMA_EGG = egg("hunter_gamma", HUNTER_GAMMA, 0x6a8a30, 0xd0c040);
 
     public static final RegistryObject<EntityType<GanadoEntity>> GANADO = ENTITIES.register("ganado",
@@ -240,7 +240,7 @@ public final class ModEntities {
     public static final RegistryObject<Item> COLMILLOS_EGG = egg("colmillos", COLMILLOS, 0x707068, 0xc0c0b0);
 
     public static final RegistryObject<EntityType<NovistadorEntity>> NOVISTADOR = ENTITIES.register("novistador",
-        () -> EntityType.Builder.of(NovistadorEntity::new, MobCategory.MONSTER).sized(1.0f, 1.0f).clientTrackingRange(10).build("novistador"));
+        () -> EntityType.Builder.of(NovistadorEntity::new, MobCategory.MONSTER).sized(0.8f, 1.8f).clientTrackingRange(10).build("novistador"));
     public static final RegistryObject<Item> NOVISTADOR_EGG = egg("novistador", NOVISTADOR, 0x405848, 0xa0c0a0);
 
     public static final RegistryObject<EntityType<RegeneradorEntity>> REGENERADOR = ENTITIES.register("regenerador",
@@ -280,7 +280,7 @@ public final class ModEntities {
     public static final RegistryObject<Item> KIPEPEO_EGG = egg("kipepeo", KIPEPEO, 0x607040, 0xe0d080);
 
     public static final RegistryObject<EntityType<ReaperEntity>> REAPER = ENTITIES.register("reaper",
-        () -> EntityType.Builder.of(ReaperEntity::new, MobCategory.MONSTER).sized(1.0f, 1.6f).clientTrackingRange(10).build("reaper"));
+        () -> EntityType.Builder.of(ReaperEntity::new, MobCategory.MONSTER).sized(0.8f, 2.13f).clientTrackingRange(10).build("reaper"));
     public static final RegistryObject<Item> REAPER_EGG = egg("reaper", REAPER, 0x302030, 0xc03060);
 
     public static final RegistryObject<EntityType<VerdugoEntity>> VERDUGO = ENTITIES.register("verdugo",
@@ -320,7 +320,7 @@ public final class ModEntities {
     public static final RegistryObject<Item> SALAZAR_EGG = egg("salazar", SALAZAR, 0xc0a0b0, 0x704050);
 
     public static final RegistryObject<EntityType<UroborosEntity>> UROBOROS = ENTITIES.register("uroboros",
-        () -> EntityType.Builder.of(UroborosEntity::new, MobCategory.MONSTER).sized(2.8f, 4.8f).clientTrackingRange(10).build("uroboros"));
+        () -> EntityType.Builder.of(UroborosEntity::new, MobCategory.MONSTER).sized(2.0f, 3.6f).clientTrackingRange(10).build("uroboros"));
     public static final RegistryObject<Item> UROBOROS_EGG = egg("uroboros", UROBOROS, 0x201010, 0xe0a020);
 
     public static final RegistryObject<EntityType<MendezEntity>> MENDEZ = ENTITIES.register("mendez",
@@ -340,7 +340,7 @@ public final class ModEntities {
     public static final RegistryObject<Item> USTANAK_EGG = egg("ustanak", USTANAK, 0x706860, 0xa02020);
 
     public static final RegistryObject<EntityType<NapadEntity>> NAPAD = ENTITIES.register("napad",
-        () -> EntityType.Builder.of(NapadEntity::new, MobCategory.MONSTER).sized(0.8f, 1.2f).clientTrackingRange(10).build("napad"));
+        () -> EntityType.Builder.of(NapadEntity::new, MobCategory.MONSTER).sized(1.3f, 2.3f).clientTrackingRange(10).build("napad"));
     public static final RegistryObject<Item> NAPAD_EGG = egg("napad", NAPAD, 0x405030, 0xc0b060);
 
     public static final RegistryObject<EntityType<JavoEntity>> JAVO = ENTITIES.register("javo",
@@ -384,7 +384,7 @@ public final class ModEntities {
     public static final RegistryObject<Item> HEISENBERG_EGG = egg("heisenberg", HEISENBERG, 0x503020, 0x909090);
 
     public static final RegistryObject<EntityType<MoreauEntity>> MOREAU = ENTITIES.register("moreau",
-        () -> EntityType.Builder.of(MoreauEntity::new, MobCategory.MONSTER).sized(2.4f, 2.0f).clientTrackingRange(10).build("moreau"));
+        () -> EntityType.Builder.of(MoreauEntity::new, MobCategory.MONSTER).sized(0.9f, 1.75f).clientTrackingRange(10).build("moreau"));
     public static final RegistryObject<Item> MOREAU_EGG = egg("moreau", MOREAU, 0x305030, 0xa0c070);
 
     public static final RegistryObject<EntityType<SturmEntity>> STURM = ENTITIES.register("sturm",
@@ -408,7 +408,7 @@ public final class ModEntities {
     public static final RegistryObject<Item> MIRANDA_EGG = egg("miranda", MIRANDA, 0x302040, 0xc0c0e0);
 
     public static final RegistryObject<EntityType<HaosEntity>> HAOS = ENTITIES.register("haos",
-        () -> EntityType.Builder.of(HaosEntity::new, MobCategory.MONSTER).sized(2.6f, 4.4f).clientTrackingRange(10).build("haos"));
+        () -> EntityType.Builder.of(HaosEntity::new, MobCategory.MONSTER).sized(3.4f, 7.0f).clientTrackingRange(10).build("haos"));
     public static final RegistryObject<Item> HAOS_EGG = egg("haos", HAOS, 0x402028, 0xc08040);
 
     public static final RegistryObject<EntityType<GnezdoEntity>> GNEZDO = ENTITIES.register("gnezdo",
@@ -488,7 +488,7 @@ public final class ModEntities {
     public static final RegistryObject<Item> RE2R_NEMESIS_EGG = egg("re2r_nemesis", RE2R_NEMESIS, 0x3a2e2a, 0xd0c090);
 
     public static final RegistryObject<EntityType<QuickMoldedEntity>> QUICK_MOLDED = ENTITIES.register("quick_molded",
-        () -> EntityType.Builder.of(QuickMoldedEntity::new, MobCategory.MONSTER).sized(0.6f, 1.8f).clientTrackingRange(10).build("quick_molded"));
+        () -> EntityType.Builder.of(QuickMoldedEntity::new, MobCategory.MONSTER).sized(0.9f, 0.95f).clientTrackingRange(10).build("quick_molded"));
     public static final RegistryObject<Item> QUICK_MOLDED_EGG = egg("quick_molded", QUICK_MOLDED, 0x18181c, 0x707078);
 
     public static final RegistryObject<EntityType<BladeMoldedEntity>> BLADE_MOLDED = ENTITIES.register("blade_molded",

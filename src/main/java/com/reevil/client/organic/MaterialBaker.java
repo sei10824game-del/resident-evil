@@ -13,7 +13,7 @@ public final class MaterialBaker {
     public static final class Baked { public int w, h; public int[] color, material; }
 
     private static final Pattern SCALY = Pattern.compile("hunter|hunter_beta|yawn|alligator"), WETSKIN = Pattern.compile("neptune|del_lago|moreau|hunter_gamma|napad"), RAW = Pattern.compile("licker|brain_sucker"),
-            FURRY = Pattern.compile("lycan|colmillos|cerberus|adjule|urias|giant_moth|crow"), CHITINOUS = Pattern.compile("giant_spider|web_spinner|small_spider|grave_digger|drain_deimos|chimera|reaper|novistador|kipepeo|bug_.*|verdugo|insect_nest|larva"),
+            FURRY = Pattern.compile("lycan|colmillos|cerberus|adjule|giant_moth|crow"), CHITINOUS = Pattern.compile("giant_spider|web_spinner|small_spider|grave_digger|drain_deimos|chimera|reaper|novistador|kipepeo|bug_.*|verdugo|insect_nest|larva"),
             MOLDY = Pattern.compile(".*molded.*|uroboros"), PLANTY = Pattern.compile("plant42|ivy"), ARMOURED = Pattern.compile("armadura|sturm"),
             NAKED = Pattern.compile("regenerador|iron_maiden|el_gigante|birkin|ndesu|ogroman|simmons|haos|pale_head|tyrant|gnezdo|salazar|garrador"), COATED = Pattern.compile("mr_x|nemesis|wesker|krauser|heisenberg|mendez|ustanak|soldat");
     private static final Pattern P_HAIR = Pattern.compile("(?i).*(hair|beard).*"), P_CLOTH = Pattern.compile("(?i).*(hat|coat|dress|skirt|robe|apron|vest|cape|sash|belt|strap|bandolier|collar|rags|sack|hood|mask|loin|bandana|mantle|flap).*"),
@@ -26,6 +26,8 @@ public final class MaterialBaker {
         if (Rig.MACHINE.matcher(part).matches()) return METAL;
         if (PLANTY.matcher(c).matches()) return PLANT;
         if (P_BONE.matcher(part).matches()) return BONE;
+        if (part.startsWith("furnace")) return METAL;
+        if (part.startsWith("tumor") || part.startsWith("orb")) return WET;
         if (P_WET.matcher(part).matches()) return FLESH;
         if (MOLDY.matcher(c).matches()) return MOLD;
         if (SCALY.matcher(c).matches()) return SCALE;
@@ -42,12 +44,13 @@ public final class MaterialBaker {
     /** one painted face of a box: denoised texels {r, g, b, alpha} and which of them glow */
     private static final class Grid { int x0, y0, w, h; float[][] tx; boolean[] glow; boolean empty; float[][] eye; /* per glowing texel: centre and half size of its patch */ }
 
-    private final Rig rig; private final int[] src; private final int w, h; private final Grid[][] grids; private final int[] mat; private final boolean[] headBox; private final FacePainter painter; private final boolean calm, slit;
+    private final Rig rig; private final int[] src; private final int w, h; private final Grid[][] grids; private final int[] mat; private final boolean[] headBox, painted; private final FacePainter painter; private final boolean calm, slit;
     private final float[] out = new float[8], cell = new float[3], res = new float[7], mix = new float[7], face = new float[6];
 
     private MaterialBaker(Rig rig, String creature, int[] src, int w, int h) {
         slit = creature.matches(".*(hunter|yawn|alligator|neptune|cerberus|lycan|napad|colmillos|adjule).*"); this.rig = rig; this.src = src; this.w = w; this.h = h; int n = rig.boxes.size(); grids = new Grid[n][6]; mat = new int[n]; headBox = new boolean[n];
-        for (int i = 0; i < n; i++) { String q = rig.boxes.get(i).name; mat[i] = rig.boxes.get(i).shell != null && !q.toLowerCase().matches(".*(cap|mask|hood|band).*") ? HAIR : material(creature, q); headBox[i] = Rig.HEAD.matcher(q).matches(); rig.boxes.get(i).index = i; }
+        painted = new boolean[n];
+        for (int i = 0; i < n; i++) { String q = rig.boxes.get(i).name; painted[i] = q.matches("csaw|(plate|gear|tank|furnace|hammer[UF]|mechan).*"); mat[i] = rig.boxes.get(i).shell != null && !q.toLowerCase().matches(".*(cap|mask|hood|band).*") ? HAIR : material(creature, q); headBox[i] = Rig.HEAD.matcher(q).matches(); rig.boxes.get(i).index = i; }
         FacePainter.Style st = rig.skull == null || rig.skull.faces[4] == null || Math.abs(rig.skull.faces[4].uc[0]) < 1e-7f ? null : FacePainter.style(creature, rig.jaw);
         painter = st == null ? null : new FacePainter(rig, st, src, w, h); calm = painter != null && painter.clean;
         if (painter != null) for (int i = 0; i < n; i++) if ((mat[i] == CLOTH || mat[i] == LEATHER) && !P_CLOTH.matcher(rig.boxes.get(i).name).matches()) {   // bare arms and chests
@@ -133,7 +136,7 @@ public final class MaterialBaker {
         r /= sum; g /= sum; bl /= sum; lit /= sum; dark /= sum;
         // what is this point made of
         float mx = Math.max(r, Math.max(g, bl)), mn = Math.min(r, Math.min(g, bl)), sat = mx < 1 ? 0 : (mx - mn) / mx, raw = r > 48 ? Noise.smooth(1.7f, 2.5f, r / (Math.max(g, bl) + 1)) : 0;
-        if (k == METAL && sat > 0.3f && r > bl * 1.35f && r > g) k = 20;                 // wooden shafts and grips
+        if (k == METAL && !painted[id] && sat > 0.3f && r > bl * 1.35f && r > g) k = 20;   // wooden shafts and grips
         if (k != BONE && k != METAL && k != SKIN && k != HAIR && head && mx > 176 && sat < 0.36f) k = BONE;
         float along = b.longAxis == 0 ? x : b.longAxis == 1 ? y : z, seed = b.bone * 7.31f, c1 = (b.longAxis == 0 ? y : b.longAxis == 1 ? z : x) + seed, c2 = (b.longAxis == 0 ? z : b.longAxis == 1 ? x : y) + seed;
         if (k == HAIR && b.shell != null) { c1 = (float) Math.atan2(x - b.shell.c[0], z - b.shell.c[2]) * 3.2f; c2 = seed; along = y; }   // combed down from the crown

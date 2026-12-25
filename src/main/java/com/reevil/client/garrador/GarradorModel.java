@@ -36,7 +36,8 @@ public class GarradorModel extends BioModel<GarradorEntity> {
         for (String c : CLAWS) reg(c, "base/torso/armL/foreL/handL/" + c);
     }
 
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return GarradorBodyModel.createBodyLayer(); }   // body shape: tools/variants_shape.py
+    public static MeshDefinition mesh() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition base = root.addOrReplaceChild("base", CubeListBuilder.create().texOffs(0, 0).addBox(-5, -2, -3, 10, 4, 6), PartPose.offset(0, 9, 0));
@@ -54,7 +55,7 @@ public class GarradorModel extends BioModel<GarradorEntity> {
             PartDefinition sh = th.addOrReplaceChild("shin" + n, CubeListBuilder.create().texOffs(22, 48).addBox(-2.5f, 0, -2.5f, 5, 8, 5), PartPose.offset(0, 8, 0));
             sh.addOrReplaceChild("foot" + n, CubeListBuilder.create().texOffs(44, 48).addBox(-3, 0, -5, 6, 2, 7), PartPose.offset(0, 8, 0));
         }
-        return LayerDefinition.create(mesh, 128, 64);
+        return mesh;
     }
 
     @Override
@@ -70,7 +71,7 @@ public class GarradorModel extends BioModel<GarradorEntity> {
         for (int k = 0; k < 2; k++) {
             String n = k == 0 ? "L" : "R"; float ph = k == 0 ? p : p + Mth.PI, sw = Mth.sin(ph), lf = Math.max(0, Mth.cos(ph));
             bone("thigh" + n).xRot += sw * 0.45f * amt; bone("shin" + n).xRot += lf * 0.5f * amt; bone("foot" + n).xRot += -lf * 0.25f * amt;
-            bone("arm" + n).xRot += -sw * 0.25f * amt + 0.1f; bone("fore" + n).xRot += -0.3f;
+            bone("arm" + n).xRot += -sw * 0.25f * amt + 0.1f; bone("fore" + n).xRot += -0.75f;
         }
         bone("plaga").xScale *= 1f + Mth.sin(age * 0.35f) * 0.1f; bone("plaga").yScale *= 1f + Mth.sin(age * 0.35f) * 0.12f;
         for (int i = 0; i < 3; i++) bone(CLAWS[i]).xRot += Mth.sin(age * 0.2f + i) * 0.04f;

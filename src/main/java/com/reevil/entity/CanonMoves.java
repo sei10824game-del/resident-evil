@@ -71,7 +71,7 @@ public final class CanonMoves {
 
     public static synchronized List<AttackMove> merge(BioMonster s, List<AttackMove> base) {
         List<Def> l = DEFS.get(key(s));
-        if (l != null && REPLACE.contains(key(s))) return MERGED.computeIfAbsent(base, b -> new HashMap<>()).computeIfAbsent(key(s), k -> l.stream().map(d -> d.move).toList());
+        if (l != null && REPLACE.contains(key(s))) return MERGED.computeIfAbsent(base, b -> new HashMap<>()).computeIfAbsent(key(s), k -> { List<AttackMove> r = new ArrayList<>(); for (AttackMove m : base) if (m.id >= 30) r.add(m); for (Def d : l) r.add(d.move); return List.copyOf(r); });   // remake moves (30+) are canon, too
         if (l == null || base.size() < 2) return base;
         return MERGED.computeIfAbsent(base, b -> new HashMap<>()).computeIfAbsent(key(s), k -> { List<AttackMove> r = new ArrayList<>(base); for (Def d : l) r.add(d.move); return List.copyOf(r); });
     }
@@ -231,6 +231,8 @@ public final class CanonMoves {
     // ------------------------------------------------------------------ effects
     public static Fx lunge(double h, double v) { return (s, t) -> s.lunge(h, v); }
     public static Fx strike(float dmg, double kb, double reach) { return (s, t) -> { if (t != null && s.distanceTo(t) <= reach + t.getBbWidth() * 0.5) s.strike(t, dmg, kb); }; }
+    /** finishing blow: the originals' one-hit kills, but only on prey that is already badly hurt */
+    public static Fx execute(float hpFrac, double reach) { return (s, t) -> { if (t != null && s.distanceTo(t) <= reach && t.getHealth() <= t.getMaxHealth() * hpFrac) s.strike(t, t.getMaxHealth() * 2f, 0); }; }
     public static Fx launch(double vy) { return (s, t) -> { if (t != null && s.distanceTo(t) < 6) { t.push(0, vy, 0); t.hurtMarked = true; } }; }
     public static Fx effect(MobEffect e, int ticks, int amp) { return (s, t) -> { if (t != null && s.distanceTo(t) < 7) t.addEffect(new MobEffectInstance(e, ticks, amp), s); }; }
     public static Fx selfEffect(MobEffect e, int ticks, int amp) { return (s, t) -> s.addEffect(new MobEffectInstance(e, ticks, amp)); }
@@ -338,13 +340,25 @@ public final class CanonMoves {
             if (kind.equals("slow")) a.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
             if (kind.equals("fire")) a.setSecondsOnFire(6);
             if (kind.equals("bomb")) a.addTag("reevil_bomb");
+            if (kind.equals("rock")) a.addTag("reevil_rock");
             if (kind.equals("magnum")) { a.setNoGravity(true); a.setCritArrow(true); a.setKnockback(2); s.level().playSound(null, s.getX(), s.getY(), s.getZ(), net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE, s.getSoundSource(), 0.45f, 1.9f);
                 if (s.level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.SMOKE, s.getX(), s.getEyeY() - 0.2, s.getZ(), 4, 0.15, 0.1, 0.15, 0.01); }
             a.setPos(s.getX(), s.getEyeY() - 0.2, s.getZ());
             double dx = t.getX() - s.getX(), dy = t.getEyeY() - a.getY(), dz = t.getZ() - s.getZ();
             a.shoot(dx, dy + (kind.equals("magnum") ? 0 : Math.sqrt(dx * dx + dz * dz) * 0.04), dz, kind.equals("magnum") ? 4.2f : 2.0f, kind.equals("magnum") ? 0.4f : 2.0f);
             s.level().addFreshEntity(a);
+            if (kind.equals("rock")) boulder(a);
         };
+    }
+    /** the visible rock: a cobblestone block display carried by the projectile (removed on impact, see CanonEvents) */
+    private static void boulder(Arrow a) {
+        net.minecraft.world.entity.Entity d = net.minecraft.world.entity.EntityType.BLOCK_DISPLAY.create(a.level());
+        if (d == null) return;
+        try {
+            d.load(net.minecraft.nbt.TagParser.parseTag("{block_state:{Name:\"minecraft:cobblestone\"},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[1.1f,1.1f,1.1f],translation:[-0.55f,-0.55f,-0.55f]}}"));
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException x) { return; }
+        d.setPos(a.position()); a.setInvisible(true);
+        if (a.level().addFreshEntity(d)) d.startRiding(a, true);
     }
     public static Fx summon(String id, int n) {
         return (s, t) -> {

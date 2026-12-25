@@ -14,44 +14,27 @@ public final class CanonClips {
     private CanonClips() {}
     private static final Map<String, Map<Integer, AnimClip>> CLIPS = new HashMap<>();
     static {
-        CLIPS.computeIfAbsent("novistador", k -> new HashMap<>()).put(40, c_novistador_40());
         CLIPS.computeIfAbsent("colmillos", k -> new HashMap<>()).put(40, c_colmillos_40());
-        CLIPS.computeIfAbsent("armadura", k -> new HashMap<>()).put(40, c_armadura_40());
         CLIPS.computeIfAbsent("zealot", k -> new HashMap<>()).put(40, c_zealot_40());
         CLIPS.computeIfAbsent("krauser", k -> new HashMap<>()).put(40, c_krauser_40());
         CLIPS.computeIfAbsent("krauser", k -> new HashMap<>()).put(41, c_krauser_41());
         CLIPS.computeIfAbsent("salazar", k -> new HashMap<>()).put(40, c_salazar_40());
-        CLIPS.computeIfAbsent("verdugo", k -> new HashMap<>()).put(40, c_verdugo_40());
-        CLIPS.computeIfAbsent("uroboros", k -> new HashMap<>()).put(40, c_uroboros_40());
-        CLIPS.computeIfAbsent("uroboros", k -> new HashMap<>()).put(41, c_uroboros_41());
-        CLIPS.computeIfAbsent("uroboros", k -> new HashMap<>()).put(42, c_uroboros_42());
         CLIPS.computeIfAbsent("wesker", k -> new HashMap<>()).put(40, c_wesker_40());
         CLIPS.computeIfAbsent("wesker", k -> new HashMap<>()).put(41, c_wesker_41());
         CLIPS.computeIfAbsent("wesker", k -> new HashMap<>()).put(42, c_wesker_42());
         CLIPS.computeIfAbsent("jill", k -> new HashMap<>()).put(40, c_jill_40());
-        CLIPS.computeIfAbsent("napad", k -> new HashMap<>()).put(40, c_napad_40());
         CLIPS.computeIfAbsent("ogroman", k -> new HashMap<>()).put(40, c_ogroman_40());
         CLIPS.computeIfAbsent("ogroman", k -> new HashMap<>()).put(41, c_ogroman_41());
         CLIPS.computeIfAbsent("simmons", k -> new HashMap<>()).put(40, c_simmons_40());
-        CLIPS.computeIfAbsent("haos", k -> new HashMap<>()).put(40, c_haos_40());
-        CLIPS.computeIfAbsent("haos", k -> new HashMap<>()).put(41, c_haos_41());
         CLIPS.computeIfAbsent("ustanak", k -> new HashMap<>()).put(40, c_ustanak_40());
         CLIPS.computeIfAbsent("molded", k -> new HashMap<>()).put(40, c_molded_40());
         CLIPS.computeIfAbsent("molded", k -> new HashMap<>()).put(41, c_molded_41());
         CLIPS.computeIfAbsent("jack_baker", k -> new HashMap<>()).put(40, c_jack_baker_40());
         CLIPS.computeIfAbsent("jack_baker", k -> new HashMap<>()).put(41, c_jack_baker_41());
-        CLIPS.computeIfAbsent("eveline", k -> new HashMap<>()).put(40, c_eveline_40());
-        CLIPS.computeIfAbsent("eveline", k -> new HashMap<>()).put(41, c_eveline_41());
-        CLIPS.computeIfAbsent("lycan", k -> new HashMap<>()).put(40, c_lycan_40());
-        CLIPS.computeIfAbsent("lycan", k -> new HashMap<>()).put(41, c_lycan_41());
         CLIPS.computeIfAbsent("dimitrescu", k -> new HashMap<>()).put(40, c_dimitrescu_40());
         CLIPS.computeIfAbsent("dimitrescu", k -> new HashMap<>()).put(41, c_dimitrescu_41());
         CLIPS.computeIfAbsent("heisenberg", k -> new HashMap<>()).put(40, c_heisenberg_40());
         CLIPS.computeIfAbsent("heisenberg", k -> new HashMap<>()).put(41, c_heisenberg_41());
-        CLIPS.computeIfAbsent("moreau", k -> new HashMap<>()).put(40, c_moreau_40());
-        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(40, c_miranda_40());
-        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(41, c_miranda_41());
-        CLIPS.computeIfAbsent("grave_digger", k -> new HashMap<>()).put(40, c_grave_digger_40());
         CLIPS.computeIfAbsent("gnezdo", k -> new HashMap<>()).put(40, c_gnezdo_40());
         CLIPS.computeIfAbsent("gnezdo", k -> new HashMap<>()).put(41, c_gnezdo_41());
         CLIPS.computeIfAbsent("gnezdo", k -> new HashMap<>()).put(42, c_gnezdo_42());
@@ -76,11 +59,6 @@ public final class CanonClips {
         CLIPS.computeIfAbsent("sturm", k -> new HashMap<>()).put(42, c_sturm_42());
         CLIPS.computeIfAbsent("sturm", k -> new HashMap<>()).put(43, c_sturm_43());
         CLIPS.computeIfAbsent("urias", k -> new HashMap<>()).put(40, c_urias_40());
-        CLIPS.computeIfAbsent("reaper", k -> new HashMap<>()).put(40, c_reaper_40());
-        CLIPS.computeIfAbsent("reaper", k -> new HashMap<>()).put(41, c_reaper_41());
-        CLIPS.computeIfAbsent("reaper", k -> new HashMap<>()).put(42, c_reaper_42());
-        CLIPS.computeIfAbsent("ndesu", k -> new HashMap<>()).put(40, c_ndesu_40());
-        CLIPS.computeIfAbsent("ndesu", k -> new HashMap<>()).put(41, c_ndesu_41());
         CLIPS.computeIfAbsent("adjule", k -> new HashMap<>()).put(40, c_adjule_40());
         CLIPS.computeIfAbsent("kipepeo", k -> new HashMap<>()).put(40, c_kipepeo_40());
         CLIPS.computeIfAbsent("kipepeo", k -> new HashMap<>()).put(41, c_kipepeo_41());
@@ -99,8 +77,6 @@ public final class CanonClips {
         CLIPS.computeIfAbsent("jack_baker", k -> new HashMap<>()).put(44, c_jack_baker_44());
         CLIPS.computeIfAbsent("jack_baker", k -> new HashMap<>()).put(45, c_jack_baker_45());
         CLIPS.computeIfAbsent("jack_baker", k -> new HashMap<>()).put(46, c_jack_baker_46());
-        CLIPS.computeIfAbsent("quick_molded", k -> new HashMap<>()).put(40, c_quick_molded_40());
-        CLIPS.computeIfAbsent("quick_molded", k -> new HashMap<>()).put(41, c_quick_molded_41());
         CLIPS.computeIfAbsent("blade_molded", k -> new HashMap<>()).put(40, c_blade_molded_40());
         CLIPS.computeIfAbsent("arm_molded", k -> new HashMap<>()).put(40, c_arm_molded_40());
         CLIPS.computeIfAbsent("arm_molded", k -> new HashMap<>()).put(41, c_arm_molded_41());
@@ -108,7 +84,6 @@ public final class CanonClips {
         CLIPS.computeIfAbsent("molded_eyeless", k -> new HashMap<>()).put(40, c_molded_eyeless_40());
         CLIPS.computeIfAbsent("insect_nest", k -> new HashMap<>()).put(40, c_insect_nest_40());
         CLIPS.computeIfAbsent("insect_nest", k -> new HashMap<>()).put(41, c_insect_nest_41());
-        CLIPS.computeIfAbsent("mia", k -> new HashMap<>()).put(40, c_mia_40());
         CLIPS.computeIfAbsent("mendez", k -> new HashMap<>()).put(40, c_mendez_40());
         CLIPS.computeIfAbsent("mendez", k -> new HashMap<>()).put(41, c_mendez_41());
         CLIPS.computeIfAbsent("mendez", k -> new HashMap<>()).put(42, c_mendez_42());
@@ -116,7 +91,6 @@ public final class CanonClips {
         CLIPS.computeIfAbsent("dimitrescu", k -> new HashMap<>()).put(43, c_dimitrescu_43());
         CLIPS.computeIfAbsent("heisenberg", k -> new HashMap<>()).put(42, c_heisenberg_42());
         CLIPS.computeIfAbsent("heisenberg", k -> new HashMap<>()).put(43, c_heisenberg_43());
-        CLIPS.computeIfAbsent("moreau", k -> new HashMap<>()).put(41, c_moreau_41());
         CLIPS.computeIfAbsent("javo", k -> new HashMap<>()).put(40, c_javo_40());
         CLIPS.computeIfAbsent("javo", k -> new HashMap<>()).put(41, c_javo_41());
         CLIPS.computeIfAbsent("javo", k -> new HashMap<>()).put(42, c_javo_42());
@@ -128,23 +102,13 @@ public final class CanonClips {
         CLIPS.computeIfAbsent("javo", k -> new HashMap<>()).put(48, c_javo_48());
         CLIPS.computeIfAbsent("javo", k -> new HashMap<>()).put(49, c_javo_49());
         CLIPS.computeIfAbsent("javo", k -> new HashMap<>()).put(50, c_javo_50());
-        CLIPS.computeIfAbsent("drain_deimos", k -> new HashMap<>()).put(40, c_drain_deimos_40());
-        CLIPS.computeIfAbsent("drain_deimos", k -> new HashMap<>()).put(41, c_drain_deimos_41());
-        CLIPS.computeIfAbsent("drain_deimos", k -> new HashMap<>()).put(42, c_drain_deimos_42());
-        CLIPS.computeIfAbsent("drain_deimos", k -> new HashMap<>()).put(43, c_drain_deimos_43());
-        CLIPS.computeIfAbsent("hunter_gamma", k -> new HashMap<>()).put(40, c_hunter_gamma_40());
         CLIPS.computeIfAbsent("wesker", k -> new HashMap<>()).put(43, c_wesker_43());
         CLIPS.computeIfAbsent("krauser", k -> new HashMap<>()).put(42, c_krauser_42());
         CLIPS.computeIfAbsent("krauser", k -> new HashMap<>()).put(43, c_krauser_43());
         CLIPS.computeIfAbsent("re3r_nemesis", k -> new HashMap<>()).put(40, c_re3r_nemesis_40());
         CLIPS.computeIfAbsent("re2r_nemesis", k -> new HashMap<>()).put(40, c_re2r_nemesis_40());
-        CLIPS.computeIfAbsent("lycan", k -> new HashMap<>()).put(42, c_lycan_42());
-        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(42, c_miranda_42());
-        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(43, c_miranda_43());
         CLIPS.computeIfAbsent("re4r_verdugo", k -> new HashMap<>()).put(40, c_re4r_verdugo_40());
         CLIPS.computeIfAbsent("re4r_verdugo", k -> new HashMap<>()).put(41, c_re4r_verdugo_41());
-        CLIPS.computeIfAbsent("mia", k -> new HashMap<>()).put(41, c_mia_41());
-        CLIPS.computeIfAbsent("mia", k -> new HashMap<>()).put(42, c_mia_42());
         CLIPS.computeIfAbsent("ustanak", k -> new HashMap<>()).put(41, c_ustanak_41());
         CLIPS.computeIfAbsent("ustanak", k -> new HashMap<>()).put(42, c_ustanak_42());
         CLIPS.computeIfAbsent("ustanak", k -> new HashMap<>()).put(43, c_ustanak_43());
@@ -153,35 +117,147 @@ public final class CanonClips {
         CLIPS.computeIfAbsent("ustanak", k -> new HashMap<>()).put(46, c_ustanak_46());
         CLIPS.computeIfAbsent("ustanak", k -> new HashMap<>()).put(47, c_ustanak_47());
         CLIPS.computeIfAbsent("ivy", k -> new HashMap<>()).put(40, c_ivy_40());
+        CLIPS.computeIfAbsent("jill", k -> new HashMap<>()).put(41, c_jill_41());
+        CLIPS.computeIfAbsent("simmons", k -> new HashMap<>()).put(41, c_simmons_41());
+        CLIPS.computeIfAbsent("drain_deimos", k -> new HashMap<>()).put(40, c_drain_deimos_40());
+        CLIPS.computeIfAbsent("drain_deimos", k -> new HashMap<>()).put(41, c_drain_deimos_41());
+        CLIPS.computeIfAbsent("drain_deimos", k -> new HashMap<>()).put(42, c_drain_deimos_42());
+        CLIPS.computeIfAbsent("drain_deimos", k -> new HashMap<>()).put(43, c_drain_deimos_43());
+        CLIPS.computeIfAbsent("drain_deimos", k -> new HashMap<>()).put(44, c_drain_deimos_44());
+        CLIPS.computeIfAbsent("brain_sucker", k -> new HashMap<>()).put(40, c_brain_sucker_40());
+        CLIPS.computeIfAbsent("brain_sucker", k -> new HashMap<>()).put(41, c_brain_sucker_41());
+        CLIPS.computeIfAbsent("brain_sucker", k -> new HashMap<>()).put(42, c_brain_sucker_42());
+        CLIPS.computeIfAbsent("brain_sucker", k -> new HashMap<>()).put(43, c_brain_sucker_43());
+        CLIPS.computeIfAbsent("brain_sucker", k -> new HashMap<>()).put(44, c_brain_sucker_44());
+        CLIPS.computeIfAbsent("hunter_gamma", k -> new HashMap<>()).put(40, c_hunter_gamma_40());
+        CLIPS.computeIfAbsent("hunter_gamma", k -> new HashMap<>()).put(41, c_hunter_gamma_41());
+        CLIPS.computeIfAbsent("hunter_gamma", k -> new HashMap<>()).put(42, c_hunter_gamma_42());
+        CLIPS.computeIfAbsent("hunter_gamma", k -> new HashMap<>()).put(43, c_hunter_gamma_43());
+        CLIPS.computeIfAbsent("hunter_gamma", k -> new HashMap<>()).put(44, c_hunter_gamma_44());
+        CLIPS.computeIfAbsent("novistador", k -> new HashMap<>()).put(40, c_novistador_40());
         CLIPS.computeIfAbsent("novistador", k -> new HashMap<>()).put(41, c_novistador_41());
         CLIPS.computeIfAbsent("novistador", k -> new HashMap<>()).put(42, c_novistador_42());
+        CLIPS.computeIfAbsent("novistador", k -> new HashMap<>()).put(43, c_novistador_43());
+        CLIPS.computeIfAbsent("novistador", k -> new HashMap<>()).put(44, c_novistador_44());
+        CLIPS.computeIfAbsent("novistador", k -> new HashMap<>()).put(45, c_novistador_45());
         CLIPS.computeIfAbsent("verdugo", k -> new HashMap<>()).put(41, c_verdugo_41());
         CLIPS.computeIfAbsent("verdugo", k -> new HashMap<>()).put(42, c_verdugo_42());
         CLIPS.computeIfAbsent("verdugo", k -> new HashMap<>()).put(43, c_verdugo_43());
-        CLIPS.computeIfAbsent("jill", k -> new HashMap<>()).put(41, c_jill_41());
-        CLIPS.computeIfAbsent("simmons", k -> new HashMap<>()).put(41, c_simmons_41());
-        CLIPS.computeIfAbsent("napad", k -> new HashMap<>()).put(41, c_napad_41());
-        CLIPS.computeIfAbsent("napad", k -> new HashMap<>()).put(42, c_napad_42());
-        CLIPS.computeIfAbsent("reaper", k -> new HashMap<>()).put(43, c_reaper_43());
-        CLIPS.computeIfAbsent("hunter_gamma", k -> new HashMap<>()).put(41, c_hunter_gamma_41());
+        CLIPS.computeIfAbsent("verdugo", k -> new HashMap<>()).put(44, c_verdugo_44());
+        CLIPS.computeIfAbsent("verdugo", k -> new HashMap<>()).put(45, c_verdugo_45());
+        CLIPS.computeIfAbsent("re4r_verdugo", k -> new HashMap<>()).put(43, c_re4r_verdugo_43());
+        CLIPS.computeIfAbsent("re4r_verdugo", k -> new HashMap<>()).put(44, c_re4r_verdugo_44());
+        CLIPS.computeIfAbsent("re4r_verdugo", k -> new HashMap<>()).put(45, c_re4r_verdugo_45());
+        CLIPS.computeIfAbsent("armadura", k -> new HashMap<>()).put(40, c_armadura_40());
+        CLIPS.computeIfAbsent("armadura", k -> new HashMap<>()).put(41, c_armadura_41());
+        CLIPS.computeIfAbsent("armadura", k -> new HashMap<>()).put(42, c_armadura_42());
+        CLIPS.computeIfAbsent("armadura", k -> new HashMap<>()).put(43, c_armadura_43());
+        CLIPS.computeIfAbsent("re4r_armadura", k -> new HashMap<>()).put(40, c_re4r_armadura_40());
+        CLIPS.computeIfAbsent("re4r_armadura", k -> new HashMap<>()).put(41, c_re4r_armadura_41());
+        CLIPS.computeIfAbsent("re4r_armadura", k -> new HashMap<>()).put(42, c_re4r_armadura_42());
+        CLIPS.computeIfAbsent("re4r_armadura", k -> new HashMap<>()).put(43, c_re4r_armadura_43());
+        CLIPS.computeIfAbsent("regenerador", k -> new HashMap<>()).put(40, c_regenerador_40());
+        CLIPS.computeIfAbsent("regenerador", k -> new HashMap<>()).put(41, c_regenerador_41());
+        CLIPS.computeIfAbsent("regenerador", k -> new HashMap<>()).put(42, c_regenerador_42());
+        CLIPS.computeIfAbsent("regenerador", k -> new HashMap<>()).put(43, c_regenerador_43());
+        CLIPS.computeIfAbsent("re4r_regenerador", k -> new HashMap<>()).put(40, c_re4r_regenerador_40());
+        CLIPS.computeIfAbsent("re4r_regenerador", k -> new HashMap<>()).put(41, c_re4r_regenerador_41());
+        CLIPS.computeIfAbsent("re4r_regenerador", k -> new HashMap<>()).put(42, c_re4r_regenerador_42());
         CLIPS.computeIfAbsent("iron_maiden", k -> new HashMap<>()).put(40, c_iron_maiden_40());
         CLIPS.computeIfAbsent("iron_maiden", k -> new HashMap<>()).put(41, c_iron_maiden_41());
+        CLIPS.computeIfAbsent("iron_maiden", k -> new HashMap<>()).put(42, c_iron_maiden_42());
+        CLIPS.computeIfAbsent("iron_maiden", k -> new HashMap<>()).put(43, c_iron_maiden_43());
         CLIPS.computeIfAbsent("re4r_iron_maiden", k -> new HashMap<>()).put(40, c_re4r_iron_maiden_40());
         CLIPS.computeIfAbsent("re4r_iron_maiden", k -> new HashMap<>()).put(41, c_re4r_iron_maiden_41());
-        CLIPS.computeIfAbsent("regenerador", k -> new HashMap<>()).put(40, c_regenerador_40());
-        CLIPS.computeIfAbsent("re4r_regenerador", k -> new HashMap<>()).put(40, c_re4r_regenerador_40());
+        CLIPS.computeIfAbsent("re4r_iron_maiden", k -> new HashMap<>()).put(42, c_re4r_iron_maiden_42());
+        CLIPS.computeIfAbsent("re4r_iron_maiden", k -> new HashMap<>()).put(43, c_re4r_iron_maiden_43());
+        CLIPS.computeIfAbsent("ganado", k -> new HashMap<>()).put(40, c_ganado_40());
+        CLIPS.computeIfAbsent("ganado", k -> new HashMap<>()).put(41, c_ganado_41());
+        CLIPS.computeIfAbsent("re4r_ganado", k -> new HashMap<>()).put(40, c_re4r_ganado_40());
+        CLIPS.computeIfAbsent("re4r_ganado", k -> new HashMap<>()).put(41, c_re4r_ganado_41());
+        CLIPS.computeIfAbsent("majini", k -> new HashMap<>()).put(40, c_majini_40());
+        CLIPS.computeIfAbsent("majini", k -> new HashMap<>()).put(41, c_majini_41());
+        CLIPS.computeIfAbsent("zealot", k -> new HashMap<>()).put(41, c_zealot_41());
+        CLIPS.computeIfAbsent("el_gigante", k -> new HashMap<>()).put(40, c_el_gigante_40());
+        CLIPS.computeIfAbsent("el_gigante", k -> new HashMap<>()).put(41, c_el_gigante_41());
+        CLIPS.computeIfAbsent("el_gigante", k -> new HashMap<>()).put(42, c_el_gigante_42());
+        CLIPS.computeIfAbsent("re4r_el_gigante", k -> new HashMap<>()).put(40, c_re4r_el_gigante_40());
+        CLIPS.computeIfAbsent("re4r_el_gigante", k -> new HashMap<>()).put(41, c_re4r_el_gigante_41());
+        CLIPS.computeIfAbsent("re4r_el_gigante", k -> new HashMap<>()).put(42, c_re4r_el_gigante_42());
+        CLIPS.computeIfAbsent("saddler", k -> new HashMap<>()).put(41, c_saddler_41());
+        CLIPS.computeIfAbsent("saddler", k -> new HashMap<>()).put(42, c_saddler_42());
+        CLIPS.computeIfAbsent("saddler", k -> new HashMap<>()).put(43, c_saddler_43());
+        CLIPS.computeIfAbsent("saddler", k -> new HashMap<>()).put(44, c_saddler_44());
+        CLIPS.computeIfAbsent("saddler", k -> new HashMap<>()).put(45, c_saddler_45());
+        CLIPS.computeIfAbsent("reaper", k -> new HashMap<>()).put(40, c_reaper_40());
+        CLIPS.computeIfAbsent("reaper", k -> new HashMap<>()).put(41, c_reaper_41());
+        CLIPS.computeIfAbsent("reaper", k -> new HashMap<>()).put(42, c_reaper_42());
+        CLIPS.computeIfAbsent("reaper", k -> new HashMap<>()).put(43, c_reaper_43());
+        CLIPS.computeIfAbsent("ndesu", k -> new HashMap<>()).put(40, c_ndesu_40());
+        CLIPS.computeIfAbsent("ndesu", k -> new HashMap<>()).put(41, c_ndesu_41());
+        CLIPS.computeIfAbsent("ndesu", k -> new HashMap<>()).put(42, c_ndesu_42());
+        CLIPS.computeIfAbsent("ndesu", k -> new HashMap<>()).put(43, c_ndesu_43());
+        CLIPS.computeIfAbsent("uroboros", k -> new HashMap<>()).put(40, c_uroboros_40());
+        CLIPS.computeIfAbsent("uroboros", k -> new HashMap<>()).put(41, c_uroboros_41());
+        CLIPS.computeIfAbsent("uroboros", k -> new HashMap<>()).put(42, c_uroboros_42());
+        CLIPS.computeIfAbsent("uroboros", k -> new HashMap<>()).put(43, c_uroboros_43());
+        CLIPS.computeIfAbsent("uroboros", k -> new HashMap<>()).put(44, c_uroboros_44());
+        CLIPS.computeIfAbsent("gatling_majini", k -> new HashMap<>()).put(40, c_gatling_majini_40());
+        CLIPS.computeIfAbsent("napad", k -> new HashMap<>()).put(40, c_napad_40());
+        CLIPS.computeIfAbsent("napad", k -> new HashMap<>()).put(41, c_napad_41());
+        CLIPS.computeIfAbsent("napad", k -> new HashMap<>()).put(42, c_napad_42());
+        CLIPS.computeIfAbsent("napad", k -> new HashMap<>()).put(43, c_napad_43());
+        CLIPS.computeIfAbsent("haos", k -> new HashMap<>()).put(40, c_haos_40());
+        CLIPS.computeIfAbsent("haos", k -> new HashMap<>()).put(41, c_haos_41());
+        CLIPS.computeIfAbsent("haos", k -> new HashMap<>()).put(42, c_haos_42());
+        CLIPS.computeIfAbsent("haos", k -> new HashMap<>()).put(43, c_haos_43());
+        CLIPS.computeIfAbsent("haos", k -> new HashMap<>()).put(44, c_haos_44());
+        CLIPS.computeIfAbsent("haos", k -> new HashMap<>()).put(45, c_haos_45());
+        CLIPS.computeIfAbsent("grave_digger", k -> new HashMap<>()).put(40, c_grave_digger_40());
+        CLIPS.computeIfAbsent("grave_digger", k -> new HashMap<>()).put(41, c_grave_digger_41());
+        CLIPS.computeIfAbsent("grave_digger", k -> new HashMap<>()).put(42, c_grave_digger_42());
+        CLIPS.computeIfAbsent("grave_digger", k -> new HashMap<>()).put(43, c_grave_digger_43());
+        CLIPS.computeIfAbsent("quick_molded", k -> new HashMap<>()).put(40, c_quick_molded_40());
+        CLIPS.computeIfAbsent("quick_molded", k -> new HashMap<>()).put(41, c_quick_molded_41());
+        CLIPS.computeIfAbsent("quick_molded", k -> new HashMap<>()).put(42, c_quick_molded_42());
+        CLIPS.computeIfAbsent("mia", k -> new HashMap<>()).put(40, c_mia_40());
+        CLIPS.computeIfAbsent("mia", k -> new HashMap<>()).put(41, c_mia_41());
+        CLIPS.computeIfAbsent("mia", k -> new HashMap<>()).put(42, c_mia_42());
+        CLIPS.computeIfAbsent("mia", k -> new HashMap<>()).put(43, c_mia_43());
+        CLIPS.computeIfAbsent("mia", k -> new HashMap<>()).put(44, c_mia_44());
+        CLIPS.computeIfAbsent("eveline", k -> new HashMap<>()).put(40, c_eveline_40());
+        CLIPS.computeIfAbsent("eveline", k -> new HashMap<>()).put(41, c_eveline_41());
+        CLIPS.computeIfAbsent("eveline", k -> new HashMap<>()).put(42, c_eveline_42());
+        CLIPS.computeIfAbsent("eveline", k -> new HashMap<>()).put(43, c_eveline_43());
+        CLIPS.computeIfAbsent("bug_small", k -> new HashMap<>()).put(40, c_bug_small_40());
+        CLIPS.computeIfAbsent("bug_small", k -> new HashMap<>()).put(41, c_bug_small_41());
+        CLIPS.computeIfAbsent("bug_large", k -> new HashMap<>()).put(40, c_bug_large_40());
+        CLIPS.computeIfAbsent("bug_large", k -> new HashMap<>()).put(41, c_bug_large_41());
+        CLIPS.computeIfAbsent("lycan", k -> new HashMap<>()).put(40, c_lycan_40());
+        CLIPS.computeIfAbsent("lycan", k -> new HashMap<>()).put(41, c_lycan_41());
+        CLIPS.computeIfAbsent("lycan", k -> new HashMap<>()).put(42, c_lycan_42());
+        CLIPS.computeIfAbsent("lycan", k -> new HashMap<>()).put(43, c_lycan_43());
+        CLIPS.computeIfAbsent("lycan", k -> new HashMap<>()).put(44, c_lycan_44());
+        CLIPS.computeIfAbsent("lycan", k -> new HashMap<>()).put(45, c_lycan_45());
+        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(40, c_miranda_40());
+        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(41, c_miranda_41());
+        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(42, c_miranda_42());
+        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(43, c_miranda_43());
+        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(44, c_miranda_44());
+        CLIPS.computeIfAbsent("miranda", k -> new HashMap<>()).put(45, c_miranda_45());
+        CLIPS.computeIfAbsent("moreau", k -> new HashMap<>()).put(40, c_moreau_40());
+        CLIPS.computeIfAbsent("moreau", k -> new HashMap<>()).put(41, c_moreau_41());
+        CLIPS.computeIfAbsent("moreau", k -> new HashMap<>()).put(42, c_moreau_42());
+        CLIPS.computeIfAbsent("moreau", k -> new HashMap<>()).put(43, c_moreau_43());
+        CLIPS.computeIfAbsent("moreau", k -> new HashMap<>()).put(44, c_moreau_44());
+        CLIPS.computeIfAbsent("moreau", k -> new HashMap<>()).put(45, c_moreau_45());
+        CLIPS.computeIfAbsent("heisenberg", k -> new HashMap<>()).put(44, c_heisenberg_44());
+        CLIPS.computeIfAbsent("heisenberg", k -> new HashMap<>()).put(45, c_heisenberg_45());
+        CLIPS.computeIfAbsent("heisenberg", k -> new HashMap<>()).put(46, c_heisenberg_46());
     }
     public static AnimClip get(BioMonster e, int id) {
         Map<Integer, AnimClip> m = CLIPS.get(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath());
         return m == null ? null : m.get(id);
-    }
-    private static AnimClip c_novistador_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.1667f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.75f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.1667f, -120, 0, 60), k(0.5f, -150, 0, 70, SNAP), k(0.75f, -90, 0, 40), k(1.0f, 0, 0, 0));
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.1667f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
     }
     private static AnimClip c_colmillos_40() {
         AnimClip.Builder b = AnimClip.create();
@@ -190,17 +266,6 @@ public final class CanonClips {
         rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.3333f, 42, 0, 0), k(0.5f, 3, 0, 0, SNAP), k(1.0f, 0, 0, 0));
         rot(b, "flUpper", k(0.0f, 0, 0, 0), k(0.3333f, -70, 0, -20), k(0.5f, -100, 0, -10, SNAP), k(1.0f, 0, 0, 0));
         rot(b, "frUpper", k(0.0f, 0, 0, 0), k(0.3333f, -70, 0, 20), k(0.5f, -100, 0, 10, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_armadura_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.3056f, -165, 0, -14), k(0.5f, -12, 0, -6, SNAP), k(0.7778f, -6, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.3056f, -165, 0, 14), k(0.5f, -12, 0, 6, SNAP), k(0.7778f, -6, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3056f, -26, 0, 0), k(0.5f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3056f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "leftThigh", k(0.0f, 0, 0, 0), k(0.5f, -28, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "rightThigh", k(0.0f, 0, 0, 0), k(0.5f, -28, 0, 0), k(1.0f, 0, 0, 0));
-        pos(b, "body", k(0.0f, 0, 0, 0), k(0.3056f, 0, -2, 2), k(0.5f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
         return b.build();
     }
     private static AnimClip c_zealot_40() {
@@ -236,35 +301,6 @@ public final class CanonClips {
         rot(b, "stem2", k(0.0f, 0, 0, 0), k(0.3182f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.8636f, -90, 0, -40), k(1.0f, 0, 0, 0));
         rot(b, "stem1", k(0.0f, 0, 0, 0), k(0.3182f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
         rot(b, "head", k(0.0f, 0, 0, 0), k(0.3182f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_verdugo_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1923f, 6, 0, 0), k(0.2692f, 22, 0, 0, SNAP), k(0.4231f, 6, 0, 0), k(0.5f, 22, 0, 0, SNAP), k(0.6538f, 6, 0, 0), k(0.7308f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1923f, -90, 0, -22), k(0.2692f, -92, 0, 26, SNAP), k(0.7308f, -92, 0, 30), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1923f, -90, 0, 22), k(0.2692f, -92, 0, -26, SNAP), k(0.7308f, -92, 0, -30), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2692f, 20, 0, 0), k(0.7308f, 24, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_uroboros_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "stem2", k(0.0f, 0, 0, 0), k(0.3864f, -165, 0, -14), k(0.5455f, -12, 0, -6, SNAP), k(0.7727f, -6, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "stem1", k(0.0f, 0, 0, 0), k(0.3864f, -26, 0, 0), k(0.5455f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3864f, -20, 0, 0), k(0.5455f, 22, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_uroboros_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "stem2", k(0.0f, 0, 0, 0), k(0.3333f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.875f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "stem1", k(0.0f, 0, 0, 0), k(0.3333f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3333f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_uroboros_42() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "stem2", k(0.0f, 0, 0, 0), k(0.3f, -50, -20, 0), k(0.45f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "stem1", k(0.0f, 0, 0, 0), k(0.3f, -4, 30, 0), k(0.45f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.45f, 10, -14, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
     private static AnimClip c_wesker_40() {
@@ -305,15 +341,6 @@ public final class CanonClips {
         rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2667f, -10, 0, 70), k(0.4667f, 0, 0, 85), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_napad_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, -30, 0, 10), k(0.2778f, -98, 0, -10, SNAP), k(0.5f, -30, 0, 10), k(0.6111f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -30, 0, 10), k(0.4444f, -98, 0, -10, SNAP), k(0.6667f, -30, 0, 10), k(0.7778f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2778f, 8, -22, 0, SNAP), k(0.4444f, 8, 22, 0, SNAP), k(0.6111f, 8, -22, 0, SNAP), k(0.7778f, 8, 22, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2778f, 6, 12, 0), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.1667f, 26, 0, 0), k(0.8889f, 26, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
     private static AnimClip c_ogroman_40() {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1429f, 28, 0, 0), k(0.5714f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
@@ -343,20 +370,6 @@ public final class CanonClips {
         rot(b, "armL", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, -16), k(0.6f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
         rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.15f, -34, 0, 0), k(0.375f, 34, 0, 0), k(0.6f, -30, 0, 0), k(1.0f, 0, 0, 0));
         rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.15f, 34, 0, 0), k(0.375f, -34, 0, 0), k(0.6f, 30, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_haos_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "stem2", k(0.0f, 0, 0, 0), k(0.2727f, -120, 0, -60), k(0.4545f, -150, 0, -70, SNAP), k(0.8636f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "stem1", k(0.0f, 0, 0, 0), k(0.2727f, -16, 0, 0), k(0.4545f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2727f, -26, 0, 0), k(0.4545f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_haos_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "stem2", k(0.0f, 0, 0, 0), k(0.3864f, -165, 0, -14), k(0.5455f, -12, 0, -6, SNAP), k(0.7727f, -6, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "stem1", k(0.0f, 0, 0, 0), k(0.3864f, -26, 0, 0), k(0.5455f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3864f, -20, 0, 0), k(0.5455f, 22, 0, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
     private static AnimClip c_ustanak_40() {
@@ -407,43 +420,6 @@ public final class CanonClips {
         rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_eveline_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2353f, -120, 0, -60), k(0.4706f, -150, 0, -70, SNAP), k(0.8235f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2353f, -120, 0, 60), k(0.4706f, -150, 0, 70, SNAP), k(0.8235f, -90, 0, 40), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2353f, -16, 0, 0), k(0.4706f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2353f, -26, 0, 0), k(0.4706f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        pos(b, "base", k(0.0f, 0, 0, 0), k(0.2353f, 0, 1, 0), k(0.4706f, 0, -2, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_eveline_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.85f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3f, -120, 0, 60), k(0.5f, -150, 0, 70, SNAP), k(0.85f, -90, 0, 40), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        pos(b, "base", k(0.0f, 0, 0, 0), k(0.3f, 0, 1, 0), k(0.5f, 0, -2, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_lycan_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, -30, 0, 10), k(0.2778f, -98, 0, -10, SNAP), k(0.5f, -30, 0, 10), k(0.6111f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -30, 0, 10), k(0.4444f, -98, 0, -10, SNAP), k(0.6667f, -30, 0, 10), k(0.7778f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2778f, 8, -22, 0, SNAP), k(0.4444f, 8, 22, 0, SNAP), k(0.6111f, 8, -22, 0, SNAP), k(0.7778f, 8, 22, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2778f, 6, 12, 0), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.1667f, 26, 0, 0), k(0.8889f, 26, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_lycan_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.875f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3333f, -120, 0, 60), k(0.5f, -150, 0, 70, SNAP), k(0.875f, -90, 0, 40), k(1.0f, 0, 0, 0));
-        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3333f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3333f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.375f, 40, 0, 0), k(0.875f, 40, 0, 0), k(1.0f, 0, 0, 0));
-        pos(b, "hips", k(0.0f, 0, 0, 0), k(0.3333f, 0, 1, 0), k(0.5f, 0, -2, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
     private static AnimClip c_dimitrescu_40() {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
@@ -480,39 +456,6 @@ public final class CanonClips {
         rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
         rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.35f, 26, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
         rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.35f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_moreau_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.25f, -34, 0, 0), k(0.4444f, 18, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.25f, 40, 0, 0), k(0.5556f, 40, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.25f, -20, 0, 0), k(0.4444f, 16, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_miranda_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.15f, 28, 0, 0), k(0.55f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.15f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, 16), k(0.55f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, -16), k(0.55f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.15f, -34, 0, 0), k(0.35f, 34, 0, 0), k(0.55f, -30, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.15f, 34, 0, 0), k(0.35f, -34, 0, 0), k(0.55f, 30, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_miranda_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1429f, -120, 0, -60), k(0.3333f, -150, 0, -70, SNAP), k(0.8571f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1429f, -120, 0, 60), k(0.3333f, -150, 0, 70, SNAP), k(0.8571f, -90, 0, 40), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1429f, -16, 0, 0), k(0.3333f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1429f, -26, 0, 0), k(0.3333f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        pos(b, "base", k(0.0f, 0, 0, 0), k(0.1429f, 0, 1, 0), k(0.3333f, 0, -2, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_grave_digger_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.4091f, -18, 0, 0), k(0.5455f, 28, 0, 0, SNAP), k(0.7727f, 10, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4091f, -22, 0, 0), k(0.5455f, 20, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.4091f, 42, 0, 0), k(0.5455f, 3, 0, 0, SNAP), k(1.0f, 0, 0, 0));
         return b.build();
     }
     private static AnimClip c_gnezdo_40() {
@@ -734,55 +677,6 @@ public final class CanonClips {
         rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1364f, 34, 0, 0), k(0.3864f, -34, 0, 0), k(0.6364f, 30, 0, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_reaper_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, -30, 0, 10), k(0.2778f, -98, 0, -10, SNAP), k(0.6111f, -30, 0, 10), k(0.7222f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3889f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2778f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7222f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2778f, 6, 12, 0), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.1667f, 26, 0, 0), k(0.8889f, 26, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_reaper_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3333f, -40, 24, 0), k(0.5333f, -88, -6, 0, SNAP), k(0.8667f, -50, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -50, -20, 0), k(0.5333f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3333f, -4, 30, 0), k(0.5333f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5333f, 10, -14, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.3333f, 26, 0, 0), k(0.5333f, -30, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.3333f, -20, 0, 0), k(0.5333f, 22, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_reaper_42() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.25f, 6, 0, 0), k(0.3333f, 22, 0, 0, SNAP), k(0.5f, 6, 0, 0), k(0.5833f, 22, 0, 0, SNAP), k(0.75f, 6, 0, 0), k(0.8333f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.25f, -90, 0, -22), k(0.3333f, -92, 0, 26, SNAP), k(0.8333f, -92, 0, 30), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.25f, -90, 0, 22), k(0.3333f, -92, 0, -26, SNAP), k(0.8333f, -92, 0, -30), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3333f, 20, 0, 0), k(0.8333f, 24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.25f, 30, 0, 0), k(0.8333f, 6, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_ndesu_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.35f, -40, 24, 0), k(0.5f, -88, -6, 0, SNAP), k(0.75f, -50, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.35f, -50, -20, 0), k(0.5f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.35f, -4, 30, 0), k(0.5f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.35f, 26, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.35f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_ndesu_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3864f, -165, 0, -14), k(0.5455f, -12, 0, -6, SNAP), k(0.7727f, -6, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3864f, -165, 0, 14), k(0.5455f, -12, 0, 6, SNAP), k(0.7727f, -6, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3864f, -26, 0, 0), k(0.5455f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3864f, -20, 0, 0), k(0.5455f, 22, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5455f, -28, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5455f, -28, 0, 0), k(1.0f, 0, 0, 0));
-        pos(b, "base", k(0.0f, 0, 0, 0), k(0.3864f, 0, -2, 2), k(0.5455f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
     private static AnimClip c_adjule_40() {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3043f, -18, 0, 0), k(0.4348f, 28, 0, 0, SNAP), k(0.6522f, 10, 0, 0), k(1.0f, 0, 0, 0));
@@ -950,24 +844,6 @@ public final class CanonClips {
         pos(b, "base", k(0.0f, 0, 0, 0), k(0.3864f, 0, -2, 2), k(0.5455f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_quick_molded_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1429f, -30, 0, 10), k(0.2857f, -98, 0, -10, SNAP), k(0.5f, -30, 0, 10), k(0.6429f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3214f, -30, 0, 10), k(0.4643f, -98, 0, -10, SNAP), k(0.6786f, -30, 0, 10), k(0.8214f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2857f, 8, -22, 0, SNAP), k(0.4643f, 8, 22, 0, SNAP), k(0.6429f, 8, -22, 0, SNAP), k(0.8214f, 8, 22, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 6, 12, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_quick_molded_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2308f, 28, 0, 0), k(0.5385f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2308f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2308f, 40, 0, 16), k(0.5385f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2308f, 40, 0, -16), k(0.5385f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.2308f, -34, 0, 0), k(0.3846f, 34, 0, 0), k(0.5385f, -30, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.2308f, 34, 0, 0), k(0.3846f, -34, 0, 0), k(0.5385f, 30, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
     private static AnimClip c_blade_molded_40() {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2941f, -30, 0, 10), k(0.4118f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
@@ -1027,16 +903,6 @@ public final class CanonClips {
         rot(b, "stem2", k(0.0f, 0, 0, 0), k(0.3f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.85f, -90, 0, -40), k(1.0f, 0, 0, 0));
         rot(b, "stem1", k(0.0f, 0, 0, 0), k(0.3f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
         rot(b, "head", k(0.0f, 0, 0, 0), k(0.3f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_mia_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2667f, -40, 24, 0), k(0.4667f, -88, -6, 0, SNAP), k(0.8f, -50, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2667f, -50, -20, 0), k(0.4667f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2667f, -4, 30, 0), k(0.4667f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4667f, 10, -14, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.2667f, 26, 0, 0), k(0.4667f, -30, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.2667f, -20, 0, 0), k(0.4667f, 22, 0, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
     private static AnimClip c_mendez_40() {
@@ -1103,13 +969,6 @@ public final class CanonClips {
         rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5455f, -28, 0, 0), k(1.0f, 0, 0, 0));
         rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5455f, -28, 0, 0), k(1.0f, 0, 0, 0));
         pos(b, "base", k(0.0f, 0, 0, 0), k(0.3864f, 0, -2, 2), k(0.5455f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_moreau_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3409f, -34, 0, 0), k(0.5f, 18, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.3409f, 40, 0, 0), k(0.5909f, 40, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.3409f, -20, 0, 0), k(0.5f, 16, 0, 0, SNAP), k(1.0f, 0, 0, 0));
         return b.build();
     }
     private static AnimClip c_javo_40() {
@@ -1213,47 +1072,6 @@ public final class CanonClips {
         rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2941f, -10, 0, 70), k(0.4706f, 0, 0, 85), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_drain_deimos_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.2308f, -40, 24, 0), k(0.4615f, -88, -6, 0, SNAP), k(0.8462f, -50, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.2308f, -50, -20, 0), k(0.4615f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2308f, -4, 30, 0), k(0.4615f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4615f, 10, -14, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_drain_deimos_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.2174f, -40, 24, 0), k(0.3478f, -88, -6, 0, SNAP), k(0.5652f, -50, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.2174f, -50, -20, 0), k(0.3478f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2174f, -4, 30, 0), k(0.3478f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3478f, 10, -14, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_drain_deimos_42() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.35f, -40, 24, 0), k(0.5f, -88, -6, 0, SNAP), k(0.75f, -50, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.35f, -50, -20, 0), k(0.5f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.35f, -4, 30, 0), k(0.5f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_drain_deimos_43() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.1765f, 28, 0, 0), k(0.5294f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1765f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.1765f, 40, 0, 16), k(0.5294f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.1765f, 40, 0, -16), k(0.5294f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_hunter_gamma_40() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.325f, -34, 0, 0), k(0.5f, 18, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.325f, 40, 0, 0), k(0.6f, 40, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.325f, -20, 0, 0), k(0.5f, 16, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.325f, -30, 0, -20), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.325f, -30, 0, 20), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
     private static AnimClip c_wesker_43() {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2308f, -88, -6, 0), k(0.7692f, -88, -6, 0), k(1.0f, 0, 0, 0));
@@ -1295,32 +1113,6 @@ public final class CanonClips {
         rot(b, "head", k(0.0f, 0, 0, 0), k(0.12f, 4, 10, 0), k(0.88f, 4, 10, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_lycan_42() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, -24, -18, 0), k(0.8333f, -24, -18, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, 10, 16, 0), k(0.8333f, 10, 16, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, -42, 12, 0), k(0.8333f, -42, 12, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, -30, -30, 0), k(0.5278f, -22, -50, 0), k(0.5556f, -34, -20, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_miranda_42() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.35f, -120, 0, -60), k(0.55f, -150, 0, -70, SNAP), k(0.85f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.35f, -120, 0, 60), k(0.55f, -150, 0, 70, SNAP), k(0.85f, -90, 0, 40), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.35f, -16, 0, 0), k(0.55f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.35f, -26, 0, 0), k(0.55f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        pos(b, "base", k(0.0f, 0, 0, 0), k(0.35f, 0, 1, 0), k(0.55f, 0, -2, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_miranda_43() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.12f, -120, 0, -60), k(0.28f, -150, 0, -70, SNAP), k(0.88f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.12f, -120, 0, 60), k(0.28f, -150, 0, 70, SNAP), k(0.88f, -90, 0, 40), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.12f, -16, 0, 0), k(0.28f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.12f, -26, 0, 0), k(0.28f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        pos(b, "base", k(0.0f, 0, 0, 0), k(0.12f, 0, 1, 0), k(0.28f, 0, -2, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
     private static AnimClip c_re4r_verdugo_40() {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3235f, -10, 0, 0), k(0.4706f, 24, 0, 0, SNAP), k(1.0f, 0, 0, 0));
@@ -1331,25 +1123,6 @@ public final class CanonClips {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1591f, -10, 0, 0), k(0.2727f, 24, 0, 0, SNAP), k(0.3409f, -10, 0, 0), k(0.4545f, 24, 0, 0, SNAP), k(0.5227f, -10, 0, 0), k(0.6364f, 24, 0, 0, SNAP), k(0.7045f, -10, 0, 0), k(0.8182f, 24, 0, 0, SNAP), k(1.0f, 0, 0, 0));
         rot(b, "head", k(0.0f, 0, 0, 0), k(0.2727f, -14, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_mia_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2353f, -50, 0, 85), k(0.4706f, -40, 0, -85, SNAP), k(0.8235f, -20, 0, -20), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2353f, -40, 0, -50), k(0.4706f, -30, 0, 20), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2353f, 4, 52, 0), k(0.4706f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4706f, 6, -20, 0), k(1.0f, 0, 0, 0));
-        rot(b, "base", k(0.0f, 0, 0, 0), k(0.2353f, 0, 26, 0), k(0.4706f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_mia_42() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3333f, 34, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3333f, -34, 0, 0), k(0.5f, 30, 0, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
     private static AnimClip c_ustanak_41() {
@@ -1422,44 +1195,6 @@ public final class CanonClips {
         rot(b, "stem2", k(0.0f, 0, 0, 0), k(0.2647f, -30, 0, -20), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_novistador_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2647f, -34, 0, 0), k(0.4706f, 18, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2647f, -20, 0, 0), k(0.4706f, 16, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.2647f, -30, 0, -20), k(1.0f, 0, 0, 0));
-        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.2647f, -30, 0, 20), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_novistador_42() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2f, 28, 0, 0), k(0.5333f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.2f, 40, 0, 16), k(0.5333f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.2f, 40, 0, -16), k(0.5333f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_verdugo_41() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3235f, -10, 0, 0), k(0.4706f, 24, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4706f, -14, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_verdugo_42() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1591f, -10, 0, 0), k(0.2727f, 24, 0, 0, SNAP), k(0.3409f, -10, 0, 0), k(0.4545f, 24, 0, 0, SNAP), k(0.5227f, -10, 0, 0), k(0.6364f, 24, 0, 0, SNAP), k(0.7045f, -10, 0, 0), k(0.8182f, 24, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2727f, -14, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
-    private static AnimClip c_verdugo_43() {
-        AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.6111f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.6111f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.6111f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3889f, 34, 0, 0), k(0.6111f, -30, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3889f, -34, 0, 0), k(0.6111f, 30, 0, 0), k(1.0f, 0, 0, 0));
-        return b.build();
-    }
     private static AnimClip c_jill_41() {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1765f, -88, -6, 0), k(0.8235f, -88, -6, 0), k(1.0f, 0, 0, 0));
@@ -1476,42 +1211,396 @@ public final class CanonClips {
         rot(b, "head", k(0.0f, 0, 0, 0), k(0.15f, 4, 10, 0), k(0.85f, 4, 10, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_napad_41() {
+    private static AnimClip c_drain_deimos_40() {
         AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.15f, 28, 0, 0), k(0.6f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.15f, -20, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, 16), k(0.6f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, -16), k(0.6f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.15f, -34, 0, 0), k(0.375f, 34, 0, 0), k(0.6f, -30, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.15f, 34, 0, 0), k(0.375f, -34, 0, 0), k(0.6f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2308f, -40, 24, 0), k(0.4615f, -88, -6, 0, SNAP), k(0.8462f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2308f, -50, -20, 0), k(0.4615f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2308f, -4, 30, 0), k(0.4615f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4615f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.2308f, 26, 0, 0), k(0.4615f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.2308f, -20, 0, 0), k(0.4615f, 22, 0, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_napad_42() {
+    private static AnimClip c_drain_deimos_41() {
         AnimClip.Builder b = AnimClip.create();
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1923f, 6, 0, 0), k(0.2692f, 22, 0, 0, SNAP), k(0.4231f, 6, 0, 0), k(0.5f, 22, 0, 0, SNAP), k(0.7308f, 6, 0, 0), k(0.8077f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1923f, -90, 0, -22), k(0.2692f, -92, 0, 26, SNAP), k(0.8077f, -92, 0, 30), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1923f, -90, 0, 22), k(0.2692f, -92, 0, -26, SNAP), k(0.8077f, -92, 0, -30), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2692f, 20, 0, 0), k(0.8077f, 24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.1923f, 30, 0, 0), k(0.8077f, 6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1765f, -30, 0, 10), k(0.2941f, -98, 0, -10, SNAP), k(0.6176f, -30, 0, 10), k(0.7353f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3824f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2941f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7353f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2941f, 6, 12, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_reaper_43() {
+    private static AnimClip c_drain_deimos_42() {
         AnimClip.Builder b = AnimClip.create();
-        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2222f, -120, 0, -60), k(0.4444f, -150, 0, -70, SNAP), k(0.8333f, -90, 0, -40), k(1.0f, 0, 0, 0));
-        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2222f, -120, 0, 60), k(0.4444f, -150, 0, 70, SNAP), k(0.8333f, -90, 0, 40), k(1.0f, 0, 0, 0));
-        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2222f, -16, 0, 0), k(0.4444f, -24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2222f, -26, 0, 0), k(0.4444f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2778f, 40, 0, 0), k(0.8333f, 40, 0, 0), k(1.0f, 0, 0, 0));
-        pos(b, "base", k(0.0f, 0, 0, 0), k(0.2222f, 0, 1, 0), k(0.4444f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2143f, 6, 0, 0), k(0.2857f, 22, 0, 0, SNAP), k(0.4643f, 6, 0, 0), k(0.5357f, 22, 0, 0, SNAP), k(0.7143f, 6, 0, 0), k(0.7857f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, -22), k(0.2857f, -92, 0, 26, SNAP), k(0.7857f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, 22), k(0.2857f, -92, 0, -26, SNAP), k(0.7857f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_drain_deimos_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.35f, -40, 24, 0), k(0.5f, -88, -6, 0, SNAP), k(0.75f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.35f, -50, -20, 0), k(0.5f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.35f, -4, 30, 0), k(0.5f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.35f, 26, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.35f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_drain_deimos_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_brain_sucker_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2083f, -40, 24, 0), k(0.4583f, -88, -6, 0, SNAP), k(0.875f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2083f, -50, -20, 0), k(0.4583f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2083f, -4, 30, 0), k(0.4583f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4583f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.2083f, 26, 0, 0), k(0.4583f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.2083f, -20, 0, 0), k(0.4583f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_brain_sucker_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1765f, -30, 0, 10), k(0.2941f, -98, 0, -10, SNAP), k(0.6176f, -30, 0, 10), k(0.7353f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3824f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2941f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7353f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2941f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_brain_sucker_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3056f, -165, 0, -14), k(0.5f, -12, 0, -6, SNAP), k(0.7778f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3056f, -165, 0, 14), k(0.5f, -12, 0, 6, SNAP), k(0.7778f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3056f, -26, 0, 0), k(0.5f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3056f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.3056f, 0, -2, 2), k(0.5f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_brain_sucker_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2143f, 6, 0, 0), k(0.2857f, 22, 0, 0, SNAP), k(0.4643f, 6, 0, 0), k(0.5357f, 22, 0, 0, SNAP), k(0.7143f, 6, 0, 0), k(0.7857f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, -22), k(0.2857f, -92, 0, 26, SNAP), k(0.7857f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, 22), k(0.2857f, -92, 0, -26, SNAP), k(0.7857f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_brain_sucker_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2647f, -34, 0, 0), k(0.4706f, 18, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2647f, -20, 0, 0), k(0.4706f, 16, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2647f, -30, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2647f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_hunter_gamma_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1786f, -50, 0, 85), k(0.4643f, -40, 0, -85, SNAP), k(0.8929f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1786f, -40, 0, -50), k(0.4643f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1786f, 4, 52, 0), k(0.4643f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4643f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "hips", k(0.0f, 0, 0, 0), k(0.1786f, 0, 26, 0), k(0.4643f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
         return b.build();
     }
     private static AnimClip c_hunter_gamma_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_hunter_gamma_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2857f, -40, 24, 0), k(0.5f, -88, -6, 0, SNAP), k(0.8571f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2857f, -50, -20, 0), k(0.5f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2857f, -4, 30, 0), k(0.5f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.2857f, 26, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.2857f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_hunter_gamma_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1429f, 28, 0, 0), k(0.5714f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1429f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1429f, 40, 0, 16), k(0.5714f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1429f, 40, 0, -16), k(0.5714f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1429f, -34, 0, 0), k(0.3571f, 34, 0, 0), k(0.5714f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1429f, 34, 0, 0), k(0.3571f, -34, 0, 0), k(0.5714f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_hunter_gamma_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2143f, 6, 0, 0), k(0.2857f, 22, 0, 0, SNAP), k(0.4643f, 6, 0, 0), k(0.5357f, 22, 0, 0, SNAP), k(0.7143f, 6, 0, 0), k(0.7857f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, -22), k(0.2857f, -92, 0, 26, SNAP), k(0.7857f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, 22), k(0.2857f, -92, 0, -26, SNAP), k(0.7857f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2143f, 30, 0, 0), k(0.7857f, 6, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_novistador_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.75f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, -120, 0, 60), k(0.5f, -150, 0, 70, SNAP), k(0.75f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.1667f, 0, 1, 0), k(0.5f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_novistador_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1765f, -30, 0, 10), k(0.2941f, -98, 0, -10, SNAP), k(0.6176f, -30, 0, 10), k(0.7353f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3824f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2941f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7353f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2941f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_novistador_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2647f, -34, 0, 0), k(0.4706f, 18, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2647f, -20, 0, 0), k(0.4706f, 16, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2647f, -30, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2647f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_novistador_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_novistador_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2143f, 6, 0, 0), k(0.2857f, 22, 0, 0, SNAP), k(0.4643f, 6, 0, 0), k(0.5357f, 22, 0, 0, SNAP), k(0.7143f, 6, 0, 0), k(0.7857f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, -22), k(0.2857f, -92, 0, 26, SNAP), k(0.7857f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, 22), k(0.2857f, -92, 0, -26, SNAP), k(0.7857f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_novistador_45() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3684f, -50, 0, 85), k(0.5789f, -40, 0, -85, SNAP), k(0.8947f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3684f, -40, 0, -50), k(0.5789f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3684f, 4, 52, 0), k(0.5789f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5789f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.3684f, 0, 26, 0), k(0.5789f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_verdugo_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3235f, -10, 0, 0), k(0.4706f, 24, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4706f, -14, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_verdugo_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1591f, -10, 0, 0), k(0.2727f, 24, 0, 0, SNAP), k(0.3409f, -10, 0, 0), k(0.4545f, 24, 0, 0, SNAP), k(0.5227f, -10, 0, 0), k(0.6364f, 24, 0, 0, SNAP), k(0.7045f, -10, 0, 0), k(0.8182f, 24, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2727f, -14, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_verdugo_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1765f, -30, 0, 10), k(0.2941f, -98, 0, -10, SNAP), k(0.6176f, -30, 0, 10), k(0.7353f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3824f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2941f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7353f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2941f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_verdugo_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_verdugo_45() {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2143f, 6, 0, 0), k(0.2857f, 22, 0, 0, SNAP), k(0.4643f, 6, 0, 0), k(0.5357f, 22, 0, 0, SNAP), k(0.7143f, 6, 0, 0), k(0.7857f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
         rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, -22), k(0.2857f, -92, 0, 26, SNAP), k(0.7857f, -92, 0, 30), k(1.0f, 0, 0, 0));
         rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, 22), k(0.2857f, -92, 0, -26, SNAP), k(0.7857f, -92, 0, -30), k(1.0f, 0, 0, 0));
         rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2143f, 30, 0, 0), k(0.7857f, 6, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_verdugo_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1765f, -30, 0, 10), k(0.2941f, -98, 0, -10, SNAP), k(0.6176f, -30, 0, 10), k(0.7353f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3824f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2941f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7353f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2941f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_verdugo_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_verdugo_45() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2143f, 6, 0, 0), k(0.2857f, 22, 0, 0, SNAP), k(0.4643f, 6, 0, 0), k(0.5357f, 22, 0, 0, SNAP), k(0.7143f, 6, 0, 0), k(0.7857f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, -22), k(0.2857f, -92, 0, 26, SNAP), k(0.7857f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, 22), k(0.2857f, -92, 0, -26, SNAP), k(0.7857f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_armadura_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.3421f, -165, 0, -14), k(0.5263f, -12, 0, -6, SNAP), k(0.7895f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.3421f, -165, 0, 14), k(0.5263f, -12, 0, 6, SNAP), k(0.7895f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3421f, -26, 0, 0), k(0.5263f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3421f, -20, 0, 0), k(0.5263f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "leftThigh", k(0.0f, 0, 0, 0), k(0.5263f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightThigh", k(0.0f, 0, 0, 0), k(0.5263f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "body", k(0.0f, 0, 0, 0), k(0.3421f, 0, -2, 2), k(0.5263f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_armadura_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2778f, -50, 0, 85), k(0.5f, -40, 0, -85, SNAP), k(0.8333f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.2778f, -40, 0, -50), k(0.5f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2778f, 4, 52, 0), k(0.5f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2778f, 0, 26, 0), k(0.5f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_armadura_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.15f, 28, 0, 0), k(0.55f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.15f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, 16), k(0.55f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, -16), k(0.55f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftThigh", k(0.0f, 0, 0, 0), k(0.15f, -34, 0, 0), k(0.35f, 34, 0, 0), k(0.55f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightThigh", k(0.0f, 0, 0, 0), k(0.15f, 34, 0, 0), k(0.35f, -34, 0, 0), k(0.55f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_armadura_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2059f, -10, 0, 0), k(0.3529f, 24, 0, 0, SNAP), k(0.4412f, -10, 0, 0), k(0.5882f, 24, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3529f, -14, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_armadura_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.3421f, -165, 0, -14), k(0.5263f, -12, 0, -6, SNAP), k(0.7895f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.3421f, -165, 0, 14), k(0.5263f, -12, 0, 6, SNAP), k(0.7895f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3421f, -26, 0, 0), k(0.5263f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3421f, -20, 0, 0), k(0.5263f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "leftThigh", k(0.0f, 0, 0, 0), k(0.5263f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightThigh", k(0.0f, 0, 0, 0), k(0.5263f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "body", k(0.0f, 0, 0, 0), k(0.3421f, 0, -2, 2), k(0.5263f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_armadura_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2778f, -50, 0, 85), k(0.5f, -40, 0, -85, SNAP), k(0.8333f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.2778f, -40, 0, -50), k(0.5f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2778f, 4, 52, 0), k(0.5f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2778f, 0, 26, 0), k(0.5f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_armadura_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.15f, 28, 0, 0), k(0.55f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.15f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, 16), k(0.55f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, -16), k(0.55f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftThigh", k(0.0f, 0, 0, 0), k(0.15f, -34, 0, 0), k(0.35f, 34, 0, 0), k(0.55f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightThigh", k(0.0f, 0, 0, 0), k(0.15f, 34, 0, 0), k(0.35f, -34, 0, 0), k(0.55f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_armadura_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2059f, -10, 0, 0), k(0.3529f, 24, 0, 0, SNAP), k(0.4412f, -10, 0, 0), k(0.5882f, 24, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3529f, -14, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_regenerador_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2308f, 6, 0, 0), k(0.3077f, 22, 0, 0, SNAP), k(0.5f, 6, 0, 0), k(0.5769f, 22, 0, 0, SNAP), k(0.7692f, 6, 0, 0), k(0.8462f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.2308f, -90, 0, -22), k(0.3077f, -92, 0, 26, SNAP), k(0.8462f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2308f, -90, 0, 22), k(0.3077f, -92, 0, -26, SNAP), k(0.8462f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3077f, 20, 0, 0), k(0.8462f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2308f, 30, 0, 0), k(0.8462f, 6, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_regenerador_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2f, -30, 0, 10), k(0.3f, -98, 0, -10, SNAP), k(0.6f, -30, 0, 10), k(0.7f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.4f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2f, 26, 0, 0), k(0.9f, 26, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_regenerador_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftThigh", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightThigh", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_regenerador_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.35f, -18, 0, 0), k(0.5f, 28, 0, 0, SNAP), k(0.75f, 10, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.35f, -22, 0, 0), k(0.5f, 20, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.35f, 42, 0, 0), k(0.5f, 3, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.35f, -70, 0, -20), k(0.5f, -100, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.35f, -70, 0, 20), k(0.5f, -100, 0, 10, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_regenerador_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2308f, 6, 0, 0), k(0.3077f, 22, 0, 0, SNAP), k(0.5f, 6, 0, 0), k(0.5769f, 22, 0, 0, SNAP), k(0.7692f, 6, 0, 0), k(0.8462f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.2308f, -90, 0, -22), k(0.3077f, -92, 0, 26, SNAP), k(0.8462f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2308f, -90, 0, 22), k(0.3077f, -92, 0, -26, SNAP), k(0.8462f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3077f, 20, 0, 0), k(0.8462f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2308f, 30, 0, 0), k(0.8462f, 6, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_regenerador_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2f, -30, 0, 10), k(0.3f, -98, 0, -10, SNAP), k(0.6f, -30, 0, 10), k(0.7f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.4f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2f, 26, 0, 0), k(0.9f, 26, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_regenerador_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftThigh", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightThigh", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
     private static AnimClip c_iron_maiden_40() {
@@ -1534,6 +1623,25 @@ public final class CanonClips {
         pos(b, "body", k(0.0f, 0, 0, 0), k(0.0455f, 0, -2, 2), k(0.3636f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
         return b.build();
     }
+    private static AnimClip c_iron_maiden_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2f, -30, 0, 10), k(0.3f, -98, 0, -10, SNAP), k(0.6f, -30, 0, 10), k(0.7f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.4f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2f, 26, 0, 0), k(0.9f, 26, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_iron_maiden_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftThigh", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightThigh", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
     private static AnimClip c_re4r_iron_maiden_40() {
         AnimClip.Builder b = AnimClip.create();
         rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2308f, 6, 0, 0), k(0.3077f, 22, 0, 0, SNAP), k(0.5f, 6, 0, 0), k(0.5769f, 22, 0, 0, SNAP), k(0.7692f, 6, 0, 0), k(0.8462f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
@@ -1554,22 +1662,790 @@ public final class CanonClips {
         pos(b, "body", k(0.0f, 0, 0, 0), k(0.0455f, 0, -2, 2), k(0.3636f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_regenerador_40() {
+    private static AnimClip c_re4r_iron_maiden_42() {
         AnimClip.Builder b = AnimClip.create();
-        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2308f, 6, 0, 0), k(0.3077f, 22, 0, 0, SNAP), k(0.5f, 6, 0, 0), k(0.5769f, 22, 0, 0, SNAP), k(0.7692f, 6, 0, 0), k(0.8462f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.2308f, -90, 0, -22), k(0.3077f, -92, 0, 26, SNAP), k(0.8462f, -92, 0, 30), k(1.0f, 0, 0, 0));
-        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2308f, -90, 0, 22), k(0.3077f, -92, 0, -26, SNAP), k(0.8462f, -92, 0, -30), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3077f, 20, 0, 0), k(0.8462f, 24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2308f, 30, 0, 0), k(0.8462f, 6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2f, -30, 0, 10), k(0.3f, -98, 0, -10, SNAP), k(0.6f, -30, 0, 10), k(0.7f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.4f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2f, 26, 0, 0), k(0.9f, 26, 0, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
-    private static AnimClip c_re4r_regenerador_40() {
+    private static AnimClip c_re4r_iron_maiden_43() {
         AnimClip.Builder b = AnimClip.create();
-        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2308f, 6, 0, 0), k(0.3077f, 22, 0, 0, SNAP), k(0.5f, 6, 0, 0), k(0.5769f, 22, 0, 0, SNAP), k(0.7692f, 6, 0, 0), k(0.8462f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
-        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.2308f, -90, 0, -22), k(0.3077f, -92, 0, 26, SNAP), k(0.8462f, -92, 0, 30), k(1.0f, 0, 0, 0));
-        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.2308f, -90, 0, 22), k(0.3077f, -92, 0, -26, SNAP), k(0.8462f, -92, 0, -30), k(1.0f, 0, 0, 0));
-        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3077f, 20, 0, 0), k(0.8462f, 24, 0, 0), k(1.0f, 0, 0, 0));
-        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2308f, 30, 0, 0), k(0.8462f, 6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightArm", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftArm", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "leftThigh", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "rightThigh", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_ganado_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3333f, -40, 24, 0), k(0.5f, -88, -6, 0, SNAP), k(0.7778f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -50, -20, 0), k(0.5f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3333f, -4, 30, 0), k(0.5f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.3333f, 26, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.3333f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_ganado_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4091f, -40, 24, 0), k(0.5455f, -88, -6, 0, SNAP), k(0.7727f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4091f, -50, -20, 0), k(0.5455f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4091f, -4, 30, 0), k(0.5455f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5455f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.4091f, 26, 0, 0), k(0.5455f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.4091f, -20, 0, 0), k(0.5455f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_ganado_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3333f, -40, 24, 0), k(0.5f, -88, -6, 0, SNAP), k(0.7778f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -50, -20, 0), k(0.5f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3333f, -4, 30, 0), k(0.5f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.3333f, 26, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.3333f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_ganado_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4091f, -40, 24, 0), k(0.5455f, -88, -6, 0, SNAP), k(0.7727f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4091f, -50, -20, 0), k(0.5455f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4091f, -4, 30, 0), k(0.5455f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5455f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.4091f, 26, 0, 0), k(0.5455f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.4091f, -20, 0, 0), k(0.5455f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_majini_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3333f, -40, 24, 0), k(0.5f, -88, -6, 0, SNAP), k(0.7778f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -50, -20, 0), k(0.5f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3333f, -4, 30, 0), k(0.5f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.3333f, 26, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.3333f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_majini_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4091f, -40, 24, 0), k(0.5455f, -88, -6, 0, SNAP), k(0.7727f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4091f, -50, -20, 0), k(0.5455f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4091f, -4, 30, 0), k(0.5455f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5455f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.4091f, 26, 0, 0), k(0.5455f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.4091f, -20, 0, 0), k(0.5455f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_zealot_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.15f, -88, -6, 0), k(0.85f, -88, -6, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.15f, -80, 14, 0), k(0.85f, -80, 14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.15f, 6, -14, 0), k(0.85f, 6, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.15f, 4, 10, 0), k(0.85f, 4, 10, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_el_gigante_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.125f, 28, 0, 0), k(0.5833f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.125f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.125f, 40, 0, 16), k(0.5833f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.125f, 40, 0, -16), k(0.5833f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.125f, -34, 0, 0), k(0.3542f, 34, 0, 0), k(0.5833f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.125f, 34, 0, 0), k(0.3542f, -34, 0, 0), k(0.5833f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_el_gigante_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, -14), k(0.5833f, -12, 0, -6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, 14), k(0.5833f, -12, 0, 6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4375f, -26, 0, 0), k(0.5833f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4375f, -20, 0, 0), k(0.5833f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.4375f, 0, -2, 2), k(0.5833f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_el_gigante_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, -14), k(0.5833f, -12, 0, -6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, 14), k(0.5833f, -12, 0, 6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4375f, -26, 0, 0), k(0.5833f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4375f, -20, 0, 0), k(0.5833f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.4375f, 0, -2, 2), k(0.5833f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_el_gigante_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.125f, 28, 0, 0), k(0.5833f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.125f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.125f, 40, 0, 16), k(0.5833f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.125f, 40, 0, -16), k(0.5833f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.125f, -34, 0, 0), k(0.3542f, 34, 0, 0), k(0.5833f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.125f, 34, 0, 0), k(0.3542f, -34, 0, 0), k(0.5833f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_el_gigante_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, -14), k(0.5833f, -12, 0, -6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, 14), k(0.5833f, -12, 0, 6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4375f, -26, 0, 0), k(0.5833f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4375f, -20, 0, 0), k(0.5833f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.4375f, 0, -2, 2), k(0.5833f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_re4r_el_gigante_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, -14), k(0.5833f, -12, 0, -6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, 14), k(0.5833f, -12, 0, 6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4375f, -26, 0, 0), k(0.5833f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4375f, -20, 0, 0), k(0.5833f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.4375f, 0, -2, 2), k(0.5833f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_saddler_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3571f, -165, 0, -14), k(0.5238f, -12, 0, -6, SNAP), k(0.7619f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3571f, -165, 0, 14), k(0.5238f, -12, 0, 6, SNAP), k(0.7619f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3571f, -26, 0, 0), k(0.5238f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3571f, -20, 0, 0), k(0.5238f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5238f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5238f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.3571f, 0, -2, 2), k(0.5238f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_saddler_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3f, -50, 0, 85), k(0.5f, -40, 0, -85, SNAP), k(0.8f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3f, -40, 0, -50), k(0.5f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3f, 4, 52, 0), k(0.5f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.3f, 0, 26, 0), k(0.5f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_saddler_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.25f, -30, 0, 10), k(0.3333f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.5f, -30, 0, 10), k(0.5833f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3333f, 8, -22, 0, SNAP), k(0.5833f, 8, 22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3333f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_saddler_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1818f, -120, 0, -60), k(0.3636f, -150, 0, -70, SNAP), k(0.8636f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1818f, -120, 0, 60), k(0.3636f, -150, 0, 70, SNAP), k(0.8636f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1818f, -16, 0, 0), k(0.3636f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1818f, -26, 0, 0), k(0.3636f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.1818f, 0, 1, 0), k(0.3636f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_saddler_45() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, -14), k(0.5833f, -12, 0, -6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, 14), k(0.5833f, -12, 0, 6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4375f, -26, 0, 0), k(0.5833f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4375f, -20, 0, 0), k(0.5833f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.4375f, 0, -2, 2), k(0.5833f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_reaper_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1765f, -30, 0, 10), k(0.2941f, -98, 0, -10, SNAP), k(0.6176f, -30, 0, 10), k(0.7353f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3824f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2941f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7353f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2941f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_reaper_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2778f, -50, 0, 85), k(0.5f, -40, 0, -85, SNAP), k(0.8333f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2778f, -40, 0, -50), k(0.5f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2778f, 4, 52, 0), k(0.5f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.2778f, 0, 26, 0), k(0.5f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_reaper_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2143f, 6, 0, 0), k(0.2857f, 22, 0, 0, SNAP), k(0.4643f, 6, 0, 0), k(0.5357f, 22, 0, 0, SNAP), k(0.7143f, 6, 0, 0), k(0.7857f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, -22), k(0.2857f, -92, 0, 26, SNAP), k(0.7857f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, 22), k(0.2857f, -92, 0, -26, SNAP), k(0.7857f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_reaper_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2222f, -120, 0, -60), k(0.4444f, -150, 0, -70, SNAP), k(0.8333f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2222f, -120, 0, 60), k(0.4444f, -150, 0, 70, SNAP), k(0.8333f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2222f, -16, 0, 0), k(0.4444f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2222f, -26, 0, 0), k(0.4444f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.2222f, 0, 1, 0), k(0.4444f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_ndesu_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, -14), k(0.5833f, -12, 0, -6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4375f, -165, 0, 14), k(0.5833f, -12, 0, 6, SNAP), k(0.7917f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4375f, -26, 0, 0), k(0.5833f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4375f, -20, 0, 0), k(0.5833f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5833f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.4375f, 0, -2, 2), k(0.5833f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_ndesu_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3958f, -165, 0, -14), k(0.5417f, -12, 0, -6, SNAP), k(0.75f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3958f, -165, 0, 14), k(0.5417f, -12, 0, 6, SNAP), k(0.75f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3958f, -26, 0, 0), k(0.5417f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3958f, -20, 0, 0), k(0.5417f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5417f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5417f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.3958f, 0, -2, 2), k(0.5417f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_ndesu_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2812f, -40, 24, 0), k(0.4688f, -88, -6, 0, SNAP), k(0.7812f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2812f, -50, -20, 0), k(0.4688f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2812f, -4, 30, 0), k(0.4688f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4688f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.2812f, 26, 0, 0), k(0.4688f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.2812f, -20, 0, 0), k(0.4688f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_ndesu_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.3529f, -100, 0, 0), k(0.5294f, -92, 0, 0, SNAP), k(0.7647f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5294f, 12, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3529f, 4, 20, 0), k(0.5294f, 18, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3529f, -20, 0, -60), k(0.5294f, -10, 0, -85), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3529f, -10, 0, 70), k(0.5294f, 0, 0, 85), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_uroboros_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3182f, -50, 0, 85), k(0.5f, -40, 0, -85, SNAP), k(0.7727f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3182f, -40, 0, -50), k(0.5f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3182f, 4, 52, 0), k(0.5f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.3182f, 0, 26, 0), k(0.5f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_uroboros_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.35f, -40, 24, 0), k(0.5f, -88, -6, 0, SNAP), k(0.75f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.35f, -50, -20, 0), k(0.5f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.35f, -4, 30, 0), k(0.5f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.35f, 26, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.35f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_uroboros_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2143f, 6, 0, 0), k(0.2857f, 22, 0, 0, SNAP), k(0.4643f, 6, 0, 0), k(0.5357f, 22, 0, 0, SNAP), k(0.7143f, 6, 0, 0), k(0.7857f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, -22), k(0.2857f, -92, 0, 26, SNAP), k(0.7857f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, 22), k(0.2857f, -92, 0, -26, SNAP), k(0.7857f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_uroboros_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3333f, -40, 24, 0), k(0.4762f, -88, -6, 0, SNAP), k(0.7143f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -50, -20, 0), k(0.4762f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3333f, -4, 30, 0), k(0.4762f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4762f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.3333f, 26, 0, 0), k(0.4762f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.3333f, -20, 0, 0), k(0.4762f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_uroboros_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.413f, -165, 0, -14), k(0.5652f, -12, 0, -6, SNAP), k(0.7826f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.413f, -165, 0, 14), k(0.5652f, -12, 0, 6, SNAP), k(0.7826f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.413f, -26, 0, 0), k(0.5652f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.413f, -20, 0, 0), k(0.5652f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5652f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5652f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.413f, 0, -2, 2), k(0.5652f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_gatling_majini_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.85f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3f, -120, 0, 60), k(0.5f, -150, 0, 70, SNAP), k(0.85f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.3f, 0, 1, 0), k(0.5f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_napad_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3864f, -165, 0, -14), k(0.5455f, -12, 0, -6, SNAP), k(0.7727f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3864f, -165, 0, 14), k(0.5455f, -12, 0, 6, SNAP), k(0.7727f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3864f, -26, 0, 0), k(0.5455f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3864f, -20, 0, 0), k(0.5455f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5455f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5455f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.3864f, 0, -2, 2), k(0.5455f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_napad_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1304f, 28, 0, 0), k(0.6087f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1304f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1304f, 40, 0, 16), k(0.6087f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1304f, 40, 0, -16), k(0.6087f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1304f, -34, 0, 0), k(0.3696f, 34, 0, 0), k(0.6087f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1304f, 34, 0, 0), k(0.3696f, -34, 0, 0), k(0.6087f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_napad_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1786f, 6, 0, 0), k(0.25f, 22, 0, 0, SNAP), k(0.3929f, 6, 0, 0), k(0.4643f, 22, 0, 0, SNAP), k(0.6786f, 6, 0, 0), k(0.75f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1786f, -90, 0, -22), k(0.25f, -92, 0, 26, SNAP), k(0.75f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1786f, -90, 0, 22), k(0.25f, -92, 0, -26, SNAP), k(0.75f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.25f, 20, 0, 0), k(0.75f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_napad_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2778f, -50, 0, 85), k(0.5f, -40, 0, -85, SNAP), k(0.8333f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2778f, -40, 0, -50), k(0.5f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2778f, 4, 52, 0), k(0.5f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.2778f, 0, 26, 0), k(0.5f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_haos_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.4423f, -165, 0, -14), k(0.5769f, -12, 0, -6, SNAP), k(0.7692f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.4423f, -165, 0, 14), k(0.5769f, -12, 0, 6, SNAP), k(0.7692f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.4423f, -26, 0, 0), k(0.5769f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4423f, -20, 0, 0), k(0.5769f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5769f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5769f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.4423f, 0, -2, 2), k(0.5769f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_haos_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3478f, -50, 0, 85), k(0.5217f, -40, 0, -85, SNAP), k(0.7826f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3478f, -40, 0, -50), k(0.5217f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3478f, 4, 52, 0), k(0.5217f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5217f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.3478f, 0, 26, 0), k(0.5217f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_haos_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2143f, 6, 0, 0), k(0.2857f, 22, 0, 0, SNAP), k(0.4643f, 6, 0, 0), k(0.5357f, 22, 0, 0, SNAP), k(0.7143f, 6, 0, 0), k(0.7857f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, -22), k(0.2857f, -92, 0, 26, SNAP), k(0.7857f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2143f, -90, 0, 22), k(0.2857f, -92, 0, -26, SNAP), k(0.7857f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 20, 0, 0), k(0.7857f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_haos_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2083f, -120, 0, -60), k(0.375f, -150, 0, -70, SNAP), k(0.875f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2083f, -120, 0, 60), k(0.375f, -150, 0, 70, SNAP), k(0.875f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2083f, -16, 0, 0), k(0.375f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2083f, -26, 0, 0), k(0.375f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.2083f, 0, 1, 0), k(0.375f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_haos_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.125f, 28, 0, 0), k(0.5833f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.125f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.125f, 40, 0, 16), k(0.5833f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.125f, 40, 0, -16), k(0.5833f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.125f, -34, 0, 0), k(0.3542f, 34, 0, 0), k(0.5833f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.125f, 34, 0, 0), k(0.3542f, -34, 0, 0), k(0.5833f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_haos_45() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, -30, 0, 10), k(0.25f, -98, 0, -10, SNAP), k(0.4583f, -30, 0, 10), k(0.5417f, -98, 0, -10, SNAP), k(0.75f, -30, 0, 10), k(0.8333f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3125f, -30, 0, 10), k(0.3958f, -98, 0, -10, SNAP), k(0.6042f, -30, 0, 10), k(0.6875f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.25f, 8, -22, 0, SNAP), k(0.3958f, 8, 22, 0, SNAP), k(0.5417f, 8, -22, 0, SNAP), k(0.6875f, 8, 22, 0, SNAP), k(0.8333f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.25f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_grave_digger_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.4091f, -18, 0, 0), k(0.5455f, 28, 0, 0, SNAP), k(0.7727f, 10, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4091f, -22, 0, 0), k(0.5455f, 20, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.4091f, 42, 0, 0), k(0.5455f, 3, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_grave_digger_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2667f, -18, 0, 0), k(0.4667f, 28, 0, 0, SNAP), k(0.8f, 10, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2667f, -22, 0, 0), k(0.4667f, 20, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2667f, 42, 0, 0), k(0.4667f, 3, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_grave_digger_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.1364f, 28, 0, 0), k(0.5455f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1364f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_grave_digger_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2308f, -18, 0, 0), k(0.3462f, 28, 0, 0, SNAP), k(0.5385f, 10, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2308f, -22, 0, 0), k(0.3462f, 20, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2308f, 42, 0, 0), k(0.3462f, 3, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_quick_molded_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1429f, -30, 0, 10), k(0.2857f, -98, 0, -10, SNAP), k(0.5f, -30, 0, 10), k(0.6429f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3214f, -30, 0, 10), k(0.4643f, -98, 0, -10, SNAP), k(0.6786f, -30, 0, 10), k(0.8214f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2857f, 8, -22, 0, SNAP), k(0.4643f, 8, 22, 0, SNAP), k(0.6429f, 8, -22, 0, SNAP), k(0.8214f, 8, 22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2857f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.1429f, 26, 0, 0), k(0.8571f, 26, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_quick_molded_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_quick_molded_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2941f, -18, 0, 0), k(0.4706f, 28, 0, 0, SNAP), k(0.7647f, 10, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2941f, -22, 0, 0), k(0.4706f, 20, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.2941f, 42, 0, 0), k(0.4706f, 3, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2941f, -70, 0, -20), k(0.4706f, -100, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2941f, -70, 0, 20), k(0.4706f, -100, 0, 10, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_mia_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1786f, -50, 0, 85), k(0.4643f, -40, 0, -85, SNAP), k(0.8929f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1786f, -40, 0, -50), k(0.4643f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1786f, 4, 52, 0), k(0.4643f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4643f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.1786f, 0, 26, 0), k(0.4643f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_mia_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2353f, -50, 0, 85), k(0.4706f, -40, 0, -85, SNAP), k(0.8235f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2353f, -40, 0, -50), k(0.4706f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2353f, 4, 52, 0), k(0.4706f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4706f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.2353f, 0, 26, 0), k(0.4706f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_mia_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3333f, 34, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3333f, -34, 0, 0), k(0.5f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_mia_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.25f, 6, 0, 0), k(0.3333f, 22, 0, 0, SNAP), k(0.625f, 6, 0, 0), k(0.7083f, 22, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.25f, -90, 0, -22), k(0.3333f, -92, 0, 26, SNAP), k(0.7083f, -92, 0, 30), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.25f, -90, 0, 22), k(0.3333f, -92, 0, -26, SNAP), k(0.7083f, -92, 0, -30), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3333f, 20, 0, 0), k(0.7083f, 24, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_mia_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3f, -40, 24, 0), k(0.5f, -88, -6, 0, SNAP), k(0.8333f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3f, -50, -20, 0), k(0.5f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3f, -4, 30, 0), k(0.5f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.3f, 26, 0, 0), k(0.5f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.3f, -20, 0, 0), k(0.5f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_eveline_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2353f, -120, 0, -60), k(0.4706f, -150, 0, -70, SNAP), k(0.8235f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2353f, -120, 0, 60), k(0.4706f, -150, 0, 70, SNAP), k(0.8235f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2353f, -16, 0, 0), k(0.4706f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2353f, -26, 0, 0), k(0.4706f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.2353f, 0, 1, 0), k(0.4706f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_eveline_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.85f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3f, -120, 0, 60), k(0.5f, -150, 0, 70, SNAP), k(0.85f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.3f, 0, 1, 0), k(0.5f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_eveline_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2632f, -120, 0, -60), k(0.4737f, -150, 0, -70, SNAP), k(0.8421f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2632f, -120, 0, 60), k(0.4737f, -150, 0, 70, SNAP), k(0.8421f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2632f, -16, 0, 0), k(0.4737f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2632f, -26, 0, 0), k(0.4737f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.2632f, 0, 1, 0), k(0.4737f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_eveline_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2778f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.8333f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2778f, -120, 0, 60), k(0.5f, -150, 0, 70, SNAP), k(0.8333f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2778f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2778f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.2778f, 0, 1, 0), k(0.5f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_bug_small_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.2083f, -40, 24, 0), k(0.4583f, -88, -6, 0, SNAP), k(0.875f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.2083f, -50, -20, 0), k(0.4583f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2083f, -4, 30, 0), k(0.4583f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4583f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_bug_small_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2f, 28, 0, 0), k(0.5333f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.2f, 40, 0, 16), k(0.5333f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.2f, 40, 0, -16), k(0.5333f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_bug_large_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.2083f, -40, 24, 0), k(0.4583f, -88, -6, 0, SNAP), k(0.875f, -50, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.2083f, -50, -20, 0), k(0.4583f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2083f, -4, 30, 0), k(0.4583f, 20, -26, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.4583f, 10, -14, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_bug_large_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "body", k(0.0f, 0, 0, 0), k(0.2f, 28, 0, 0), k(0.5333f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "wingR", k(0.0f, 0, 0, 0), k(0.2f, 40, 0, 16), k(0.5333f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "wingL", k(0.0f, 0, 0, 0), k(0.2f, 40, 0, -16), k(0.5333f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_lycan_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, -30, 0, 10), k(0.2778f, -98, 0, -10, SNAP), k(0.5f, -30, 0, 10), k(0.6111f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -30, 0, 10), k(0.4444f, -98, 0, -10, SNAP), k(0.6667f, -30, 0, 10), k(0.7778f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.2778f, 8, -22, 0, SNAP), k(0.4444f, 8, 22, 0, SNAP), k(0.6111f, 8, -22, 0, SNAP), k(0.7778f, 8, 22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2778f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.1667f, 26, 0, 0), k(0.8889f, 26, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_lycan_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3333f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.875f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3333f, -120, 0, 60), k(0.5f, -150, 0, 70, SNAP), k(0.875f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3333f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3333f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.375f, 40, 0, 0), k(0.875f, 40, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "hips", k(0.0f, 0, 0, 0), k(0.3333f, 0, 1, 0), k(0.5f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_lycan_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, -24, -18, 0), k(0.8333f, -24, -18, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, 10, 16, 0), k(0.8333f, 10, 16, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, -42, 12, 0), k(0.8333f, -42, 12, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, -30, -30, 0), k(0.5278f, -22, -50, 0), k(0.5556f, -34, -20, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_lycan_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3421f, -165, 0, -14), k(0.5263f, -12, 0, -6, SNAP), k(0.7895f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3421f, -165, 0, 14), k(0.5263f, -12, 0, 6, SNAP), k(0.7895f, -6, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.3421f, -26, 0, 0), k(0.5263f, 42, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3421f, -20, 0, 0), k(0.5263f, 22, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.5263f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.5263f, -28, 0, 0), k(1.0f, 0, 0, 0));
+        pos(b, "hips", k(0.0f, 0, 0, 0), k(0.3421f, 0, -2, 2), k(0.5263f, 0, 6, -3, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_lycan_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_lycan_45() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "chest", k(0.0f, 0, 0, 0), k(0.24f, -18, 0, 0), k(0.36f, 28, 0, 0, SNAP), k(0.56f, 10, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.24f, -22, 0, 0), k(0.36f, 20, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "jaw", k(0.0f, 0, 0, 0), k(0.24f, 42, 0, 0), k(0.36f, 3, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.24f, -70, 0, -20), k(0.36f, -100, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.24f, -70, 0, 20), k(0.36f, -100, 0, 10, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_miranda_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.15f, 28, 0, 0), k(0.55f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.15f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, 16), k(0.55f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.15f, 40, 0, -16), k(0.55f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.15f, -34, 0, 0), k(0.35f, 34, 0, 0), k(0.55f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.15f, 34, 0, 0), k(0.35f, -34, 0, 0), k(0.55f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_miranda_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1429f, -120, 0, -60), k(0.3333f, -150, 0, -70, SNAP), k(0.8571f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1429f, -120, 0, 60), k(0.3333f, -150, 0, 70, SNAP), k(0.8571f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1429f, -16, 0, 0), k(0.3333f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1429f, -26, 0, 0), k(0.3333f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.1429f, 0, 1, 0), k(0.3333f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_miranda_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.35f, -120, 0, -60), k(0.55f, -150, 0, -70, SNAP), k(0.85f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.35f, -120, 0, 60), k(0.55f, -150, 0, 70, SNAP), k(0.85f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.35f, -16, 0, 0), k(0.55f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.35f, -26, 0, 0), k(0.55f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.35f, 0, 1, 0), k(0.55f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_miranda_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.12f, -120, 0, -60), k(0.28f, -150, 0, -70, SNAP), k(0.88f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.12f, -120, 0, 60), k(0.28f, -150, 0, 70, SNAP), k(0.88f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.12f, -16, 0, 0), k(0.28f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.12f, -26, 0, 0), k(0.28f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.12f, 0, 1, 0), k(0.28f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_miranda_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1765f, -30, 0, 10), k(0.2941f, -98, 0, -10, SNAP), k(0.6176f, -30, 0, 10), k(0.7353f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3824f, -30, 0, 10), k(0.5f, -98, 0, -10, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2941f, 8, -22, 0, SNAP), k(0.5f, 8, 22, 0, SNAP), k(0.7353f, 8, -22, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2941f, 6, 12, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_miranda_45() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2895f, -50, 0, 85), k(0.5f, -40, 0, -85, SNAP), k(0.8158f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2895f, -40, 0, -50), k(0.5f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2895f, 4, 52, 0), k(0.5f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.2895f, 0, 26, 0), k(0.5f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_moreau_40() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.25f, -34, 0, 0), k(0.4444f, 18, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.25f, -20, 0, 0), k(0.4444f, 16, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.25f, -30, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.25f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_moreau_41() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3409f, -34, 0, 0), k(0.5f, 18, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3409f, -20, 0, 0), k(0.5f, 16, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3409f, -30, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3409f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_moreau_42() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1429f, 28, 0, 0), k(0.5238f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1429f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1429f, 40, 0, 16), k(0.5238f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1429f, 40, 0, -16), k(0.5238f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1429f, -34, 0, 0), k(0.3333f, 34, 0, 0), k(0.5238f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1429f, 34, 0, 0), k(0.3333f, -34, 0, 0), k(0.5238f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_moreau_43() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2647f, -50, 0, 85), k(0.5f, -40, 0, -85, SNAP), k(0.8529f, -20, 0, -20), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2647f, -40, 0, -50), k(0.5f, -30, 0, 20), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2647f, 4, 52, 0), k(0.5f, 12, -60, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.5f, 6, -20, 0), k(1.0f, 0, 0, 0));
+        rot(b, "base", k(0.0f, 0, 0, 0), k(0.2647f, 0, 26, 0), k(0.5f, 0, -30, 0, SNAP), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_moreau_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2f, -120, 0, -60), k(0.3333f, -150, 0, -70, SNAP), k(0.9f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2f, -120, 0, 60), k(0.3333f, -150, 0, 70, SNAP), k(0.9f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2f, -16, 0, 0), k(0.3333f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2f, -26, 0, 0), k(0.3333f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.2f, 0, 1, 0), k(0.3333f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_moreau_45() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1667f, 28, 0, 0), k(0.5556f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1667f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, 16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1667f, 40, 0, -16), k(0.5556f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1667f, -34, 0, 0), k(0.3611f, 34, 0, 0), k(0.5556f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1667f, 34, 0, 0), k(0.3611f, -34, 0, 0), k(0.5556f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_heisenberg_44() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.2083f, -120, 0, -60), k(0.375f, -150, 0, -70, SNAP), k(0.875f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.2083f, -120, 0, 60), k(0.375f, -150, 0, 70, SNAP), k(0.875f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.2083f, -16, 0, 0), k(0.375f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.2083f, -26, 0, 0), k(0.375f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.2083f, 0, 1, 0), k(0.375f, 0, -2, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_heisenberg_45() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.1304f, 28, 0, 0), k(0.5652f, 34, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.1304f, -20, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.1304f, 40, 0, 16), k(0.5652f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.1304f, 40, 0, -16), k(0.5652f, -86, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        rot(b, "thighL", k(0.0f, 0, 0, 0), k(0.1304f, -34, 0, 0), k(0.3478f, 34, 0, 0), k(0.5652f, -30, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "thighR", k(0.0f, 0, 0, 0), k(0.1304f, 34, 0, 0), k(0.3478f, -34, 0, 0), k(0.5652f, 30, 0, 0), k(1.0f, 0, 0, 0));
+        return b.build();
+    }
+    private static AnimClip c_heisenberg_46() {
+        AnimClip.Builder b = AnimClip.create();
+        rot(b, "armL", k(0.0f, 0, 0, 0), k(0.3182f, -120, 0, -60), k(0.5f, -150, 0, -70, SNAP), k(0.8636f, -90, 0, -40), k(1.0f, 0, 0, 0));
+        rot(b, "armR", k(0.0f, 0, 0, 0), k(0.3182f, -120, 0, 60), k(0.5f, -150, 0, 70, SNAP), k(0.8636f, -90, 0, 40), k(1.0f, 0, 0, 0));
+        rot(b, "torso", k(0.0f, 0, 0, 0), k(0.3182f, -16, 0, 0), k(0.5f, -24, 0, 0), k(1.0f, 0, 0, 0));
+        rot(b, "head", k(0.0f, 0, 0, 0), k(0.3182f, -26, 0, 0), k(0.5f, 10, 0, 0, SNAP), k(1.0f, 0, 0, 0));
+        pos(b, "base", k(0.0f, 0, 0, 0), k(0.3182f, 0, 1, 0), k(0.5f, 0, -2, 0), k(1.0f, 0, 0, 0));
         return b.build();
     }
 }

@@ -15,22 +15,188 @@ import net.minecraft.resources.ResourceLocation;
 public class IronMaidenModel extends ZombieModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "iron_maiden"), "main");
     public IronMaidenModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 96); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = ZombieModel.mesh();
         PartDefinition root = mesh.getRoot();
-        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("cage", CubeListBuilder.create()
-            .texOffs(0, 64).addBox(-6, -8, -4, 12, 10, 8)
-            .texOffs(40, 64).addBox(-5, -7, -6.5f, 1, 1, 3)
-            .texOffs(48, 64).addBox(-1, -7, -6.5f, 1, 1, 3)
-            .texOffs(56, 64).addBox(3, -7, -6.5f, 1, 1, 3)
-            .texOffs(64, 64).addBox(-3, -3, -6.5f, 1, 1, 3)
-            .texOffs(72, 64).addBox(1, -3, -6.5f, 1, 1, 3)
-            .texOffs(80, 64).addBox(-1, 0, -6.5f, 1, 1, 3),
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("maw", CubeListBuilder.create()
+            .texOffs(0, 64).addBox(-2.4f, -1.9f, -4.5f, 4.8f, 2.2f, 0.9f)
+            .texOffs(12, 64).addBox(-2, -1.8f, -4.8f, 0.7f, 1, 0.6f)
+            .texOffs(16, 64).addBox(-0.4f, -1.8f, -4.8f, 0.7f, 1.2f, 0.6f)
+            .texOffs(20, 64).addBox(1.3f, -1.8f, -4.8f, 0.7f, 1, 0.6f),
             PartPose.ZERO);
-        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("helm", CubeListBuilder.create()
-            .texOffs(88, 64).addBox(-4.5f, -7, -4.5f, 9, 7, 9)
-            .texOffs(0, 82).addBox(-3, -4, -4.6f, 6, 1, 1),
-            PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 88);
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec0", CubeListBuilder.create()
+            .texOffs(24, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(-4.5f, -3.3487869294646284f, 0.9522342287916792f, 0.22076685394857354f, 0f, 1.4494315936370548f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec1", CubeListBuilder.create()
+            .texOffs(28, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 11, 0.6f),
+            PartPose.offsetAndRotation(-3.481146318121701f, -2.6855857133070176f, -2.5f, -1.5193673985348486f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec2", CubeListBuilder.create()
+            .texOffs(32, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(2.357328848349474f, -5.068409585709837f, -2.5f, -1.588615019703735f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec3", CubeListBuilder.create()
+            .texOffs(36, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(-1.8962534902776618f, 0.2688679337005011f, -2.5f, -1.4255186659245853f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec4", CubeListBuilder.create()
+            .texOffs(40, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(-1.2492905874985425f, -4.504263657221527f, -2.5f, -1.8544022006370264f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec5", CubeListBuilder.create()
+            .texOffs(44, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 11, 0.6f),
+            PartPose.offsetAndRotation(2.8666626718236374f, -2.6155288802197663f, 2.5f, 1.6932683938986364f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec6", CubeListBuilder.create()
+            .texOffs(48, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(0.4415935135606279f, -2.9870365694380787f, -2.5f, -1.3111361331764244f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec7", CubeListBuilder.create()
+            .texOffs(52, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(4.5f, -3.371240769652527f, 0.12350910346559996f, 0.1987184451877304f, 0f, -1.4216639934452004f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec8", CubeListBuilder.create()
+            .texOffs(56, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(-1.433335180462f, -1.8350347714442545f, -2.5f, -1.6620283313619086f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec9", CubeListBuilder.create()
+            .texOffs(60, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(1.9902153626275894f, -3.644178509858542f, -2.5f, -1.395909826204281f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec10", CubeListBuilder.create()
+            .texOffs(64, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(-0.3990140865840175f, -2.969456308530464f, 2.5f, 1.222904853978493f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec11", CubeListBuilder.create()
+            .texOffs(68, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 11, 0.6f),
+            PartPose.offsetAndRotation(4.5f, -2.8926688563973775f, -1.753773277298711f, -0.03747606920001906f, 0f, -1.3004200311583194f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec12", CubeListBuilder.create()
+            .texOffs(72, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 11, 0.6f),
+            PartPose.offsetAndRotation(4.5f, -3.593786486430059f, -1.1298223476475995f, -0.3099517203748183f, 0f, -1.4067669973296477f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec13", CubeListBuilder.create()
+            .texOffs(76, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(-2.8789173230362186f, -2.548827859507049f, 2.5f, 1.5519771468112495f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec14", CubeListBuilder.create()
+            .texOffs(80, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 12, 0.6f),
+            PartPose.offsetAndRotation(-1.2291141298873058f, -1.2731825559597816f, 2.5f, 1.738823231210333f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikec15", CubeListBuilder.create()
+            .texOffs(84, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(-0.23126538900347082f, -0.8576978929031362f, -2.5f, -1.7084204239841008f, 0f, 0f));
+        root.getChild("body").getChild("waist").addOrReplaceChild("spikew0", CubeListBuilder.create()
+            .texOffs(88, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(4f, -0.9427224767592692f, 1.4796450098446448f, 0.36521318158113514f, 0f, -1.5891163417315861f));
+        root.getChild("body").getChild("waist").addOrReplaceChild("spikew1", CubeListBuilder.create()
+            .texOffs(92, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 12, 0.6f),
+            PartPose.offsetAndRotation(4f, -5.526979622854897f, 0.683433196853203f, 0.3489798520853835f, 0f, -1.5901268884589244f));
+        root.getChild("body").getChild("waist").addOrReplaceChild("spikew2", CubeListBuilder.create()
+            .texOffs(96, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 11, 0.6f),
+            PartPose.offsetAndRotation(1.7633157966146955f, -5.834267905551246f, 2f, 1.6550819443652027f, 0f, 0f));
+        root.getChild("body").getChild("waist").addOrReplaceChild("spikew3", CubeListBuilder.create()
+            .texOffs(100, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(-2.674036141983092f, -0.649140843740394f, -2f, -1.222413641012586f, 0f, 0f));
+        root.getChild("body").getChild("waist").addOrReplaceChild("spikew4", CubeListBuilder.create()
+            .texOffs(104, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(-4f, -1.6919086171754163f, -0.5039563178819235f, 0.1510842790089253f, 0f, 1.6283458234692199f));
+        root.getChild("body").getChild("waist").addOrReplaceChild("spikew5", CubeListBuilder.create()
+            .texOffs(108, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 13, 0.6f),
+            PartPose.offsetAndRotation(-4f, -5.431070016535461f, 0.1808834526731875f, -0.0647184585974051f, 0f, 1.7877939100440745f));
+        root.getChild("body").getChild("waist").addOrReplaceChild("spikew6", CubeListBuilder.create()
+            .texOffs(112, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(-4f, -5.147325076604988f, 0.3837505693062053f, -0.1191071342156273f, 0f, 1.8360801994576685f));
+        root.getChild("body").getChild("waist").addOrReplaceChild("spikew7", CubeListBuilder.create()
+            .texOffs(116, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(4f, -2.605127919473822f, 0.460672156197536f, 0.3130254242676166f, 0f, -1.674491017628308f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("spikeh0", CubeListBuilder.create()
+            .texOffs(120, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 7, 0.6f),
+            PartPose.offsetAndRotation(3.5f, -4.480877864840879f, 3.2279736771043526f, -0.19214027678354856f, 0f, -1.3114116625451921f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("spikeh1", CubeListBuilder.create()
+            .texOffs(124, 64).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 5, 0.6f),
+            PartPose.offsetAndRotation(-0.057716976800473496f, -4.854406590959686f, 3.5f, 1.635180635546011f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("spikeh2", CubeListBuilder.create()
+            .texOffs(0, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(3.5f, -4.904849522010334f, 3.0467719236012254f, -0.18584919068864603f, 0f, -1.8071406063968407f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("spikeh3", CubeListBuilder.create()
+            .texOffs(4, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 5, 0.6f),
+            PartPose.offsetAndRotation(-3.5f, -3.584585103968984f, 1.7043126692251818f, -0.13110268346326642f, 0f, 1.4780932995585023f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("spikeh4", CubeListBuilder.create()
+            .texOffs(8, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 6, 0.6f),
+            PartPose.offsetAndRotation(3.5f, -3.272954113929952f, 2.1884657154651945f, 0.0425825742221696f, 0f, -1.4885602686558372f));
+        root.getChild("body").getChild("leftThigh").addOrReplaceChild("spikelt0", CubeListBuilder.create()
+            .texOffs(12, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 13, 0.6f),
+            PartPose.offsetAndRotation(-0.2813178664927882f, 4.537655347128642f, -2f, -1.4176878631433334f, 0f, 0f));
+        root.getChild("body").getChild("leftThigh").addOrReplaceChild("spikelt1", CubeListBuilder.create()
+            .texOffs(16, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(1.5955886929168877f, 2.8254233162858906f, -2f, -1.6874449075356495f, 0f, 0f));
+        root.getChild("body").getChild("leftThigh").addOrReplaceChild("spikelt2", CubeListBuilder.create()
+            .texOffs(20, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(-1.3382024026390136f, 3.9761638398876538f, -2f, -1.218954709682495f, 0f, 0f));
+        root.getChild("body").getChild("leftThigh").addOrReplaceChild("spikelt3", CubeListBuilder.create()
+            .texOffs(24, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(1.1670020241414778f, 3.818007027438512f, -2f, -1.3941809900065114f, 0f, 0f));
+        root.getChild("body").getChild("leftThigh").getChild("leftShin").addOrReplaceChild("spikels0", CubeListBuilder.create()
+            .texOffs(28, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 7, 0.6f),
+            PartPose.offsetAndRotation(-2f, 4.761225063769366f, 0.8497734634532486f, 0.08848955145648751f, 0f, 1.5483617490621897f));
+        root.getChild("body").getChild("leftThigh").getChild("leftShin").addOrReplaceChild("spikels1", CubeListBuilder.create()
+            .texOffs(32, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 7, 0.6f),
+            PartPose.offsetAndRotation(0.48962018528994333f, 0.217814428937102f, -2f, -1.6345606608549637f, 0f, 0f));
+        root.getChild("body").getChild("leftThigh").getChild("leftShin").addOrReplaceChild("spikels2", CubeListBuilder.create()
+            .texOffs(36, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(-0.2733179899621674f, 1.5728480996741516f, -2f, -1.5572941664801387f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("leftArm").addOrReplaceChild("spikela0", CubeListBuilder.create()
+            .texOffs(40, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(-1.5f, 0.8823624927773093f, -1.3104415934158424f, 0.24642306109917345f, 0f, 1.8181015791202222f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("leftArm").addOrReplaceChild("spikela1", CubeListBuilder.create()
+            .texOffs(44, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(1.5f, 2.8531852370110533f, 0.4650412278235909f, -0.3270573802984662f, 0f, -1.8251250244387967f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("leftArm").addOrReplaceChild("spikela2", CubeListBuilder.create()
+            .texOffs(48, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 6, 0.6f),
+            PartPose.offsetAndRotation(1.5f, 0.43029540170620617f, 0.0921076617269434f, 0.2785945662903848f, 0f, -1.33322829625588f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("leftArm").getChild("leftForearm").addOrReplaceChild("spikelf0", CubeListBuilder.create()
+            .texOffs(52, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(1.418092397855406f, 3.3253137577863674f, -1.5f, -1.8021643438112536f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("leftArm").getChild("leftForearm").addOrReplaceChild("spikelf1", CubeListBuilder.create()
+            .texOffs(56, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 7, 0.6f),
+            PartPose.offsetAndRotation(1.5f, 3.613612608280052f, -0.4250630144501546f, 0.36899787099108783f, 0f, -1.6826689294688797f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("leftArm").getChild("leftForearm").addOrReplaceChild("spikelf2", CubeListBuilder.create()
+            .texOffs(60, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(-0.313470302597848f, 0.48499375719957827f, -1.5f, -1.7583147374025072f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("leftArm").getChild("leftForearm").addOrReplaceChild("spikelf3", CubeListBuilder.create()
+            .texOffs(64, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(1.1693306550667986f, 3.0973269016189047f, 1.5f, 1.2698239142754773f, 0f, 0f));
+        root.getChild("body").getChild("rightThigh").addOrReplaceChild("spikert0", CubeListBuilder.create()
+            .texOffs(68, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(0.20825228852233568f, 1.0511841281291714f, -2f, -1.3747424878110208f, 0f, 0f));
+        root.getChild("body").getChild("rightThigh").addOrReplaceChild("spikert1", CubeListBuilder.create()
+            .texOffs(72, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(0.7508569962305569f, 3.869068706656183f, -2f, -1.2382169380100176f, 0f, 0f));
+        root.getChild("body").getChild("rightThigh").addOrReplaceChild("spikert2", CubeListBuilder.create()
+            .texOffs(76, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(-1.195910253679545f, 0.6246516248106982f, -2f, -1.845257672426797f, 0f, 0f));
+        root.getChild("body").getChild("rightThigh").addOrReplaceChild("spikert3", CubeListBuilder.create()
+            .texOffs(80, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(0.9293908176904928f, 4.089641990812048f, -2f, -1.731626788355769f, 0f, 0f));
+        root.getChild("body").getChild("rightThigh").getChild("rightShin").addOrReplaceChild("spikers0", CubeListBuilder.create()
+            .texOffs(84, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 6, 0.6f),
+            PartPose.offsetAndRotation(2f, 3.8963165760534717f, -0.3593247780276112f, 0.39168445370952554f, 0f, -1.588636023259756f));
+        root.getChild("body").getChild("rightThigh").getChild("rightShin").addOrReplaceChild("spikers1", CubeListBuilder.create()
+            .texOffs(88, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(1.5951678396223072f, 2.4558010359088573f, -2f, -1.8623669588718297f, 0f, 0f));
+        root.getChild("body").getChild("rightThigh").getChild("rightShin").addOrReplaceChild("spikers2", CubeListBuilder.create()
+            .texOffs(92, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 8, 0.6f),
+            PartPose.offsetAndRotation(2f, 0.25670602452324165f, -1.8495817795355411f, 0.006903342250310085f, 0f, -1.6585854879555455f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("rightArm").addOrReplaceChild("spikera0", CubeListBuilder.create()
+            .texOffs(96, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(-1.239542449818468f, 3.9406617260367427f, -1.5f, -1.8472401827593385f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("rightArm").addOrReplaceChild("spikera1", CubeListBuilder.create()
+            .texOffs(100, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 6, 0.6f),
+            PartPose.offsetAndRotation(-1.5f, 2.9025545123920793f, 1.2389960458020566f, -0.3074505440073221f, 0f, 1.4870305261756014f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("rightArm").addOrReplaceChild("spikera2", CubeListBuilder.create()
+            .texOffs(104, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 6, 0.6f),
+            PartPose.offsetAndRotation(0.9583130345329098f, 1.2515039781531074f, 1.5f, 1.3713946870567035f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("rightArm").getChild("rightForearm").addOrReplaceChild("spikerf0", CubeListBuilder.create()
+            .texOffs(108, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(1.5f, 0.24015555916735098f, -0.9004381791610764f, -0.32117522316053376f, 0f, -1.6476532126838404f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("rightArm").getChild("rightForearm").addOrReplaceChild("spikerf1", CubeListBuilder.create()
+            .texOffs(112, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 9, 0.6f),
+            PartPose.offsetAndRotation(1.1882699419388687f, 3.270490577083789f, -1.5f, -1.497689749897843f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("rightArm").getChild("rightForearm").addOrReplaceChild("spikerf2", CubeListBuilder.create()
+            .texOffs(116, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 10, 0.6f),
+            PartPose.offsetAndRotation(-1.180388402668923f, 4.0262743600608895f, 1.5f, 1.4145112523328804f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("rightArm").getChild("rightForearm").addOrReplaceChild("spikerf3", CubeListBuilder.create()
+            .texOffs(120, 78).addBox(-0.3f, -0.5f, -0.3f, 0.6f, 7, 0.6f),
+            PartPose.offsetAndRotation(-1.5f, 0.6083112601425705f, 1.4086022331592036f, -0.3867011414104871f, 0f, 1.6164626095990982f));
+        return mesh;
     }
 }

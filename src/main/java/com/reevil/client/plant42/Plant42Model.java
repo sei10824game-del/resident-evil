@@ -29,7 +29,7 @@ public class Plant42Model extends BioModel<Plant42Entity> {
     private static final float[] SEG_LEN = {18, 18, 16, 16, 14};
     /** per-segment weights: how much of a keyed tentacle angle each segment receives, and the lag of its keys. */
     private static final float[] WX = {1f, 0.9f, 0.8f, 0.75f, 0.7f}, WY = {1f, 0.8f, 0.6f, 0.5f, 0.4f};
-    private static final float[] REST_X = {0.10f, 0.20f, 0.25f, 0.25f, 0.30f};
+    private static final float[] REST_X = {-0.40f, 0.45f, 0.45f, 0.15f, -0.55f};   // arch up and lay the tips on the floor
 
     private static final AnimClip WHIP = whip(), GRAB = grab(), GAS = gas(), DEVOUR = devour(), SLAM = slam(), FLURRY = flurry(), ROAR = roar();
 
@@ -48,7 +48,7 @@ public class Plant42Model extends BioModel<Plant42Entity> {
         }
     }
 
-    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(mesh(), 256, 256); }
+    public static LayerDefinition createBodyLayer() { return Plant42FlowerModel.createBodyLayer(); }   // flower, bulb and tentacle tips: tools/variants_shape.py
     public static MeshDefinition mesh() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();

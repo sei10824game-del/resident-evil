@@ -45,7 +45,7 @@ public final class Rig {
         final float[] lo = {1e9f, 1e9f, 1e9f}, hi = {-1e9f, -1e9f, -1e9f};
         final Face[] faces = new Face[6];    // axis * 2 + (sign > 0 ? 1 : 0), null when degenerate
         final float[] c = new float[3], h = new float[3];   // centre / half size of the (extended) organic shape
-        float r; int longAxis; int farEnd; boolean limb, skull, trunk, muzzle, gown, hem; float waist = 1; Box shell; float shellDist; int hand;   // hand: 0 = no, else the side the palm faces
+        float r; int longAxis; int farEnd; boolean limb, skull, trunk, muzzle, gown, hem; float waist = 1, egg; Box shell; float shellDist; int hand;   // hand: 0 = no, else the side the palm faces
         float size(int a) { return hi[a] - lo[a]; }
 
         /** box surface parameterisation: which face covers this local point */
@@ -82,6 +82,11 @@ public final class Rig {
             return round(px, py, pz, 0) * Math.min(s, 1);
         }
         private float round(float px, float py, float pz, float grow) {
+            float d = box(px, py, pz, grow); if (egg == 0 || grow > 0) return d;
+            float ax = px / h[0], ay = py / h[1], az = pz / h[2], k = (float) Math.sqrt(ax * ax + ay * ay + az * az); ax /= h[0]; ay /= h[1]; az /= h[2];
+            return d + egg * (k * (k - 1) / Math.max(1e-4f, (float) Math.sqrt(ax * ax + ay * ay + az * az)) - d);   // half way to an ellipsoid: bellies, shells and muscles instead of crates
+        }
+        private float box(float px, float py, float pz, float grow) {
             float r = grow > 0 ? 0.4f : this.r, qx = Math.abs(px) - h[0] - grow + r, qy = Math.abs(py) - h[1] - grow + r, qz = Math.abs(pz) - h[2] - grow + r;
             float mx = Math.max(qx, 0), my = Math.max(qy, 0), mz = Math.max(qz, 0);
             return (float) Math.sqrt(mx * mx + my * my + mz * mz) + Math.min(Math.max(qx, Math.max(qy, qz)), 0) - r;
@@ -218,7 +223,9 @@ public final class Rig {
         });
     }
 
-    private static final Pattern HUMAN_NOT = Pattern.compile("re\\dr_hunter.*|hunter.*|licker|re2r_licker|chimera|neptune|yawn|alligator|cerberus|colmillos|adjule|.*spider|web_spinner|.*moth|crow|plant42|ivy|larva|bug_.*|insect_nest|reaper|novistador|kipepeo|drain_deimos|brain_sucker|grave_digger|del_lago|moreau");
+    private static final Pattern HUMAN_NOT = Pattern.compile("re\\dr_hunter.*|hunter.*|licker|re2r_licker|chimera|neptune|yawn|alligator|cerberus|colmillos|adjule|.*spider|web_spinner|.*moth|crow|plant42|ivy|larva|bug_.*|insect_nest|reaper|novistador|kipepeo|drain_deimos|brain_sucker|grave_digger|del_lago|moreau|napad|haos|uroboros|quick_molded");
+    /** built from few big boxes: rounded further */
+    private static final Pattern BULKY = Pattern.compile("drain_deimos|brain_sucker|novistador|hunter_gamma|quick_molded|reaper|napad|haos|uroboros|ndesu|moreau");
 
     /** Humanoid bodies get a skull, a face, shoulders, a waist, calves and fingers. Everything is derived from the boxes, so every variant keeps its own build. */
     private void anatomy() {
@@ -231,6 +238,8 @@ public final class Rig {
             if (q.equals("head") && Math.abs(b.size(0) - b.size(2)) <= 0.35f * b.size(0) && Math.abs(b.size(1) - b.size(0)) <= 0.45f * b.size(0) && (skull == null || b.size(0) * b.size(1) * b.size(2) > skull.size(0) * skull.size(1) * skull.size(2))) skull = b;
             if (q.matches("torso|chest|body") && b.size(1) >= b.size(2) && b.size(0) > b.size(2) && (chest == null || b.size(0) * b.size(1) > chest.size(0) * chest.size(1))) chest = b;
         }
+        for (Box b : boxes) if (b.kind == Kind.ORGANIC && b.name.startsWith("tumor")) b.egg = 0.85f;
+        if (BULKY.matcher(creature).matches()) for (Box b : boxes) if (b.kind == Kind.ORGANIC && b.size(0) * b.size(1) * b.size(2) > 30) b.egg = b.limb ? 0.3f : 0.55f;
         human = hands && legs && skull != null && !HUMAN_NOT.matcher(creature).matches();
         if (!human) { skull = null; return; }
         boolean gown = false; for (Box b : boxes) if (b.kind == Kind.ORGANIC && b.name.toLowerCase().matches(".*(skirt|dress|gown).*") && Math.min(b.size(0), b.size(2)) > 5) { gown = b.gown = true; b.r = Math.min(b.h[0], b.h[2]) * 0.95f; b.r = Math.min(b.r, b.h[1]); }

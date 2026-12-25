@@ -41,7 +41,7 @@ public class Re4rElGiganteModel extends ElGiganteModel {
         root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").addOrReplaceChild("club", CubeListBuilder.create()
             .texOffs(44, 177).addBox(-0.8f, -2, -0.8f, 1.6f, 20, 1.6f)
             .texOffs(52, 177).addBox(-2.5f, 14, -2.5f, 5, 10, 5),
-            PartPose.offsetAndRotation(0, 2, -1, -0.5f, 0, 0));
+            PartPose.offsetAndRotation(0f, 1.5f, 0f, -1.6f, 0f, 0f));
         return mesh;
     }
 }

@@ -65,6 +65,15 @@ public abstract class BioMonster extends Monster {
         entityData.define(DATA_MUT, 0);
     }
 
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (DATA_MUT.equals(key)) refreshDimensions();
+    }
+    /** a body that has just grown must not suffocate in the ceiling of the room it transformed in */
+    @Override
+    public boolean isInWall() { return (sizeMutated == null || getMut() != 1) && super.isInWall(); }
+
     /** All moves of this creature in current form. */
     public abstract List<AttackMove> moves();
 
@@ -223,11 +232,14 @@ public abstract class BioMonster extends Monster {
         setYRot(yaw); yBodyRot = yaw; yHeadRot = yaw;
     }
 
-    private float[] sizeEntry; private boolean sizeLooked;
-    /** canonical size entry (CreatureSizes) or null */
+    private float[] sizeEntry, sizeMutated; private boolean sizeLooked;
+    /** canonical size entry (CreatureSizes) of the current body, or null */
     public float[] canonSize() {
-        if (!sizeLooked) { sizeLooked = true; sizeEntry = CreatureSizes.of(BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath()); }
-        return sizeEntry;
+        if (!sizeLooked) {
+            sizeLooked = true; String id = BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+            sizeEntry = CreatureSizes.of(id); sizeMutated = CreatureSizes.mutated(id);
+        }
+        return sizeMutated != null && getMut() == 1 ? sizeMutated : sizeEntry;
     }
     @Override
     public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {

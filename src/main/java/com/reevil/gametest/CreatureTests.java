@@ -313,4 +313,29 @@ public class CreatureTests {
         h.runAfterDelay(40, () -> { if (m.isRemoved()) h.fail("corpse vanished too early"); });
         h.runAfterDelay(BioMonster.CORPSE_TICKS + 5, () -> { if (m.isRemoved()) h.succeed(); else h.fail("corpse stays"); });
     }
+    /** Moreau turns into the giant fish: body and hitbox grow together, back at the edge of the table nothing changes for others */
+    @GameTest(template = "empty", timeoutTicks = 60) public static void transformedBodyGrows(GameTestHelper h) {
+        flat(h);
+        BioMonster m = (BioMonster) h.spawn(ent("moreau"), new BlockPos(12, 1, 12)), z = (BioMonster) h.spawn(ent("wesker"), new BlockPos(5, 1, 5));
+        float before = m.getBbHeight(), other = z.getBbHeight(); m.setMut(1); z.setMut(1);
+        h.runAfterDelay(5, () -> { if (before < 2f && m.getBbHeight() > 3f && m.isAlive() && z.getBbHeight() == other) h.succeed(); else h.fail("height " + before + " -> " + m.getBbHeight() + ", wesker " + other + " -> " + z.getBbHeight()); });
+    }
+    /** a finisher (beheading, swallowing) kills only prey that is already weak enough */
+    @GameTest(template = "empty", timeoutTicks = 60) public static void finisherNeedsWeakPrey(GameTestHelper h) {
+        flat(h);
+        BioMonster g = (BioMonster) h.spawn(ent("hunter_gamma"), new BlockPos(12, 1, 12));
+        var strong = h.spawn(EntityType.PIG, new BlockPos(12, 1, 13)); var weak = h.spawn(EntityType.PIG, new BlockPos(13, 1, 12)); weak.setHealth(weak.getMaxHealth() * 0.4f);
+        var fx = com.reevil.entity.CanonMoves.execute(0.5f, 4); fx.run(g, strong); fx.run(g, weak);
+        if (strong.isAlive() && !weak.isAlive()) h.succeed(); else h.fail("strong=" + strong.getHealth() + " weak=" + weak.getHealth());
+    }
+    /** a thrown boulder is visible in flight, hurts, and leaves nothing behind */
+    @GameTest(template = "empty", timeoutTicks = 120) public static void boulderFliesAndShatters(GameTestHelper h) {
+        flat(h);
+        BioMonster g = (BioMonster) h.spawn(ent("ndesu"), new BlockPos(5, 1, 12)); g.setNoAi(true);
+        var pig = h.spawn(EntityType.IRON_GOLEM, new BlockPos(15, 1, 12)); pig.setNoAi(true);
+        com.reevil.entity.CanonMoves.shot("rock", 12f).run(g, pig);
+        java.util.function.IntSupplier rocks = () -> h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Display.BlockDisplay.class, g.getBoundingBox().inflate(24)).size();
+        if (rocks.getAsInt() == 0) h.fail("no visible rock");
+        h.runAfterDelay(80, () -> { if (rocks.getAsInt() == 0 && pig.getHealth() < pig.getMaxHealth()) h.succeed(); else h.fail("rocks left=" + rocks.getAsInt() + " hp=" + pig.getHealth()); });
+    }
 }

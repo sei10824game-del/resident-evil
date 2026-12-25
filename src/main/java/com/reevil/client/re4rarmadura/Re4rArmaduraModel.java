@@ -20,7 +20,9 @@ public class Re4rArmaduraModel extends ArmaduraModel {
         com.reevil.anim.AnimClip c = com.reevil.client.remake.RemakeClips.re4r_armadura(id);
         return c != null ? c : super.clip(e, id);
     }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 128); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = ArmaduraModel.mesh();
         PartDefinition root = mesh.getRoot();
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("helm", CubeListBuilder.create()
@@ -42,6 +44,33 @@ public class Re4rArmaduraModel extends ArmaduraModel {
             .texOffs(70, 81).addBox(-0.5f, -8, -0.5f, 1, 28, 1)
             .texOffs(74, 81).addBox(-0.5f, -14, -3, 1, 6, 6),
             PartPose.offsetAndRotation(0, 1, -1, -0.9f, 0, 0));
-        return LayerDefinition.create(mesh, 128, 112);
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").addOrReplaceChild("plagaA", CubeListBuilder.create()
+            .texOffs(88, 81).addBox(-2.4f, -5, -2.4f, 4.8f, 6, 4.8f),
+            PartPose.offset(0, -1, 0));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").addOrReplaceChild("whip0", CubeListBuilder.create()
+            .texOffs(108, 81).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
+            PartPose.offsetAndRotation(-1.4f, -4f, 0f, 2.7f, -0.9f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").addOrReplaceChild("whip1", CubeListBuilder.create()
+            .texOffs(116, 81).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
+            PartPose.offsetAndRotation(1.4f, -4f, 0f, 2.7f, 0.9f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").addOrReplaceChild("whip2", CubeListBuilder.create()
+            .texOffs(0, 110).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
+            PartPose.offsetAndRotation(-1.4f, -4f, 0f, 2.2f, -0.9f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").addOrReplaceChild("whip3", CubeListBuilder.create()
+            .texOffs(8, 110).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
+            PartPose.offsetAndRotation(1.4f, -4f, 0f, 2.2f, 0.9f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").getChild("whip0").addOrReplaceChild("blade0", CubeListBuilder.create()
+            .texOffs(16, 110).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
+            PartPose.offsetAndRotation(0f, 8.4f, 0f, -1.4f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").getChild("whip1").addOrReplaceChild("blade1", CubeListBuilder.create()
+            .texOffs(22, 110).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
+            PartPose.offsetAndRotation(0f, 8.4f, 0f, -1.4f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").getChild("whip2").addOrReplaceChild("blade2", CubeListBuilder.create()
+            .texOffs(28, 110).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
+            PartPose.offsetAndRotation(0f, 8.4f, 0f, -1.4f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").getChild("whip3").addOrReplaceChild("blade3", CubeListBuilder.create()
+            .texOffs(34, 110).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
+            PartPose.offsetAndRotation(0f, 8.4f, 0f, -1.4f, 0f, 0f));
+        return mesh;
     }
 }

@@ -50,7 +50,8 @@ public class ChimeraModel extends BioModel<ChimeraEntity> {
         }
     }
 
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(mesh(), 128, 128); }
+    public static MeshDefinition mesh() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         PartDefinition base = root.addOrReplaceChild("base", CubeListBuilder.create(), PartPose.offset(0f, 12f, 0f));
@@ -97,7 +98,7 @@ public class ChimeraModel extends BioModel<ChimeraEntity> {
             shin.addOrReplaceChild("tars" + n, CubeListBuilder.create()
                 .texOffs(92, lv).addBox(-0.5f, 0f, -0.5f, 1, 5, 1), PartPose.offsetAndRotation(0f, 13f, 0f, -0.5f, 0f, 0f));
         }
-        return LayerDefinition.create(mesh, 128, 128);
+        return mesh;
     }
 
     // ------------------------------------------------------------------ helpers

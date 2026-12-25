@@ -1,6 +1,6 @@
 """Infected crow texture, 64x32. UV offsets MUST match CrowModel texOffs.
 Transparent pixels are cut out (entityCutoutNoCull) -> ragged feather edges.
-Run: python3 tools/tex_crow.py -> crow.png + crow_eyes.png (emissive layer)."""
+Run: python3 tools/tex_crow.py -> crow.png."""
 from texlib import Tex, shade
 
 P = {
@@ -140,5 +140,4 @@ for side in ('right', 'left'):
 x, y, w, h = f['front']
 for i in (0, 2):
     e.px_set(x + i, y, (220, 30, 20, 255))
-e.save('crow_eyes')
 print('ok')

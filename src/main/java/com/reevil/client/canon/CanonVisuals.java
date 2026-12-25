@@ -12,32 +12,74 @@ public final class CanonVisuals {
         for (String s : path.split("/")) { if (!p.hasChild(s)) return null; p = p.getChild(s); }
         return p;
     }
-    public static void apply(ModelPart root, BioMonster e) {
+    public static void apply(ModelPart root, BioMonster e, float age, float stride, float walk) {
         String id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath();
         int mut = e.getMut(), form = e.getForm(), move = e.getMoveId();
-        float age = e.tickCount;
-        float prog = e.getMoveDuration() > 0 ? (float) e.getMoveTick() / e.getMoveDuration() : 0f;
+        float prog = e.getMoveDuration() > 0 ? (float) e.getMoveTick() / e.getMoveDuration() : 0f, wave = (float) Math.sin(prog * Math.PI);
         switch (id) {
             case "adjule" -> {
                 { ModelPart p = part(root, "body/chest/neck/head/splitL"); if (p != null) p.visible = mut == 1; }
                 { ModelPart p = part(root, "body/chest/neck/head/splitR"); if (p != null) p.visible = mut == 1; }
                 { ModelPart p = part(root, "body/chest/neck/head/plaga"); if (p != null) p.visible = mut == 1; }
             }
+            case "armadura" -> {
+                { ModelPart p = part(root, "body/waist/chest/neck/plagaA"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "body/waist/chest/neck/head"); if (p != null) p.visible = mut != 1; }
+            }
             case "dimitrescu" -> {
-                { ModelPart p = part(root, "base/torso/wingL"); if (p != null) p.visible = mut == 1; }
-                { ModelPart p = part(root, "base/torso/wingR"); if (p != null) p.visible = mut == 1; }
-                { ModelPart p = part(root, "base/torso/neck/head/dhorn"); if (p != null) p.visible = mut == 1; }
-                { ModelPart p = part(root, "base/dtail"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/dragon"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/hipsM"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/skirt"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/thighL"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/thighR"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/torso"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/dragon/neckD/headD/jawD"); if (p != null) p.xRot = 0.3f + (move == 42 ? 0.6f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 43 ? 0.6f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 44 ? 0.6f * (float) Math.abs(Math.sin(prog * Math.PI * 2)) : move == 45 ? 0.6f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/dragon/legDL0"); if (p != null) p.xRot = 0.3f + 0.0f * (float) Math.sin(age * 0.05f + 0.0f) + 0.5f * walk * (float) Math.cos(stride + 0.0f) + (move == 43 ? -0.9f * wave : 0f); }
+                { ModelPart p = part(root, "base/dragon/legDR0"); if (p != null) p.xRot = 0.3f + 0.0f * (float) Math.sin(age * 0.05f + 3.14f) + 0.5f * walk * (float) Math.cos(stride + 3.14f) + (move == 43 ? -0.9f * wave : 0f); }
+                { ModelPart p = part(root, "base/dragon/legDL1"); if (p != null) p.xRot = -0.2f + 0.0f * (float) Math.sin(age * 0.05f + 3.14f) + 0.5f * walk * (float) Math.cos(stride + 3.14f) + (move == 43 ? -0.0f * wave : 0f); }
+                { ModelPart p = part(root, "base/dragon/legDR1"); if (p != null) p.xRot = -0.2f + 0.0f * (float) Math.sin(age * 0.05f + 0.0f) + 0.5f * walk * (float) Math.cos(stride + 0.0f) + (move == 43 ? -0.0f * wave : 0f); }
+                { ModelPart p = part(root, "base/dragon/wingDL"); if (p != null) p.zRot = -0.75f + 0.12f * (float) Math.sin(age * 0.09f + 0.0f) + 0.1f * walk * (float) Math.cos(stride + 0.0f) + (move == 42 ? 1.1f * wave : 0f) + (move == 43 ? -0.6f * wave : 0f); }
+                { ModelPart p = part(root, "base/dragon/wingDR"); if (p != null) p.zRot = 0.75f + -0.12f * (float) Math.sin(age * 0.09f + 0.0f) + -0.1f * walk * (float) Math.cos(stride + 0.0f) + (move == 42 ? -1.1f * wave : 0f) + (move == 43 ? 0.6f * wave : 0f); }
+                { ModelPart p = part(root, "base/dragon/neckD"); if (p != null) p.xRot = -0.45f + 0.06f * (float) Math.sin(age * 0.07f + 1.0f) + 0.05f * walk * (float) Math.cos(stride + 1.0f) + (move == 43 ? 0.5f * wave : 0f) + (move == 44 ? 0.7f * wave : 0f) + (move == 45 ? 0.3f * wave : 0f); }
+                { ModelPart p = part(root, "base/dragon/tailD"); if (p != null) p.yRot = 0.0f + 0.18f * (float) Math.sin(age * 0.06f + 0.5f) + 0.2f * walk * (float) Math.cos(stride + 0.5f) + (move == 42 ? 0.8f * wave : 0f); }
+                { ModelPart p = part(root, "base/dragon/tailD/tailD1"); if (p != null) p.yRot = 0.0f + 0.2f * (float) Math.sin(age * 0.06f + 1.1f) + 0.2f * walk * (float) Math.cos(stride + 1.1f); }
+                { ModelPart p = part(root, "base/dragon/tailD/tailD1/tailD2"); if (p != null) p.yRot = 0.0f + 0.22f * (float) Math.sin(age * 0.06f + 1.7f) + 0.2f * walk * (float) Math.cos(stride + 1.7f); }
             }
             case "fat_molded" -> {
                 { ModelPart p = part(root, "body/waist/chest/neck/head"); if (p != null) p.visible = mut != 1; }
             }
+            case "gatling_majini" -> {
+                { ModelPart p = part(root, "base/torso/armR/foreR/handR/gatling"); if (p != null) p.xRot = net.minecraft.util.Mth.lerp(move == 10 ? Math.min(1, 8 * Math.min(prog, 1 - prog)) : 0, 0.35f, 1.74f); }
+            }
             case "gnezdo" -> {
                 { ModelPart p = part(root, "base/torso/queen"); if (p != null) p.visible = mut == 1; }
             }
+            case "haos" -> {
+                { ModelPart p = part(root, "base/tentA"); if (p != null) p.xRot = 0.35f + (0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tentB"); if (p != null) p.xRot = 0.35f + (0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tentC"); if (p != null) p.xRot = 0.55f + (0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tentD"); if (p != null) p.xRot = 0.55f + (0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tentE"); if (p != null) p.xRot = 0.75f + (0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tentF"); if (p != null) p.xRot = 0.75f + (0.05f * (float) Math.sin(age * 0.08f)); }
+            }
             case "heisenberg" -> {
-                { ModelPart p = part(root, "base/slug"); if (p != null) p.visible = mut == 1; }
-                { ModelPart p = part(root, "base/slugGun"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/mechan"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/hipsM"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/thighL"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/thighR"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/torso"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/mechan/hammerUR/hammerFR/drillM"); if (p != null) p.yRot = age * 0.6f; }
+                { ModelPart p = part(root, "base/mechan/hammerUL/hammerFL/sawM"); if (p != null) p.xRot = age * 0.9f; }
+                { ModelPart p = part(root, "base/mechan/gearA"); if (p != null) p.zRot = age * 0.12f; }
+                { ModelPart p = part(root, "base/mechan/gearB"); if (p != null) p.xRot = age * -0.1f; }
+                { ModelPart p = part(root, "base/mechan/plateTL0"); if (p != null) p.xRot = -0.35f + 0.0f * (float) Math.sin(age * 0.05f + 0.0f) + 0.4f * walk * (float) Math.cos(stride + 0.0f); }
+                { ModelPart p = part(root, "base/mechan/plateTL1"); if (p != null) p.xRot = 0.35f + 0.0f * (float) Math.sin(age * 0.05f + 3.14f) + 0.4f * walk * (float) Math.cos(stride + 3.14f); }
+                { ModelPart p = part(root, "base/mechan/plateTR0"); if (p != null) p.xRot = -0.35f + 0.0f * (float) Math.sin(age * 0.05f + 3.14f) + 0.4f * walk * (float) Math.cos(stride + 3.14f); }
+                { ModelPart p = part(root, "base/mechan/plateTR1"); if (p != null) p.xRot = 0.35f + 0.0f * (float) Math.sin(age * 0.05f + 0.0f) + 0.4f * walk * (float) Math.cos(stride + 0.0f); }
+                { ModelPart p = part(root, "base/mechan/hammerUR"); if (p != null) p.xRot = -0.55f + 0.05f * (float) Math.sin(age * 0.05f + 0.0f) + 0.1f * walk * (float) Math.cos(stride + 0.0f) + (move == 40 ? -0.8f * wave : 0f) + (move == 42 ? -0.9f * wave : 0f) + (move == 43 ? -1.6f * wave : 0f) + (move == 44 ? -1.2f * wave : 0f); }
+                { ModelPart p = part(root, "base/mechan/hammerUL"); if (p != null) p.xRot = -0.55f + 0.05f * (float) Math.sin(age * 0.05f + 3.14f) + 0.1f * walk * (float) Math.cos(stride + 3.14f) + (move == 40 ? -0.8f * wave : 0f) + (move == 43 ? -1.6f * wave : 0f) + (move == 44 ? -1.2f * wave : 0f) + (move == 45 ? -0.7f * wave : 0f); }
+                { ModelPart p = part(root, "base/mechan/hammerUL/hammerFL"); if (p != null) p.xRot = -0.75f + 0.04f * (float) Math.sin(age * 0.05f + 1.0f) + 0.05f * walk * (float) Math.cos(stride + 1.0f) + (move == 43 ? 0.6f * wave : 0f) + (move == 45 ? 0.5f * wave : 0f); }
+                { ModelPart p = part(root, "base/mechan/hammerUR/hammerFR"); if (p != null) p.xRot = -0.75f + 0.04f * (float) Math.sin(age * 0.05f + 1.0f) + 0.05f * walk * (float) Math.cos(stride + 1.0f) + (move == 42 ? 0.6f * wave : 0f) + (move == 43 ? 0.6f * wave : 0f); }
             }
             case "insect_nest" -> {
                 { ModelPart p = part(root, "base/stem1"); if (p != null) p.visible = false; }
@@ -96,16 +138,27 @@ public final class CanonVisuals {
             }
             case "mia" -> {
                 { ModelPart p = part(root, "base/torso/armR/foreR/handR/csaw"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/torso/armR/foreR/handR/knife"); if (p != null) p.visible = mut == 0; }
             }
             case "miranda" -> {
-                { ModelPart p = part(root, "base/torso/wingL"); if (p != null) p.visible = mut >= 1; }
-                { ModelPart p = part(root, "base/torso/wingR"); if (p != null) p.visible = mut >= 1; }
                 { ModelPart p = part(root, "base/torso/mass"); if (p != null) p.visible = mut == 2; }
                 { ModelPart p = part(root, "base/torso/tentA"); if (p != null) p.visible = mut == 2; }
                 { ModelPart p = part(root, "base/torso/tentB"); if (p != null) p.visible = mut == 2; }
+                { ModelPart p = part(root, "base/torso/wingCL"); if (p != null) p.visible = mut >= 1; }
+                { ModelPart p = part(root, "base/torso/wingCR"); if (p != null) p.visible = mut >= 1; }
             }
             case "moreau" -> {
-                { ModelPart p = part(root, "body/head/maw"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/fish"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/torso"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/thighL"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/thighR"); if (p != null) p.visible = mut != 1; }
+                { ModelPart p = part(root, "base/fish/fHead/fJaw"); if (p != null) p.xRot = 0.35f + (move == 41 ? 0.5f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 0.5f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 44 ? 0.5f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/fish/legFL0"); if (p != null) p.xRot = 0.0f + 0.0f * (float) Math.sin(age * 0.05f + 0.0f) + 0.6f * walk * (float) Math.cos(stride + 0.0f); }
+                { ModelPart p = part(root, "base/fish/legFL1"); if (p != null) p.xRot = 0.0f + 0.0f * (float) Math.sin(age * 0.05f + 3.14f) + 0.6f * walk * (float) Math.cos(stride + 3.14f); }
+                { ModelPart p = part(root, "base/fish/legFR0"); if (p != null) p.xRot = 0.0f + 0.0f * (float) Math.sin(age * 0.05f + 3.14f) + 0.6f * walk * (float) Math.cos(stride + 3.14f); }
+                { ModelPart p = part(root, "base/fish/legFR1"); if (p != null) p.xRot = 0.0f + 0.0f * (float) Math.sin(age * 0.05f + 0.0f) + 0.6f * walk * (float) Math.cos(stride + 0.0f); }
+                { ModelPart p = part(root, "base/fish/fBack"); if (p != null) p.yRot = 0.0f + 0.05f * (float) Math.sin(age * 0.06f + 0.0f) + 0.12f * walk * (float) Math.cos(stride + 0.0f) + (move == 42 ? 0.2f * wave : 0f) + (move == 45 ? 0.2f * wave : 0f); }
+                { ModelPart p = part(root, "base/fish/fBack/fTail"); if (p != null) p.yRot = 0.0f + 0.12f * (float) Math.sin(age * 0.06f + 0.8f) + 0.25f * walk * (float) Math.cos(stride + 0.8f) + (move == 42 ? 0.4f * wave : 0f) + (move == 45 ? 0.4f * wave : 0f); }
             }
             case "re2r_nemesis" -> {
                 { ModelPart p = part(root, "base/torso/armR/foreR/handR/mgun"); if (p != null) p.visible = move == 40; }
@@ -114,14 +167,34 @@ public final class CanonVisuals {
                 { ModelPart p = part(root, "base/torso/armR/foreR/handR/flamer"); if (p != null) p.visible = move == 40; }
                 { ModelPart p = part(root, "base/torso/tank"); if (p != null) p.visible = true; }
             }
+            case "re4r_armadura" -> {
+                { ModelPart p = part(root, "body/waist/chest/neck/plagaA"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "body/waist/chest/neck/head"); if (p != null) p.visible = mut != 1; }
+            }
             case "re4r_krauser" -> {
                 { ModelPart p = part(root, "base/torso/armR/foreR/mutBlade"); if (p != null) p.visible = mut == 1; }
                 { ModelPart p = part(root, "base/torso/armR/mutLump"); if (p != null) p.visible = mut == 1; }
             }
             case "re4r_verdugo" -> {
-                { ModelPart p = part(root, "base/tail1"); if (p != null) p.xRot = 0.3f + (move == 40 ? 1.0f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 41 ? 1.0f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
-                { ModelPart p = part(root, "base/tail1/tail2"); if (p != null) p.xRot = 0.25f + (move == 40 ? 0.8f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 41 ? 0.8f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
-                { ModelPart p = part(root, "base/tail1/tail2/tail3"); if (p != null) p.xRot = 0.25f + (move == 40 ? 0.7f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 41 ? 0.7f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1"); if (p != null) p.xRot = 0.5f + (move == 40 ? 0.5f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 41 ? 0.5f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1/tail2"); if (p != null) p.xRot = 0.55f + (move == 40 ? 0.35f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 41 ? 0.35f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1/tail2/tail3"); if (p != null) p.xRot = 0.6f + (move == 40 ? 0.35f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 41 ? 0.35f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1/tail2/tail3/tail4"); if (p != null) p.xRot = 0.55f + (move == 40 ? 0.3f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 41 ? 0.3f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1/tail2/tail3/tail4/tail5"); if (p != null) p.xRot = 0.5f + (move == 40 ? 0.3f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 41 ? 0.3f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+            }
+            case "saddler" -> {
+                { ModelPart p = part(root, "base/legMA"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/legMB"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/legMC"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/legMD"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/massM"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/torso/neck/stalkM"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/torso/tentMR"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/torso/tentML"); if (p != null) p.visible = mut == 1; }
+                { ModelPart p = part(root, "base/torso/neck/head"); if (p != null) p.visible = mut == 0; }
+                { ModelPart p = part(root, "base/torso/armR/foreR/handR/staff"); if (p != null) p.visible = mut == 0; }
+                { ModelPart p = part(root, "base/torso/tentMR"); if (p != null) p.xRot = 2.4f + (move == 41 ? 1.6f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 1.6f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 43 ? 1.6f * (float) Math.abs(Math.sin(prog * Math.PI * 2)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/torso/tentML"); if (p != null) p.xRot = 2.4f + (move == 41 ? 1.6f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 43 ? 1.6f * (float) Math.abs(Math.sin(prog * Math.PI * 2)) : 0.05f * (float) Math.sin(age * 0.08f)); }
             }
             case "simmons" -> {
                 { ModelPart p = part(root, "base/torso/mass"); if (p != null) p.visible = form >= 1; }
@@ -140,8 +213,11 @@ public final class CanonVisuals {
                 { ModelPart p = part(root, "base/torso/prop"); if (p != null) p.zRot = age * 0.9f; }
             }
             case "uroboros" -> {
-                { ModelPart p = part(root, "base/stem1/mutSpikes"); if (p != null) p.visible = mut >= 1; }
-                { ModelPart p = part(root, "base/mutRoots"); if (p != null) p.visible = mut >= 1; }
+                { ModelPart p = part(root, "base/torso/mutSpikes"); if (p != null) p.visible = mut >= 1; }
+                { ModelPart p = part(root, "base/tentA"); if (p != null) p.xRot = 0.35f + (0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tentB"); if (p != null) p.xRot = 0.35f + (0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tentC"); if (p != null) p.xRot = 0.55f + (0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tentD"); if (p != null) p.xRot = 0.55f + (0.05f * (float) Math.sin(age * 0.08f)); }
             }
             case "ustanak" -> {
                 { ModelPart p = part(root, "base/torso/armR/foreR/handR/gun"); if (p != null) p.visible = mut == 1; }
@@ -152,9 +228,11 @@ public final class CanonVisuals {
                 { ModelPart p = part(root, "base/torso/armR/foreR/handR/clawD"); if (p != null) p.visible = mut != 1; }
             }
             case "verdugo" -> {
-                { ModelPart p = part(root, "base/tail1"); if (p != null) p.xRot = 0.3f + (move == 41 ? 1.0f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 1.0f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
-                { ModelPart p = part(root, "base/tail1/tail2"); if (p != null) p.xRot = 0.25f + (move == 41 ? 0.8f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 0.8f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
-                { ModelPart p = part(root, "base/tail1/tail2/tail3"); if (p != null) p.xRot = 0.25f + (move == 41 ? 0.7f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 0.7f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1"); if (p != null) p.xRot = 0.5f + (move == 41 ? 0.5f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 0.5f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1/tail2"); if (p != null) p.xRot = 0.55f + (move == 41 ? 0.35f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 0.35f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1/tail2/tail3"); if (p != null) p.xRot = 0.6f + (move == 41 ? 0.35f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 0.35f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1/tail2/tail3/tail4"); if (p != null) p.xRot = 0.55f + (move == 41 ? 0.3f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 0.3f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
+                { ModelPart p = part(root, "base/tail1/tail2/tail3/tail4/tail5"); if (p != null) p.xRot = 0.5f + (move == 41 ? 0.3f * (float) Math.abs(Math.sin(prog * Math.PI * 1)) : move == 42 ? 0.3f * (float) Math.abs(Math.sin(prog * Math.PI * 4)) : 0.05f * (float) Math.sin(age * 0.08f)); }
             }
             case "wesker" -> {
                 { ModelPart p = part(root, "base/torso/uroT1"); if (p != null) p.visible = mut == 1; }
