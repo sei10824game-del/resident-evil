@@ -41,5 +41,9 @@ Corrections found when auditing against the wiki (fandom pages are blocked for c
   - Rebuilt silhouettes: Garrador, Crow, Plant 42, Ivy, Salazar, Regenerador, Iron Maiden, Pale Head, Verdugo, Hunter Beta, Grave Digger, Sturm, Urias, Miranda, Mia, Ndesu and the remake versions of these.
   - The ganado and licker rigs stood 0.4-0.7 m deep in the floor: `BioModel.ground()` now lifts any rig until its soles touch the ground.
   - Creatures no longer keep moves inherited from the rig they were built on (REPL): see the audit block in `canon_moves.py`. New effects: `execute` (finishers on weak prey), `shot("rock")` (visible boulder).
-  - Kept on purpose: finishers need prey at 30-60 % health instead of killing outright; transformed bosses (4-6 m) stay smaller than in the games so that they still fit into the structures.
-
+  - Kept on purpose: finishers need prey at 30-60 % health instead of killing outright.
+- Fifth pass (every creature its own body, bosses at their real size):
+  - `tools/physique.py` gives 97 creatures an own skeleton stance, proportions, muscles/fat and gait (`assets/reevil/physique.txt`, read by `client/organic/Physique.java`). No two creatures share a build any more; edit a creature there first, then measure with `tools/sizes.py`.
+  - Own bodies for later forms, each with its own hitbox (`CreatureSizes` keys `creature:m1` / `creature:f2`) and its own moves: Simmons (1 Centaur, 2 Giganotosaurus 6 m high and 14 m long, 3 Mega Fly with 11 m wings), Nemesis (2 crawling mound), Nemesis RE3R (1 hound, 2 the 8 m wall of flesh), Dimitrescu 15 m, Heisenberg 8 m, Moreau 15 m, Salazar 10 m.
+  - Giants (hitbox at least 1.9 wide and 3 high) crush every breakable block they touch and walk straight through buildings: `BioMonster.demolish()`, config `giantsBreakBlocks`, gamerule `mobGriefing`. The lowest course is stepped over, obsidian/bedrock hold.
+  - Heights are measured from the finished body (`tools/heights.json`), not guessed from the rig.

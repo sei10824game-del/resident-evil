@@ -110,7 +110,7 @@ public class GarradorEntity extends BioMonster {
     protected void onMoveHit(AttackMove m, int hitIndex, LivingEntity target) {
         switch (m.id) {
             case CRUSH -> {
-                if (hitIndex == 0) { if (target != null && distanceTo(target) <= 2.8) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.4f, 0.5f); } }
+                if (hitIndex == 0) { if (target != null && gap(target) <= 2.8) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.4f, 0.5f); } }
                 else if (held != null && held.isAlive()) {
                     if (hitIndex == 1) strike(held, 5f, 0);
                     else { Vec3 f = Vec3.directionFromRotation(0, getYRot()); strike(held, 12f, 0); held.setDeltaMovement(f.x * 1.5, 0.5, f.z * 1.5); held.hurtMarked = true; held = null; }
@@ -125,7 +125,7 @@ public class GarradorEntity extends BioMonster {
                 playSound(SoundEvents.GENERIC_EXPLODE, 1.6f, 0.7f);
             }
             default -> {
-                if (target != null && distanceTo(target) <= (m.id == RUSH ? 3.2 : m.maxRange + 1.0) && strike(target, m.damage, m.knockback)) { rushHit = true; playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.2f, 0.6f); }
+                if (target != null && gap(target) <= (m.id == RUSH ? 3.2 : m.maxRange + 1.0) && strike(target, m.damage, m.knockback)) { rushHit = true; playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.2f, 0.6f); }
             }
         }
     }

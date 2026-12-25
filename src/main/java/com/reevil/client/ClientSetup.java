@@ -41,7 +41,7 @@ import com.reevil.client.giantmoth.GiantMothModel;
 import com.reevil.client.giantmoth.GiantMothRenderer;
 import com.reevil.client.larva.LarvaModel;
 import com.reevil.client.larva.LarvaRenderer;
-import com.reevil.client.nemesis.NemesisModel;
+import com.reevil.client.nemesis.NemesisBodyModel;
 import com.reevil.client.nemesis.NemesisRenderer;
 import com.reevil.client.gravedigger.GraveDiggerModel;
 import com.reevil.client.gravedigger.GraveDiggerRenderer;
@@ -241,7 +241,7 @@ public final class ClientSetup {
         e.registerLayerDefinition(IvyModel.LAYER, IvyModel::createBodyLayer);
         e.registerLayerDefinition(GiantMothModel.LAYER, GiantMothModel::createBodyLayer);
         e.registerLayerDefinition(LarvaModel.LAYER, LarvaModel::createBodyLayer);
-        e.registerLayerDefinition(NemesisModel.LAYER, NemesisModel::createBodyLayer);
+        e.registerLayerDefinition(NemesisBodyModel.LAYER, NemesisBodyModel::createBodyLayer);
         e.registerLayerDefinition(GraveDiggerModel.LAYER, GraveDiggerModel::createBodyLayer);
         e.registerLayerDefinition(DrainDeimosModel.LAYER, DrainDeimosModel::createBodyLayer);
         e.registerLayerDefinition(BrainSuckerModel.LAYER, BrainSuckerModel::createBodyLayer);

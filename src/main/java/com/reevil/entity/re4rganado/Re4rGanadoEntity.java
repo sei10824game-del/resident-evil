@@ -33,6 +33,6 @@ public class Re4rGanadoEntity extends GanadoEntity {
     @Override
     protected void onMoveHit(AttackMove m, int hitIndex, net.minecraft.world.entity.LivingEntity target) {
         super.onMoveHit(m, hitIndex, target);
-        if (m.id == 31 && hitIndex == 0 && target != null && distanceTo(target) < m.maxRange + 1.2) target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 50, 2), this);
+        if (m.id == 31 && hitIndex == 0 && target != null && gap(target) < m.maxRange + 1.2) target.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 50, 2), this);
     }
 }

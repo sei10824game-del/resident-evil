@@ -29,7 +29,7 @@ public class CreatureTests {
             for (int y = 1; y <= wd + 2; y++) h.setBlock(new BlockPos(x, y, z), edge || y == wd + 2 ? Blocks.STONE : water && y <= wd ? Blocks.WATER : Blocks.AIR); // walled cell: water leaking from neighbouring pools drowns mobs
         }
         BioMonster mob = (BioMonster) h.spawn(type, new BlockPos(12, water ? 2 : 1, water ? 12 - dist : 12 + dist));
-        mob.addTag("reevil_iso");
+        mob.addTag("reevil_iso"); mob.addTag("reevil_gentle");   // giants stay inside their cell
         Player p = h.makeMockPlayer();
         Vec3 ppos = h.absoluteVec(new Vec3(12, 1, 12));
         p.moveTo(ppos.x, ppos.y, ppos.z);
@@ -217,11 +217,11 @@ public class CreatureTests {
     @GameTest(template = "empty", timeoutTicks = 300) public static void retarget(GameTestHelper h) {
         flat(h);
         BioMonster mob = (BioMonster) h.spawn(ModEntities.ZOMBIE.get(), new BlockPos(12, 1, 8));
-        net.minecraft.world.entity.LivingEntity near = (net.minecraft.world.entity.LivingEntity) h.spawn(net.minecraft.world.entity.EntityType.IRON_GOLEM, new BlockPos(12, 1, 9)); near.addTag("reevil_iso");
+        net.minecraft.world.entity.LivingEntity near = (net.minecraft.world.entity.LivingEntity) h.spawn(net.minecraft.world.entity.EntityType.PIG, new BlockPos(12, 1, 11)); ((net.minecraft.world.entity.Mob) near).setNoAi(true);   // prey must not be isolated (never a target) and not a golem (cleared away by the other cells)
         Player p = h.makeMockPlayer(); Vec3 pp = h.absoluteVec(new Vec3(12, 1, 22)); p.moveTo(pp.x, pp.y, pp.z);
         for (int t = 1; t <= 120; t++) h.runAfterDelay(t, () -> { if (mob.isAlive() && t0(mob)) mob.setTarget(p); });
-        h.runAfterDelay(160, () -> { var tg = mob.getTarget(); System.out.println("[REEVIL-TEST] RETARGET target=" + tg + " golemHp=" + near.getHealth());
-            if (!mob.isAlive() || tg == near || near.getHealth() < near.getMaxHealth()) h.succeed(); else h.fail("still on far target"); });
+        h.runAfterDelay(160, () -> { var tg = mob.getTarget(); System.out.println("[REEVIL-TEST] RETARGET target=" + tg + " nearHp=" + near.getHealth());
+            if (tg == near || near.getHealth() < near.getMaxHealth()) h.succeed(); else h.fail("still on far target, zombie alive=" + mob.isAlive()); });
     }
     private static boolean t0(BioMonster m) { return m.tickCount < 6; }
     /** Every creature plays every one of its moves (base + canon extras, conditions ignored) against a target: any exception in a move hook crashes the run. */
@@ -337,5 +337,22 @@ public class CreatureTests {
         java.util.function.IntSupplier rocks = () -> h.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Display.BlockDisplay.class, g.getBoundingBox().inflate(24)).size();
         if (rocks.getAsInt() == 0) h.fail("no visible rock");
         h.runAfterDelay(80, () -> { if (rocks.getAsInt() == 0 && pig.getHealth() < pig.getMaxHealth()) h.succeed(); else h.fail("rocks left=" + rocks.getAsInt() + " hp=" + pig.getHealth()); });
+    }
+    /** giants walk straight through a wall towards their prey, whatever their height */
+    @GameTest(template = "empty", timeoutTicks = 300) public static void giantsBreakWalls(GameTestHelper h) { breakWall(h, "uroboros", 0, 0); }
+    @GameTest(template = "empty", timeoutTicks = 300) public static void giantsBreakWalls2(GameTestHelper h) { breakWall(h, "nemesis", 0, 2); }
+    @GameTest(template = "empty", timeoutTicks = 300) public static void giantsBreakWalls3(GameTestHelper h) { breakWall(h, "saddler", 1, 0); }
+    private static void breakWall(GameTestHelper h, String id, int mut, int form) {
+        flat(h);
+        for (int z = 1; z < 23; z++) for (int y = 1; y <= 5; y++) h.setBlock(new BlockPos(11, y, z), Blocks.OAK_PLANKS);
+        BioMonster g = (BioMonster) h.spawn(ent(id), new BlockPos(6, 1, 12)); g.setMut(mut); g.setForm(form); g.addTag("reevil_iso");
+        var pig = h.spawn(EntityType.PIG, new BlockPos(20, 1, 12)); pig.setNoAi(true); pig.setInvulnerable(true);
+        for (int t = 1; t < 280; t += 5) h.runAfterDelay(t, () -> g.setTarget(pig));
+        h.runAfterDelay(280, () -> {
+            int gone = 0; for (int z = 1; z < 23; z++) for (int y = 1; y <= 5; y++) if (h.getBlockState(new BlockPos(11, y, z)).isAir()) gone++;
+            boolean floor = true; for (int z = 1; z < 23; z++) floor &= h.getBlockState(new BlockPos(11, 0, z)).is(Blocks.STONE);
+            double x = g.getX() - h.absolutePos(BlockPos.ZERO).getX();
+            if (gone >= 6 && gone < 80 && floor && x > 12) h.succeed(); else h.fail(id + " broken blocks=" + gone + " floor=" + floor + " x=" + x + " move=" + g.getMoveId());
+        });
     }
 }

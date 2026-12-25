@@ -7,7 +7,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 
 public class NemesisRenderer extends BioRenderer<NemesisEntity, NemesisModel> {
     public NemesisRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new NemesisModel(ctx.bakeLayer(NemesisModel.LAYER)), 0.9f, "nemesis");
+        super(ctx, new NemesisBodyModel(ctx.bakeLayer(NemesisBodyModel.LAYER)), 0.9f, "nemesis");
     }
 
     @Override

@@ -15,22 +15,33 @@ import net.minecraft.resources.ResourceLocation;
 public class FatMoldedModel extends ZombieModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "fat_molded"), "main");
     public FatMoldedModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 96); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = ZombieModel.mesh();
         PartDefinition root = mesh.getRoot();
         root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("belly", CubeListBuilder.create()
             .texOffs(0, 64).addBox(-6.5f, -4, -4.5f, 13, 10, 9)
             .texOffs(44, 64).addBox(-3, -6, -5, 6, 3, 3),
             PartPose.ZERO);
-        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("lump", CubeListBuilder.create()
-            .texOffs(62, 64).addBox(-3, -8, -3, 6, 3, 6)
-            .texOffs(86, 64).addBox(2, -6, -4.5f, 3, 4, 3),
-            PartPose.ZERO);
-        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("spikes", CubeListBuilder.create()
-            .texOffs(98, 64).addBox(-5, -7, 2.5f, 2, 4, 3)
-            .texOffs(108, 64).addBox(-1, -8, 2.5f, 2, 5, 3)
-            .texOffs(118, 64).addBox(3, -7, 2.5f, 2, 4, 3),
-            PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 88);
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("eggF0", CubeListBuilder.create()
+            .texOffs(62, 64).addBox(-2.2f, -2.2f, -2.2f, 4.4f, 4.4f, 4.4f),
+            PartPose.offsetAndRotation(-3.4f, -5.4f, 2.2f, 0f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("eggF1", CubeListBuilder.create()
+            .texOffs(82, 64).addBox(-2.5f, -2.5f, -2.5f, 5.0f, 5.0f, 5.0f),
+            PartPose.offsetAndRotation(2.8f, -4.6f, 2.6f, 0f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("eggF2", CubeListBuilder.create()
+            .texOffs(102, 64).addBox(-1.8f, -1.8f, -1.8f, 3.6f, 3.6f, 3.6f),
+            PartPose.offsetAndRotation(-0.4f, -6.4f, 1.6f, 0f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("eggF3", CubeListBuilder.create()
+            .texOffs(0, 83).addBox(-1.9f, -1.9f, -1.9f, 3.8f, 3.8f, 3.8f),
+            PartPose.offsetAndRotation(4.6f, -1.0f, 1.4f, 0f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("eggF4", CubeListBuilder.create()
+            .texOffs(16, 83).addBox(-1.6f, -1.6f, -1.6f, 3.2f, 3.2f, 3.2f),
+            PartPose.offsetAndRotation(-4.4f, 0.6f, -2.4f, 0f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("eggF5", CubeListBuilder.create()
+            .texOffs(32, 83).addBox(-1.4f, -1.4f, -1.4f, 2.8f, 2.8f, 2.8f),
+            PartPose.offsetAndRotation(2.4f, 2.6f, -4.6f, 0f, 0f, 0f));
+        return mesh;
     }
 }

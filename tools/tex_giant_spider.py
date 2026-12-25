@@ -1,5 +1,5 @@
 """Shared 128x128 spider rig textures. giant_spider.png (Black Tiger: black body, yellow-banded abdomen & orange leg bands, 8 red eyes)
-and web_spinner.png (small purple-grey spiderling with red hourglass). Cube table mirrors SpiderRigModel.createRig()."""
+and web_spinner.png (brown hairy tarantula). Cube table mirrors SpiderRigModel.createRig()."""
 from autotex import *
 
 CUBES = [('body', 0, 0, 10, 6, 10), ('head', 40, 0, 8, 5, 6), ('abdomen', 0, 16, 12, 10, 14), ('spinneret', 52, 16, 3, 3, 2), ('thread', 0, 64, 1, 1, 32),
@@ -43,4 +43,4 @@ def build(name, base, band1, band2, eye, mark, seed):
     p.save(name)
 
 build('giant_spider', (22, 18, 18), (214, 168, 28), (226, 130, 30), (255, 60, 40), None, 51)
-build('web_spinner', (64, 50, 74), (96, 76, 108), (120, 100, 130), (255, 80, 60), (200, 30, 30), 52)
+build('web_spinner', (62, 44, 30), (104, 76, 50), (138, 108, 76), (70, 14, 12), (150, 116, 70), 52)

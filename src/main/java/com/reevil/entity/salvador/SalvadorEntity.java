@@ -52,11 +52,11 @@ public class SalvadorEntity extends GanadoEntity {
 
     @Override
     protected void onMoveHit(AttackMove m, int hitIndex, LivingEntity target) {
-        if (m.id == DECAP && target != null && distanceTo(target) <= m.maxRange + 0.9) {
+        if (m.id == DECAP && target != null && gap(target) <= m.maxRange + 0.9) {
             float dmg = m.damage * (target.getHealth() < target.getMaxHealth() * 0.4f ? 2.5f : 1f);
             if (strike(target, dmg, m.knockback)) playSound(SoundEvents.PLAYER_ATTACK_CRIT, 1.6f, 0.5f);
         } else if (m.id == SWING || m.id == RUSH) {
-            if (target != null && distanceTo(target) <= m.maxRange + 1.0 && strike(target, m.damage, m.knockback)) playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.3f, 0.5f);
+            if (target != null && gap(target) <= m.maxRange + 1.0 && strike(target, m.damage, m.knockback)) playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.3f, 0.5f);
         } else super.onMoveHit(m, hitIndex, target);
     }
 }

@@ -118,7 +118,7 @@ public class AlligatorEntity extends BioMonster {
         switch (m.id) {
             case ROLL -> {
                 if (hitIndex == 0) {
-                    if (target != null && distanceTo(target) <= 3.6) { held = target; strike(target, m.damage, 0); target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 4)); playSound(SoundEvents.GENERIC_EAT, 1.5f, 0.4f); }
+                    if (target != null && gap(target) <= 3.6) { held = target; strike(target, m.damage, 0); target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 4)); playSound(SoundEvents.GENERIC_EAT, 1.5f, 0.4f); }
                 } else if (held != null && held.isAlive()) {
                     strike(held, hitIndex == 5 ? 8f : 4f, 0);
                     if (hitIndex == 5) {
@@ -139,7 +139,7 @@ public class AlligatorEntity extends BioMonster {
                 playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.4f, 0.5f);
             }
             default -> {
-                if (target != null && distanceTo(target) <= m.maxRange + 1.2 && strike(target, m.damage, m.knockback))
+                if (target != null && gap(target) <= m.maxRange + 1.2 && strike(target, m.damage, m.knockback))
                     playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.3f, 0.5f);
             }
         }

@@ -113,7 +113,16 @@ mv('jill', 'mrx', 40, 'flip_kick', 30, [14], 0, 3.4, 40, 3, 9, 1.6, 'kick', tick
 # ---- RE6
 mv('ogroman', 'mrx', 40, 'charging_smash', 42, [24], 3, 9, 70, 3, 14, 2.4, 'dash', tick=[(8, 24, 'lunge(0.45, 0)')], hit={0: ['launch(0.5)']})
 mv('ogroman', 'mrx', 41, 'overhead_pound', 44, [24], 0, 5.5, 60, 3, 12, 1.8, 'slam', hit={0: ['aoe(6, 11f, 1.8)']}, nodef=True)
-mv('simmons', 'nemesis', 40, 'mutant_leap_slam', 40, [24], 3, 9, 70, 3, 13, 2.0, 'dash', tick=[(8, 22, 'lunge(0.55, 0.3)')], hit={0: ['aoe(4, 9f, 1.6)']}, nodef=True)
+mv('simmons', 'nemesis', 40, 'centaur_leap_slam', 40, [24], 3, 11, 70, 3, 13, 2.0, 'dash', can='form(1)', tick=[(8, 22, 'lunge(0.55, 0.3)')], hit={0: ['aoe(4, 9f, 1.6)']}, nodef=True)
+mv('simmons', 'nemesis', 44, 'spine_spear_drag', 46, [16, 28, 34, 40], 3, 11, 90, 3, 5, 0, 'lean', can='form(1)', hit={0: ['pull(1.6)']})   # stabs with the spear and drags the victim into the small tentacles
+mv('simmons', 'nemesis', 42, 'devour', 44, [22], 0, 5, 70, 4, 20, 0.6, 'bite', can='form(2)')
+mv('simmons', 'nemesis', 43, 'giga_stomp', 40, [20], 0, 4, 50, 4, 12, 1.2, 'cast', can='form(2)', hit={0: ['aoe(6, 12f, 1.6)']}, nodef=True)
+mv('simmons', 'nemesis', 45, 'giga_charge', 44, [24], 6, 18, 90, 3, 15, 2.6, 'dash', can='form(2)', tick=[(8, 26, 'lunge(0.7, 0)')])
+mv('simmons', 'nemesis', 46, 'giga_roar', 50, [18], 0, 14, 160, 2, 0, 0, 'cast', can='form(2)', hit={0: ['aoe(10, 3f, 0.4)', SLOW(60, 3)]}, nodef=True)
+mv('simmons', 'nemesis', 47, 'debris_spit', 40, [20], 8, 26, 90, 3, 12, 0, 'spit', can='form(2)', hit={0: ['shot("rock", 12f)']}, nodef=True)
+mv('simmons', 'nemesis', 48, 'toxic_glob', 34, [12, 18, 24], 5, 28, 50, 5, 5, 0, 'spit', can='form(3)', hit={i: ['shot("poison", 6f)'] for i in range(3)}, nodef=True)
+mv('simmons', 'nemesis', 49, 'fly_foreleg_strike', 32, [16], 0, 5, 30, 4, 13, 1.4, 'slam', can='form(3)')
+mv('simmons', 'nemesis', 50, 'fly_body_press', 46, [26], 3, 14, 110, 3, 14, 2.0, 'dash', can='form(3)', tick=[(8, 24, 'lunge(0.6, 0.35)')], hit={0: ['aoe(5, 12f, 1.8)']}, nodef=True)
 mv('ustanak', 'mrx', 40, 'chain_hook_pull', 40, [18], 4, 10, 70, 3, 6, 0, 'thrust', can='mutIn(0, 2)', hit={0: ['pull(1.8)', SLOW(40, 1)]})   # RE6 "Extending Claw"
 # ---- RE7
 mv('molded', 'ganado', 40, 'blade_arm_slash', 30, [14], 0, 3.2, 34, 3, 8, 1.0, 'thrust')
@@ -281,7 +290,12 @@ for e_ in ('licker', 're2r_licker', 'garrador'): PASSIVES.setdefault(e_, []).app
 
 
 # ---- Nemesis in the remakes: RE3R flamethrower, RE2R machine gun
-mv('re3r_nemesis', 'nemesis', 40, 'flamethrower', 60, [10, 16, 22, 28, 34, 40, 46, 52], 0, 7, 70, 5, 4, 0.1, 'aimhold', hit={i: ['cone(7, 4f, 6)'] for i in range(8)}, nodef=True)
+mv('re3r_nemesis', 'nemesis', 40, 'flamethrower', 60, [10, 16, 22, 28, 34, 40, 46, 52], 0, 7, 70, 5, 4, 0.1, 'aimhold', hit={i: ['cone(7, 4f, 6)'] for i in range(8)}, nodef=True, can='form(0)')
+mv('re3r_nemesis', 'nemesis', 41, 'maul_bite', 36, [18], 0, 4, 50, 4, 16, 0.8, 'bite', can='form(1, 2)')
+mv('re3r_nemesis', 'nemesis', 42, 'hound_pounce', 38, [22], 4, 13, 70, 4, 14, 1.8, 'dash', can='form(1)', tick=[(8, 22, 'lunge(0.75, 0.3)')])
+mv('re3r_nemesis', 'nemesis', 43, 'double_slam', 48, [22, 34], 0, 6, 60, 4, 12, 1.4, 'slam', can='form(2)', hit={0: ['aoe(6, 12f, 1.6)'], 1: ['aoe(6, 12f, 1.6)']}, nodef=True)
+mv('re3r_nemesis', 'nemesis', 44, 'pustule_acid', 40, [18], 0, 12, 110, 3, 6, 0, 'cast', can='form(2)', hit={0: ['aoe(6, 5f, 0.2)', PO(80, 1)]}, nodef=True)
+mv('nemesis', 'nemesis', 40, 'acid_vomit', 38, [18], 0, 9, 80, 4, 6, 0, 'spit', can='form(2)', hit={0: ['cone(7, 6f, 0)', PO(80, 1)]}, nodef=True)   # RE3: the last form sprays acid
 mv('re2r_nemesis', 'nemesis', 40, 'machine_gun_burst', 50, [10, 14, 18, 22, 26, 30, 34, 38, 42, 46], 5, 28, 50, 6, 3, 0, 'aimhold', hit={i: ['shot("arrow", 3.5f)'] for i in range(10)}, nodef=True)
 VIS['re3r_nemesis'] = [('base/torso/armR/foreR/handR/flamer', 'move == 40'), ('base/torso/tank', 'true')]
 VIS['re2r_nemesis'] = [('base/torso/armR/foreR/handR/mgun', 'move == 40')]
@@ -309,7 +323,7 @@ mv('ivy', 'plant', 40, 'acid_glob', 34, [16], 5, 14, 50, 4, 5, 0, 'spit', hit={0
 # ---- gap audit: signature abilities the roster still lacked
 BLIND = 'effect(net.minecraft.world.effect.MobEffects.BLINDNESS, 80, 0)'
 mv('jill', 'mrx', 41, 'machine_pistol_burst', 34, [10, 14, 18, 22, 26], 5, 16, 60, 3, 3, 0, 'aimhold', hit={i: ['shot("arrow", 3f)'] for i in range(5)}, nodef=True)   # RE5: twin machine pistols
-mv('simmons', 'nemesis', 41, 'bone_quill_volley', 40, [12, 16, 20, 24, 28], 5, 18, 70, 3, 4, 0, 'aimhold', can='form(1, 2)', hit={i: ['shot("arrow", 4f)'] for i in range(5)}, nodef=True)   # RE6: mutated forms fire bone quills
+mv('simmons', 'nemesis', 41, 'bone_quill_volley', 40, [12, 16, 20, 24, 28], 5, 18, 70, 3, 4, 0, 'aimhold', can='form(1)', hit={i: ['shot("arrow", 4f)'] for i in range(5)}, nodef=True)   # RE6: the Centaur fires shards of its spine
 DMGS['napad'] = ['rearWeak(1.6f)']                                                                                                               # RE6: shell protects the front, weak spot on the back
 DMGS['reaper'] = ['rearWeak(1.8f)']                                                                                                              # RE5: weak point on its back
 PASSIVES['pale_head'] = ['regen(0.02f)']; PASSIVES['re3r_pale_head'] = ['regen(0.02f)']                                                          # RE3R: regenerates rapidly

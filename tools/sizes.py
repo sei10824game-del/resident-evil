@@ -1,6 +1,8 @@
 """Canonical sizes. (height m, girth G where 1.0 = average human build, Gm = how broad the model's own cubes already are).
-Generates entity/CreatureSizes.java: hitbox + extra render scale on top of each renderer's own scale. Run: python3 tools/sizes.py"""
-import os, re
+Generates entity/CreatureSizes.java: hitbox + extra render scale on top of each renderer's own scale. Run: python3 tools/sizes.py
+After changing a body (tools/physique.py) measure again: SHOT=-Dshot.sizes=true tools/shots.sh /tmp/x | grep ^SIZE > m.txt; python3 tools/sizes.py m.txt
+(stores the height each body has at scale 1 in tools/heights.json, so everybody ends up exactly as tall as the table says)."""
+import json, os, re, sys
 J = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src/main/java/com/reevil/')
 NATIVE = {'mrx': 2.31, 'nem': 2.4, 'gan': 2.63, 'zom': 2.0}   # visual height (blocks) of each rig at scale 1
 RIGOF = {}
@@ -24,12 +26,24 @@ T = {
 MANUAL = {'del_lago': (6.0, 5.0, 5.5 / 2.6, 5.5 / 2.6), 'neptune': (1.8, 1.5, 1.4, 1.4),
   # measured model bounds (tools/ModelBounds.java) vs canon: alligator 10 m, chimera 6.1 ft, Yawn 40 ft, doberman 70 cm, wolf ~1.7 m, hunters ~1.8 m
   'alligator': (1.9, 1.9, 2.35, 2.35), 'chimera': (1.0, 1.9, 1.45, 1.45), 'yawn': (2.2, 1.8, 1.56, 1.56), 'cerberus': (0.6, 0.95, 0.65, 0.65), 'colmillos': (0.6, 0.95, 0.67, 0.67), 'adjule': (0.6, 0.95, 0.73, 0.73),
-  'hunter': (0.7, 1.9, 0.78, 0.78), 'hunter_beta': (0.7, 1.85, 0.82, 0.82), 're1r_hunter': (0.7, 1.9, 0.78, 0.78), 're3r_hunter_beta': (0.7, 1.85, 0.78, 0.78), 'lycan': (0.8, 2.1, 0.8, 0.8),
+  'hunter': (0.95, 1.6, 0.95, 0.95), 'hunter_beta': (0.9, 1.8, 0.76, 0.76), 're1r_hunter': (1.0, 1.8, 0.92, 0.92), 're3r_hunter_beta': (1.1, 1.65, 1.0, 1.0), 'lycan': (0.8, 2.1, 0.8, 0.8),
   # body-plan audit (measured with -Dshot.sizes=true)
-  'drain_deimos': (1.1, 1.3, 1.0, 1.0), 'brain_sucker': (1.1, 1.3, 1.0, 1.0), 'novistador': (0.8, 1.8, 1.0, 1.0), 'hunter_gamma': (0.9, 1.6, 0.86, 0.86), 'quick_molded': (0.9, 1.0, 0.6, 0.6), 'garrador': (0.9, 2.2, 0.68, 0.68), 'crow': (0.4, 0.45, 0.65, 0.65),
-  'plant42': (2.4, 5.0, 1.0, 1.0), 'ivy': (1.3, 2.6, 0.86, 0.86), 'salazar': (2.8, 5.2, 1.0, 1.0), 're4r_salazar': (2.8, 5.2, 1.0, 1.0), 'insect_nest': (1.2, 1.2, 1.0, 1.0), 'licker': (0.9, 1.15, 0.6, 0.6), 're2r_licker': (1.0, 1.25, 0.62, 0.62)}
-# whole-body transformations (mut == 1): (hitW, hitH, render scale on top of the human-form scale)
-MUT = {'dimitrescu': (2.6, 4.6, 1.4), 'heisenberg': (2.6, 5.2, 2.4), 'moreau': (3.0, 3.4, 1.5), 'saddler': (2.0, 4.0, 1.7)}   # hitW, hitH, extraXZ, extraY (Del Lago >20 m long, Neptune 16 ft)
+  'drain_deimos': (1.1, 1.3, 1.0, 1.0), 'brain_sucker': (1.1, 1.3, 1.0, 1.0), 'novistador': (0.8, 1.8, 1.0, 1.0), 'hunter_gamma': (1.1, 1.4, 1.04, 1.04), 'quick_molded': (0.9, 1.2, 0.6, 0.6), 'garrador': (0.9, 2.2, 0.68, 0.68), 'crow': (0.4, 0.45, 0.65, 0.65),
+  'plant42': (3.0, 6.0, 1.0, 1.0), 'ivy': (1.6, 2.0, 0.86, 0.86), 'salazar': (4.4, 9.0, 1.6, 1.6), 're4r_salazar': (4.4, 6.4, 1.5, 1.5), 'insect_nest': (1.4, 1.85, 1.0, 1.0), 'licker': (0.9, 1.15, 0.6, 0.6), 're2r_licker': (1.0, 1.3, 0.52, 0.52)}
+# bodies of later stages: 'creature:m1' = mutation 1, 'creature:f2' = form 2 -> (hitW, hitH, render scale on top of the first body's scale)
+MUT = {'dimitrescu:m1': (4.2, 5.8, 1.6), 'heisenberg:m1': (4.6, 8.6, 3.4), 'moreau:m1': (5.6, 6.0, 2.8), 'saddler:m1': (3.0, 5.6, 2.4),
+  'simmons:f1': (2.2, 3.4, 1.6), 'simmons:f2': (3.8, 6.0, 3.1), 'simmons:f3': (4.2, 4.6, 3.0), 'nemesis:f2': (3.0, 3.6, 1.25), 're2r_nemesis:f2': (2.8, 3.4, 1.35), 're3r_nemesis:f1': (2.4, 3.4, 1.15), 're3r_nemesis:f2': (5.0, 8.2, 1.9)}
+
+# how much of the standing height is left in the stance: 1 = upright
+BENT = dict(molded_fang=.84, molded=.95, arm_molded=.92, verdugo=.82, re4r_verdugo=.76, ndesu=.9, ogroman=.82, el_gigante=.95, re4r_el_gigante=.85, re3r_nemesis=.94, nemesis=.97, re1r_zombie=.93, zombie=.96, re3r_zombie=.95, pale_head=.93, re3r_pale_head=.86,
+            regenerador=.96, re4r_regenerador=.93, re4r_iron_maiden=.94, executioner_majini=.95, marguerite=.93, zealot=.95, re4r_ganado=.93, ganado=.97, majini=.93, javo=.90, urias=.96, daughter=.97, jack_baker=.97, gnezdo=.96, moreau=.9, armadura=1, reaper=.97)
+HF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'heights.json'); HEIGHT = json.load(open(HF)) if os.path.exists(HF) else {}
+if len(sys.argv) > 1:   # measured heights were taken with the scales of the current CreatureSizes.java
+    now = {m[0]: float(m[1]) for m in re.findall(r'Map.entry\("([a-z0-9_]+)", new float\[\]\{[0-9.]+f, [0-9.]+f, [0-9.]+f, ([0-9.]+)f', open(J + 'entity/CreatureSizes.java').read())}
+    for l in open(sys.argv[1]):
+        m = re.match(r'SIZE (\S+) head=(\S+) h=(\S+)', l)
+        if m and m.group(1) in T: HEIGHT[m.group(1)] = round(float(m.group(3 if m.group(2) == 'NaN' else 2)) / now[m.group(1)], 4)
+    json.dump(HEIGHT, open(HF, 'w'), indent=0, sort_keys=True)
 
 def k0(i):
     pk = i.replace('_', ''); C = ''.join(x.capitalize() for x in i.split('_'))
@@ -39,6 +53,8 @@ def k0(i):
 
 rows = []
 for i, (t, g, gm) in T.items():
+    t = round(t * BENT.get(i, 1), 2)
+    if i in HEIGHT: rows.append((i, max(0.55, round(0.3 * t * g, 2)), t, round(t / HEIGHT[i], 3), round(t / HEIGHT[i], 3))); continue   # broad and slim come from the body itself
     sy = t / NATIVE[RIGOF[i]]; k = k0(i)
     if i == 'soldat': k = 1.0
     rows.append((i, max(0.55, round(0.3 * t * g, 2)), t, round(sy * g / gm / k, 3), round(sy / k, 3)))
@@ -46,9 +62,9 @@ for i, (w, h, ex, ey) in MANUAL.items(): rows.append((i, w, h, ex, ey))
 L = ['package com.reevil.entity;', '', 'import java.util.Map;', '', '/** Generated by tools/sizes.py from canonical heights/builds: {hitW, hitH, extra render scale XZ, extra render scale Y} (extra scale multiplies the renderer\'s own scale). */',
      'public final class CreatureSizes {', '    private CreatureSizes() {}', '    public static final Map<String, float[]> SIZES = Map.ofEntries(']
 L.append(',\n'.join('        Map.entry("%s", new float[]{%sf, %sf, %sf, %sf})' % r for r in rows))
-L += ['    );', '    /** transformed bodies (mutation stage 1), same layout */', '    private static final Map<String, float[]> MUTATED = Map.of(']
+L += ['    );', '    /** bodies of later stages, key creature:stage, same layout */', '    private static final Map<String, float[]> STAGES = Map.ofEntries(']
 base = {r[0]: r for r in rows}
-L.append(',\n'.join('        "%s", new float[]{%sf, %sf, %sf, %sf}' % (i, w, h, round(base[i][4] * k, 3), round(base[i][4] * k, 3)) for i, (w, h, k) in MUT.items()))
-L += ['    );', '    public static float[] of(String id) { return SIZES.get(id); }', '    public static float[] mutated(String id) { return MUTATED.get(id); }', '}']
+L.append(',\n'.join('        Map.entry("%s", new float[]{%sf, %sf, %sf, %sf})' % (i, w, h, round(base.get(i.split(':')[0], (0, 0, 0, 1, 1))[4] * k, 3), round(base.get(i.split(':')[0], (0, 0, 0, 1, 1))[4] * k, 3)) for i, (w, h, k) in MUT.items()))
+L += ['    );', '    public static float[] of(String id) { return SIZES.get(id); }', '    /** stage ("m1", "f2") -> size */', '    public static Map<String, float[]> stages(String id) {', '        Map<String, float[]> m = new java.util.HashMap<>();', '        STAGES.forEach((k, v) -> { if (k.startsWith(id + ":")) m.put(k.substring(id.length() + 1), v); });', '        return m;', '    }', '}']
 open(J + 'entity/CreatureSizes.java', 'w').write('\n'.join(L) + '\n')
 print(len(rows), 'sizes')

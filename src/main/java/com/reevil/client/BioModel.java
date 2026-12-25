@@ -37,7 +37,25 @@ public abstract class BioModel<T extends BioMonster> extends EntityModel<T> {
     final org.joml.Matrix4f drawn = new org.joml.Matrix4f();
     Motion motion() { return motion; }
 
-    protected BioModel(ModelPart root) { this.root = root; }
+    /** {cadence, arms, legs, body, head, limp} on top of the rig's walk cycle: a brute does not walk like a girl; and which group each bone belongs to */
+    private final float[] gait; private byte[] group;
+
+    protected BioModel(ModelPart root) {
+        String pkg = creature();
+        com.reevil.client.organic.Physique.pose(root, pkg); gait = com.reevil.client.organic.Physique.gait(pkg); this.root = root;
+    }
+    /** the package is named after the creature */
+    private String creature() { String pkg = getClass().getPackageName(); return pkg.substring(pkg.lastIndexOf('.') + 1); }
+    private void ownGait() {
+        if (group == null) {
+            group = new byte[order.size()];
+            for (int i = 0; i < group.length; i++) { String q = names.get(i).toLowerCase(); group[i] = (byte) (q.matches(".*(thigh|shin|foot|toes|coat).*") ? q.matches("right.*|.*[^a-z]r|.*(thigh|shin|foot|toes|coat)r") ? 6 : 2 : q.matches(".*(arm|fore|hand|finger).*") ? 1 : q.matches(".*(head|neck|jaw).*") ? 4 : q.matches("base|body|torso|waist|chest|hips") ? 3 : 0); }
+        }
+        for (int i = 0; i < group.length; i++) {
+            int g = group[i]; if (g == 0) continue; float k = g == 6 ? gait[2] * gait[5] : gait[g]; if (k == 1) continue;
+            ModelPart p = order.get(i); float[] r = rest.get(names.get(i)); p.xRot = r[3] + (p.xRot - r[3]) * k; p.yRot = r[4] + (p.yRot - r[4]) * (g == 4 ? 1 : k); p.zRot = r[5] + (p.zRot - r[5]) * k;
+        }
+    }
 
     /** Register a bone by logical name. path: slash separated child names from root, e.g. "body/head". */
     protected ModelPart reg(String name, String path) {
@@ -50,16 +68,17 @@ public abstract class BioModel<T extends BioMonster> extends EntityModel<T> {
 
     protected ModelPart bone(String name) { return bones.get(name); }
 
-    private static final java.util.regex.Pattern SOLE = java.util.regex.Pattern.compile("(?i).*/((foot|paw|hand|shin|toe)[^/]*|[fh]l[LR](/[^/]*)*)");
+    private static final java.util.regex.Pattern SOLE = java.util.regex.Pattern.compile("(?i).*/((left|right|[lr])?(foot|shin|toe|tars|hand|[fh][lr]?paw)[^/]*|[fh]l[LR](/[^/]*)*)"), FOUR = java.util.regex.Pattern.compile("(?i).*(licker|quickmolded|haos).*");
     private boolean grounded;
-    /** Several rigs were built with legs longer than the hip is high: raise the whole body until the lowest foot or hand of the rest pose stands on the floor (y = 24). */
+    /** Several rigs were built with legs longer than the hip is high: put the lowest foot of the rest pose on the floor (y = 24); knuckles count only for those that walk on them. */
     private void ground() {
-        grounded = true; float[] low = {0};
+        grounded = true; float[] low = {-99}; String pkg = creature(); boolean own = gait != null;
         root.visit(new PoseStack(), (pose, path, i, c) -> {
-            if (!SOLE.matcher(path).matches()) return;
-            for (int k = 0; k < 8; k++) low[0] = Math.max(low[0], new org.joml.Vector4f(((k & 1) == 0 ? c.minX : c.maxX) / 16f, ((k & 2) == 0 ? c.minY : c.maxY) / 16f, ((k & 4) == 0 ? c.minZ : c.maxZ) / 16f, 1).mul(pose.pose()).y * 16f - 24f);
+            if (!SOLE.matcher(path).matches() || path.toLowerCase().contains("hand") && !FOUR.matcher(pkg).matches()) return;
+            float[] g = com.reevil.client.organic.Physique.girth(pkg, path);
+            for (int k = 0; k < 8; k++) low[0] = Math.max(low[0], new org.joml.Vector4f(((k & 1) == 0 ? c.minX : c.maxX) * g[0] / 16f, ((k & 2) == 0 ? c.minY : c.maxY) * g[1] / 16f, ((k & 4) == 0 ? c.minZ : c.maxZ) * g[2] / 16f, 1).mul(pose.pose()).y * 16f - 24f);
         });
-        if (low[0] < 0.5f) return;
+        if (low[0] < -90 || low[0] < 0.5f && !(own && low[0] < -0.5f)) return;
         for (int i = 0; i < names.size(); i++) if (paths.get(i).indexOf('/') < 0) rest.get(names.get(i))[1] -= low[0];
     }
 
@@ -100,7 +119,9 @@ public abstract class BioModel<T extends BioMonster> extends EntityModel<T> {
         if (motionBones == null) motionBones = new Motion.Bones(names, paths, order);
         motion = Motion.of(e, motionBones); motion.begin(e, age);
         resetPose();
+        if (gait != null) limbSwing *= gait[0];
         baseAnim(e, limbSwing, limbSwingAmount, age, headYaw, headPitch);
+        if (gait != null) ownGait();
         int id = e.getMoveId();
         if (id > 0) {
             float partial = age - e.tickCount;

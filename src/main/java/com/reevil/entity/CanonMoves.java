@@ -86,7 +86,7 @@ public final class CanonMoves {
     }
     public static void hit(BioMonster s, AttackMove m, int i, LivingEntity target) {
         Def d = find(s, m); if (d == null) return;
-        if (!d.noDefault && target != null && s.distanceTo(target) <= m.maxRange + 0.8 + target.getBbWidth() * 0.5) s.strike(target, m.damage, m.knockback);
+        if (!d.noDefault && target != null && s.gap(target) <= m.maxRange + 0.8 + target.getBbWidth() * 0.5) s.strike(target, m.damage, m.knockback);
         List<Fx> l = d.hits.get(i);
         if (l != null) for (Fx f : l) f.run(s, target);
     }
@@ -230,13 +230,13 @@ public final class CanonMoves {
 
     // ------------------------------------------------------------------ effects
     public static Fx lunge(double h, double v) { return (s, t) -> s.lunge(h, v); }
-    public static Fx strike(float dmg, double kb, double reach) { return (s, t) -> { if (t != null && s.distanceTo(t) <= reach + t.getBbWidth() * 0.5) s.strike(t, dmg, kb); }; }
+    public static Fx strike(float dmg, double kb, double reach) { return (s, t) -> { if (t != null && s.gap(t) <= reach + t.getBbWidth() * 0.5) s.strike(t, dmg, kb); }; }
     /** finishing blow: the originals' one-hit kills, but only on prey that is already badly hurt */
-    public static Fx execute(float hpFrac, double reach) { return (s, t) -> { if (t != null && s.distanceTo(t) <= reach && t.getHealth() <= t.getMaxHealth() * hpFrac) s.strike(t, t.getMaxHealth() * 2f, 0); }; }
-    public static Fx launch(double vy) { return (s, t) -> { if (t != null && s.distanceTo(t) < 6) { t.push(0, vy, 0); t.hurtMarked = true; } }; }
-    public static Fx effect(MobEffect e, int ticks, int amp) { return (s, t) -> { if (t != null && s.distanceTo(t) < 7) t.addEffect(new MobEffectInstance(e, ticks, amp), s); }; }
+    public static Fx execute(float hpFrac, double reach) { return (s, t) -> { if (t != null && s.gap(t) <= reach && t.getHealth() <= t.getMaxHealth() * hpFrac) s.strike(t, t.getMaxHealth() * 2f, 0); }; }
+    public static Fx launch(double vy) { return (s, t) -> { if (t != null && s.gap(t) < 6) { t.push(0, vy, 0); t.hurtMarked = true; } }; }
+    public static Fx effect(MobEffect e, int ticks, int amp) { return (s, t) -> { if (t != null && s.gap(t) < 7) t.addEffect(new MobEffectInstance(e, ticks, amp), s); }; }
     public static Fx selfEffect(MobEffect e, int ticks, int amp) { return (s, t) -> s.addEffect(new MobEffectInstance(e, ticks, amp)); }
-    public static Fx fire(int sec) { return (s, t) -> { if (t != null && s.distanceTo(t) < 7) t.setSecondsOnFire(sec); }; }
+    public static Fx fire(int sec) { return (s, t) -> { if (t != null && s.gap(t) < 7) t.setSecondsOnFire(sec); }; }
     public static Fx heal(float amount) { return (s, t) -> s.heal(amount); }
     public static Fx mutate(int n) { return (s, t) -> s.setMut(n); }
     public static Fx pull(double strength) {
@@ -266,7 +266,7 @@ public final class CanonMoves {
     public static Fx aoe(double r, float dmg, double kb) {
         return (s, t) -> {
             for (LivingEntity e : s.level().getEntitiesOfClass(LivingEntity.class, s.getBoundingBox().inflate(r), x -> x != s && x.isAlive() && Factions.hostile(s, x))) {
-                if (s.distanceTo(e) > r + e.getBbWidth() * 0.5) continue;
+                if (s.gap(e) > r + e.getBbWidth() * 0.5) continue;
                 if (e.hurt(s.damageSources().mobAttack(s), dmg)) {
                     Vec3 d = e.position().subtract(s.position()).multiply(1, 0, 1).normalize().scale(kb);
                     e.push(d.x, 0.35, d.z); e.hurtMarked = true;
@@ -280,7 +280,7 @@ public final class CanonMoves {
             Vec3 look = Vec3.directionFromRotation(0, s.getYRot());
             for (LivingEntity e : s.level().getEntitiesOfClass(LivingEntity.class, s.getBoundingBox().inflate(range), x -> x != s && x.isAlive() && Factions.hostile(s, x))) {
                 Vec3 d = e.position().subtract(s.position()).multiply(1, 0, 1);
-                if (d.length() > range || d.length() < 1.0e-3 || d.normalize().dot(look) < 0.34) continue;
+                if (s.gap(e) > range || d.length() < 1.0e-3 || d.normalize().dot(look) < 0.34) continue;
                 if (e.hurt(s.damageSources().mobAttack(s), dmg) && fireSec > 0) e.setSecondsOnFire(fireSec);
             }
             if (s.level() instanceof ServerLevel sl && fireSec > 0)

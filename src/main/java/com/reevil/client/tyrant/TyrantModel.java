@@ -182,10 +182,9 @@ public class TyrantModel extends BioModel<TyrantEntity> {
         coatL.zRot += s * 0.05f * amt;
         coatR.zRot += s * 0.05f * amt;
 
-        coatL.visible = coatR.visible = form == TyrantEntity.FORM_TYRANT;
-        heart.visible = form >= TyrantEntity.FORM_SUPER;
-        if (form >= TyrantEntity.FORM_SUPER) {
-            float beat = (float) Math.pow(Math.max(0f, Mth.sin(age * (form == 2 ? 0.9f : 0.6f))), 6);
+        coatL.visible = coatR.visible = false;   // the RE1 Tyrant wears nothing
+        {
+            float beat = (float) Math.pow(Math.max(0f, Mth.sin(age * (form == 2 ? 0.9f : form == 1 ? 0.6f : 0.3f))), 6);
             float hs = 1f + 0.3f * beat;
             heart.xScale = hs; heart.yScale = hs; heart.zScale = hs;
             chest.zScale *= 1f + 0.015f * beat;

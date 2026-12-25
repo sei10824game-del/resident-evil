@@ -195,7 +195,7 @@ public class MrXEntity extends BioMonster {
         switch (m.id) {
             case CHOKE -> {
                 if (hitIndex == 0) {
-                    if (target != null && distanceTo(target) <= 3.0) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.5f, 0.5f); }
+                    if (target != null && gap(target) <= 3.0) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.5f, 0.5f); }
                 } else if (held != null && held.isAlive()) {
                     if (hitIndex < 3) { strike(held, 3f, 0); playSound(SoundEvents.PLAYER_HURT, 1f, 0.6f); }
                     else { // slam-throw

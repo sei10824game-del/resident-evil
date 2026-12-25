@@ -129,9 +129,9 @@ public class GiantMothEntity extends BioMonster {
                 }
                 playSound(SoundEvents.ELYTRA_FLYING, 1.5f, 0.5f);
             }
-            case RAM -> { if (target != null && distanceTo(target) <= 2.6) { strike(target, m.damage, m.knockback); playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.2f, 0.7f); } }
+            case RAM -> { if (target != null && gap(target) <= 2.6) { strike(target, m.damage, m.knockback); playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.2f, 0.7f); } }
             default -> {
-                if (target != null && distanceTo(target) <= m.maxRange + 0.8 && strike(target, m.damage, m.knockback)) {
+                if (target != null && gap(target) <= m.maxRange + 0.8 && strike(target, m.damage, m.knockback)) {
                     target.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
                     playSound(SoundEvents.BEE_STING, 1.2f, 0.6f);
                 }

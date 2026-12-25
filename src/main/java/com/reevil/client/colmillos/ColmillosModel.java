@@ -15,26 +15,35 @@ import net.minecraft.resources.ResourceLocation;
 public class ColmillosModel extends CerberusModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "colmillos"), "main");
     public ColmillosModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 64, 80); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = CerberusModel.mesh();
         PartDefinition root = mesh.getRoot();
-        root.getChild("body").getChild("chest").addOrReplaceChild("spines", CubeListBuilder.create()
-            .texOffs(0, 64).addBox(-1, -6, -9, 2, 3, 2)
-            .texOffs(8, 64).addBox(-1, -6, -6, 2, 4, 2)
-            .texOffs(16, 64).addBox(-1, -6, -3, 2, 3, 2),
-            PartPose.ZERO);
-        root.getChild("body").getChild("hips").addOrReplaceChild("spines2", CubeListBuilder.create()
-            .texOffs(24, 64).addBox(-1, -5, 0, 2, 3, 2)
-            .texOffs(32, 64).addBox(-1, -5, 3, 2, 3, 2),
-            PartPose.ZERO);
-        root.getChild("body").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("horns", CubeListBuilder.create()
-            .texOffs(40, 64).addBox(-2.5f, -5, -3, 1, 3, 1)
-            .texOffs(44, 64).addBox(1.5f, -5, -3, 1, 3, 1),
-            PartPose.ZERO);
-        root.getChild("body").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("tent", CubeListBuilder.create()
-            .texOffs(48, 64).addBox(-2, 1, -9, 1, 1, 6)
-            .texOffs(0, 71).addBox(1, 1, -9, 1, 1, 6),
-            PartPose.ZERO);
-        return LayerDefinition.create(mesh, 64, 80);
+        root.getChild("body").getChild("chest").addOrReplaceChild("backT0", CubeListBuilder.create()
+            .texOffs(0, 64).addBox(-0.55f, 0, -0.55f, 1.1f, 9, 1.1f),
+            PartPose.offsetAndRotation(-1.6f, -3f, -7.0f, 2.5f, 0f, -0.35f));
+        root.getChild("body").getChild("chest").addOrReplaceChild("backT1", CubeListBuilder.create()
+            .texOffs(8, 64).addBox(-0.55f, 0, -0.55f, 1.1f, 9, 1.1f),
+            PartPose.offsetAndRotation(1.6f, -3f, -5.5f, 2.25f, 0f, 0.35f));
+        root.getChild("body").getChild("chest").addOrReplaceChild("backT2", CubeListBuilder.create()
+            .texOffs(16, 64).addBox(-0.55f, 0, -0.55f, 1.1f, 9, 1.1f),
+            PartPose.offsetAndRotation(-0.96f, -3f, -4.0f, 2.0f, 0f, -0.21f));
+        root.getChild("body").getChild("chest").addOrReplaceChild("backT3", CubeListBuilder.create()
+            .texOffs(24, 64).addBox(-0.55f, 0, -0.55f, 1.1f, 9, 1.1f),
+            PartPose.offsetAndRotation(1.2800000000000002f, -3f, -2.5f, 1.75f, 0f, 0.27999999999999997f));
+        root.getChild("body").getChild("chest").getChild("backT0").addOrReplaceChild("tipT0", CubeListBuilder.create()
+            .texOffs(32, 64).addBox(-0.4f, 0, -0.4f, 0.8f, 9, 0.8f),
+            PartPose.offsetAndRotation(0f, 8.6f, 0f, -0.9f, 0f, 0f));
+        root.getChild("body").getChild("chest").getChild("backT1").addOrReplaceChild("tipT1", CubeListBuilder.create()
+            .texOffs(36, 64).addBox(-0.4f, 0, -0.4f, 0.8f, 9, 0.8f),
+            PartPose.offsetAndRotation(0f, 8.6f, 0f, -0.9f, 0f, 0f));
+        root.getChild("body").getChild("chest").getChild("backT2").addOrReplaceChild("tipT2", CubeListBuilder.create()
+            .texOffs(40, 64).addBox(-0.4f, 0, -0.4f, 0.8f, 9, 0.8f),
+            PartPose.offsetAndRotation(0f, 8.6f, 0f, -0.9f, 0f, 0f));
+        root.getChild("body").getChild("chest").getChild("backT3").addOrReplaceChild("tipT3", CubeListBuilder.create()
+            .texOffs(44, 64).addBox(-0.4f, 0, -0.4f, 0.8f, 9, 0.8f),
+            PartPose.offsetAndRotation(0f, 8.6f, 0f, -0.9f, 0f, 0f));
+        return mesh;
     }
 }

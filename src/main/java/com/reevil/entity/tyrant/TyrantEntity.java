@@ -47,7 +47,7 @@ public class TyrantEntity extends BioMonster {
     public static final int AWAKEN = 10, MUTATE = 11, ENRAGE = 12;
     public static final int FORM_TYRANT = 0, FORM_SUPER = 1, FORM_ENRAGED = 2;
 
-    private static final EntityDataAccessor<Boolean> DATA_DORMANT = SynchedEntityData.defineId(TyrantEntity.class, EntityDataSerializers.BOOLEAN);
+    public static final EntityDataAccessor<Boolean> DATA_DORMANT = SynchedEntityData.defineId(TyrantEntity.class, EntityDataSerializers.BOOLEAN);
 
     /** per form: animations play faster (durations and hit ticks scale together so impact keys stay synced), damage rises. */
     private static final List<List<AttackMove>> MOVES = List.of(moveSet(1f, 1f), moveSet(0.85f, 1.15f), moveSet(0.72f, 1.3f));

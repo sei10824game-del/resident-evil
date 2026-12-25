@@ -76,9 +76,10 @@ public final class DevShots {
             if (com.reevil.client.organic.CreatureLook.busy()) return;
             int mv = Integer.parseInt(j[3]);
             server.execute(() -> { if (mv > 0 && cur instanceof BioMonster b) for (AttackMove m : b.allMoves()) if (m.id == mv) { b.startMove(m); break; } });
-            // optional 7th column: "hurt" / "die" = struck from the front, photographed <clipPercent> ticks later; "crowd" = that many creatures with a villager among them, 100 ticks later; "burst" = a picture every 2nd tick for <clipPercent> ticks
+            // optional 7th column: "hurt" / "die" = struck from the front, photographed <clipPercent> ticks later; "crowd" = that many creatures with a villager among them, 100 ticks later; "raid" = it walks from the left through a village house at a pig on the right; "burst" = a picture every 2nd tick for <clipPercent> ticks
             String act = j.length > 6 ? j[6] : "";
             if (act.equals("hurt") || act.equals("die")) server.execute(() -> { ServerPlayer p = server.getPlayerList().getPlayers().get(0); cur.hurt(p.damageSources().playerAttack(p), act.equals("die") ? 1e6f : 1f); });
+            if (act.equals("raid")) server.execute(() -> raid((BioMonster) cur));
             frame = 0; left = act.isEmpty() ? 0 : Integer.parseInt(j[4]); phase = 2; wait = act.isEmpty() ? 3 : act.equals("burst") ? 1 : act.equals("crowd") ? 100 : left;
             if (act.equals("crowd")) server.execute(() -> { var v = net.minecraft.world.entity.EntityType.VILLAGER.create(cur.level()); v.moveTo(cur.getX(), cur.getY(), cur.getZ() + 2); v.setInvulnerable(true); cur.level().addFreshEntity(v); for (BioMonster b : cur.level().getEntitiesOfClass(BioMonster.class, cur.getBoundingBox().inflate(40))) b.setTarget(v); });
         } else if (phase == 2) {   // let the move run to the requested point, then capture
@@ -92,8 +93,21 @@ public final class DevShots {
             Screenshot.grab(dir, name, mc.getMainRenderTarget(), c -> {});
             wait = burst ? 1 : 6;
         } else {                   // clean up
-            server.execute(() -> { if (cur != null) cur.discard(); });
+            server.execute(() -> { if (cur != null) cur.discard();
+                if (site != null) for (var pig : cur.level().getEntitiesOfClass(net.minecraft.world.entity.animal.Animal.class, new net.minecraft.world.phys.AABB(site).inflate(60))) pig.discard();
+                if (site != null) for (var q : net.minecraft.core.BlockPos.betweenClosed(site.offset(-4, 0, -4), site.offset(4, 6, 4))) cur.level().removeBlock(q, false); site = null; });
             phase = 0; idx++; wait = 6;
         }
+    }
+    private static net.minecraft.core.BlockPos site;
+    private static void raid(BioMonster b) {
+        var lv = (net.minecraft.server.level.ServerLevel) b.level(); var o = b.blockPosition(); site = o;
+        lv.players().get(0).teleportTo(lv, o.getX() + 15, o.getY() + 9, o.getZ() - 11, 54f, 24f); lv.setDayTime(3000);
+        for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) for (int y = 0; y <= 6; y++) {
+            boolean wall = Math.abs(x) == 4 || Math.abs(z) == 4;
+            lv.setBlockAndUpdate(o.offset(x, y, z), (y >= 5 ? net.minecraft.world.level.block.Blocks.SPRUCE_PLANKS : !wall ? net.minecraft.world.level.block.Blocks.AIR : y == 2 && (x + z) % 3 == 0 ? net.minecraft.world.level.block.Blocks.GLASS : y == 0 ? net.minecraft.world.level.block.Blocks.COBBLESTONE : net.minecraft.world.level.block.Blocks.OAK_PLANKS).defaultBlockState());
+        }
+        var pig = net.minecraft.world.entity.EntityType.PIG.create(lv); pig.moveTo(o.getX() + 16, o.getY(), o.getZ()); pig.setNoAi(true); pig.setInvulnerable(true); lv.addFreshEntity(pig);
+        b.moveTo(o.getX() - 11, o.getY(), o.getZ() + 0.5, -90f, 0f); b.removeTag("reevil_iso"); b.setNoAi(false); b.setTarget(pig);
     }
 }

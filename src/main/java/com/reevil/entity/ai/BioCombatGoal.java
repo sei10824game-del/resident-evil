@@ -49,6 +49,7 @@ public class BioCombatGoal extends Goal {
     }
 
     private void walk(LivingEntity t, double dist) {
+        if (mob.bulldozes()) { mob.getNavigation().stop(); if (dist > 1) mob.getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), speed); return; }
         still = dist > 2.5 && mob.position().distanceToSqr(before) < 0.0009 ? still + 1 : 0; before = mob.position();
         if (still > 60) {   // no way through: go round, then try again
             still = 0; Vec3 p = DefaultRandomPos.getPosTowards(mob, 10, 5, t.position(), Math.PI);

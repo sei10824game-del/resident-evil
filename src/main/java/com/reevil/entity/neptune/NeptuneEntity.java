@@ -241,7 +241,7 @@ public class NeptuneEntity extends BioMonster {
         if (target == null) return;
         if (m == M_BITE || m == M_BREACH) {
             playSound(SoundEvents.EVOKER_FANGS_ATTACK, 1.5f, 0.5f);
-            if (distanceTo(target) <= 3.2 + target.getBbWidth() * 0.5 && strike(target, m.damage, 0)) {
+            if (gap(target) <= 3.2 + target.getBbWidth() * 0.5 && strike(target, m.damage, 0)) {
                 target.stopRiding(); // snatched out of the boat / off the ledge
                 latched = target;
             }

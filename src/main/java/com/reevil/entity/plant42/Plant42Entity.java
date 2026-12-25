@@ -177,7 +177,7 @@ public class Plant42Entity extends BioMonster {
         switch (m.id) {
             case GRAB -> {
                 if (hitIndex == 0) {
-                    if (target != null && distanceTo(target) <= m.maxRange + 1.5) {
+                    if (target != null && gap(target) <= m.maxRange + 1.5) {
                         grabbed = target;
                         strike(target, m.damage, 0);
                         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 3));

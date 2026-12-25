@@ -68,11 +68,31 @@ public abstract class BioMonster extends Monster {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (DATA_MUT.equals(key)) refreshDimensions();
+        if (DATA_MUT.equals(key) || DATA_FORM.equals(key)) refreshDimensions();
     }
     /** a body that has just grown must not suffocate in the ceiling of the room it transformed in */
     @Override
-    public boolean isInWall() { return (sizeMutated == null || getMut() != 1) && super.isInWall(); }
+    public boolean isInWall() { return !demolishes() && super.isInWall(); }
+
+    /** giants do not fit through doors: whatever built or grown thing they touch is crushed */
+    public boolean demolishes() { return getBbWidth() >= 1.9f && getBbHeight() >= 3f; }
+    /** walks straight at its prey, through the walls if need be (swimmers and flyers steer by themselves) */
+    public boolean bulldozes() { return demolishes() && getMoveControl().getClass() == net.minecraft.world.entity.ai.control.MoveControl.class && getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) > 0.01; }
+    private void demolish() {
+        if (!com.reevil.ReConfig.DEMOLITION.get() || getTags().contains("reevil_gentle") || !net.minecraftforge.event.ForgeEventFactory.getMobGriefingEvent(level(), this)) return;
+        net.minecraft.world.phys.AABB b = getBoundingBox(); int noise = 0; double m = 0.3 + 0.25 * getBbWidth();   // m: arms, wings and tails reach beyond the box; the lowest course is stepped over (getStepHeight), which needs one free course above the head, so hills are climbed and not tunnelled
+        for (net.minecraft.core.BlockPos p : net.minecraft.core.BlockPos.betweenClosed(net.minecraft.core.BlockPos.containing(b.minX - m, b.minY + 1.1, b.minZ - m), net.minecraft.core.BlockPos.containing(b.maxX + m, b.maxY + 1.3, b.maxZ + m))) {
+            net.minecraft.world.level.block.state.BlockState st = level().getBlockState(p); float hard = st.getDestroySpeed(level(), p);
+            if (st.isAir() || hard < 0 || hard >= 50 || st.getBlock() instanceof net.minecraft.world.level.block.LiquidBlock || !st.canEntityDestroy(level(), p, this)) continue;
+            // ponytail: rubble sound and dust for a few blocks per bite only, a whole wall at once would drown everything else
+            if (noise++ < 6) level().levelEvent(2001, p, net.minecraft.world.level.block.Block.getId(st));
+            level().removeBlock(p, false);
+        }
+    }
+    /** distance to the skin instead of the centre: the reach of an attack starts at the body, however wide it is */
+    public float gap(net.minecraft.world.entity.Entity e) { return distanceTo(e) - Math.max(0f, getBbWidth() * 0.5f - 0.5f); }
+    @Override
+    public float getStepHeight() { return demolishes() ? Math.max(1.6f, super.getStepHeight()) : super.getStepHeight(); }
 
     /** All moves of this creature in current form. */
     public abstract List<AttackMove> moves();
@@ -200,6 +220,7 @@ public abstract class BioMonster extends Monster {
         leaping = isMoving() || leaping && !onGround();
         if (leaping) fallDistance = 0f;   // nobody breaks a leg on the own leap
         CanonMoves.passives(this);
+        if (tickCount % 4 == 0 && isAlive() && demolishes()) demolish();
         if (tickCount % 8 == 0 && !isMoving() && com.reevil.ReConfig.RETARGET.get()) retarget();
         if (isAlive() && !isMoving() && random.nextInt(getTarget() != null ? 180 : 320) == 0) playVoice("ambient", getTarget() != null ? 1.0f : 0.7f);
         if (moveCooldown > 0 && current == null) moveCooldown--;
@@ -232,14 +253,15 @@ public abstract class BioMonster extends Monster {
         setYRot(yaw); yBodyRot = yaw; yHeadRot = yaw;
     }
 
-    private float[] sizeEntry, sizeMutated; private boolean sizeLooked;
+    private float[] sizeEntry; private java.util.Map<String, float[]> sizeStages; private boolean sizeLooked;
     /** canonical size entry (CreatureSizes) of the current body, or null */
     public float[] canonSize() {
         if (!sizeLooked) {
             sizeLooked = true; String id = BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
-            sizeEntry = CreatureSizes.of(id); sizeMutated = CreatureSizes.mutated(id);
+            sizeEntry = CreatureSizes.of(id); sizeStages = CreatureSizes.stages(id);
         }
-        return sizeMutated != null && getMut() == 1 ? sizeMutated : sizeEntry;
+        float[] stage = sizeStages.isEmpty() ? null : sizeStages.getOrDefault("f" + getForm(), sizeStages.get("m" + getMut()));
+        return stage != null ? stage : sizeEntry;
     }
     @Override
     public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
@@ -280,7 +302,7 @@ public abstract class BioMonster extends Monster {
     protected void onMoveHit(AttackMove m, int hitIndex, LivingEntity target) {
         if (target == null) return;
         double reach = m.maxRange + 0.8;
-        if (distanceTo(target) <= reach + target.getBbWidth() * 0.5) strike(target, m.damage, m.knockback);
+        if (gap(target) <= reach + target.getBbWidth() * 0.5) strike(target, m.damage, m.knockback);
     }
 
     protected boolean strike(LivingEntity target, float dmg, double kb) {

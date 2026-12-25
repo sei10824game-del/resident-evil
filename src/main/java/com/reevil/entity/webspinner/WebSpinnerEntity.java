@@ -164,7 +164,7 @@ public class WebSpinnerEntity extends BioMonster {
     protected void onMoveHit(AttackMove m, int i, LivingEntity target) {
         if (target == null) return;
         if (m == M_LEAP) {
-            if (distanceTo(target) <= 1.2 + (getBbWidth() + target.getBbWidth()) * 0.5 && strike(target, m.damage, m.knockback)) {
+            if (gap(target) <= 1.2 + (getBbWidth() + target.getBbWidth()) * 0.5 && strike(target, m.damage, m.knockback)) {
                 target.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0), this);
             }
         } else if (m == M_STRAND) {

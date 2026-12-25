@@ -394,9 +394,9 @@ public final class SkinMesh {
         /** four curled fingers and a thumb below the palm; hand == 2: a separate finger plate that already bends on its own bone */
         void fingers(Rig.Box b) {
             ox = oy = oz = 0; boolean plate = b.hand == 2; int in = plate ? 0 : b.hand, w = plate ? 0 : 2;   // w = axis the fingers are spread along
-            float hw = b.size(w) / 2, len = b.size(1), y0 = plate ? b.lo[1] - 0.25f : b.c[1] + b.h[1] * 0.72f;
+            float hw = b.size(w) / 2, len = b.size(1), y0 = plate ? b.lo[1] - b.size(1) * 0.5f : b.c[1] + b.h[1] * 0.72f;
             for (int i = 0; i < 5; i++) {
-                boolean thumb = i == 4; float r = hw * (thumb ? 0.225f : 0.205f), l = plate ? len * (thumb ? 0.75f : 1.25f - 0.12f * Math.abs(i - 1.4f)) : len * (thumb ? 0.44f : new float[]{0.60f, 0.70f, 0.67f, 0.52f}[i]);
+                boolean thumb = i == 4; float r = hw * (thumb ? 0.225f : 0.205f), l = plate ? len * (thumb ? 1.15f : 1.7f - 0.12f * Math.abs(i - 1.4f)) : len * (thumb ? 0.44f : new float[]{0.60f, 0.70f, 0.67f, 0.52f}[i]);
                 float across = thumb ? -0.86f : -0.69f + 0.46f * i, bend = thumb ? 0.35f : 0.10f + 0.05f * i, lean = thumb ? -0.75f : (i - 1.5f) * 0.05f; int out = bind(b) > 0 ? 1 : -1;
                 float x = plate ? b.c[0] + hw * across * -out : b.c[0] + (thumb ? in * b.size(0) * 0.15f : 0), y = thumb && !plate ? b.lo[1] + len * 0.24f : y0, z = plate ? b.c[2] : b.c[2] + hw * across; if (plate) { bend *= 0.3f; lean *= -out; }
                 int n = 5; int[][] id = new int[5][n]; float[][][] p = new float[5][n][];

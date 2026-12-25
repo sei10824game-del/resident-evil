@@ -77,7 +77,7 @@ public class LarvaEntity extends BioMonster {
             playSound(SoundEvents.SLIME_SQUISH, 1.2f, 0.6f);
             return;
         }
-        if (target != null && distanceTo(target) <= m.maxRange + 1.0 && strike(target, m.damage, m.knockback)) playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.0f, 1.2f);
+        if (target != null && gap(target) <= m.maxRange + 1.0 && strike(target, m.damage, m.knockback)) playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.0f, 1.2f);
     }
 
     @Override protected SoundEvent getAmbientSound() { return SoundEvents.SILVERFISH_AMBIENT; }

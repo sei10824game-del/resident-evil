@@ -201,7 +201,7 @@ public class GiantSpiderEntity extends BioMonster {
     }
 
     private boolean inReach(LivingEntity t, double r) {
-        return distanceTo(t) <= r + (getBbWidth() + t.getBbWidth()) * 0.5;
+        return gap(t) <= r + (getBbWidth() + t.getBbWidth()) * 0.5;
     }
 
     private void landingStrike(AttackMove m) {

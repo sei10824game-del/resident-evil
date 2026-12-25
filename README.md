@@ -32,6 +32,8 @@ Spawn eggs for all (creative tab: Spawn Eggs). New creatures: `tools/addentity.p
 - Client config `config/reevil-client.toml`: `organicBodies`, `creatureShader`, `detailDistance`, `blood`, `attackTrails`, `cameraShake`. Crowds lower their detail by themselves (`CreatureLook.frame`). With an Oculus/Iris shader pack active the HD textures stay, the own shader steps aside.
 
 ## Structures & factions
+
+- Transformed and giant bosses have their size from the games and break the buildings they touch (config `giantsBreakBlocks`, default on; also needs the gamerule `mobGriefing`).
 - `tools/gen_structures.py` generates 8 natural structures (Spencer Mansion/forest, Raccoon City/plains, Salazar Castle/mountains, Ganado village/taiga, Majini village/desert-savanna-badlands, Baker house/swamp, Dimitrescu Castle/snow, Edonia ruins/jungle) with spawners + structure spawn overrides for that game's creatures. Test: `/place structure reevil:<name> x y z`, `/locate structure reevil:<name>`.
 - Factions (`entity/Factions.java`): same origin = allies, different origin = enemies, all non-mod mobs hostile both ways (`FactionEvents`). Edit `ALLIES` for confirmed alliances.
 - `tools/variantgen.py`: gives reskinned creatures their own silhouette (adds/replaces cubes on the parent rig so clips keep working, paints the new cubes into an extended texture). Edit a spec there and run `python3 tools/variantgen.py <id>`.
@@ -41,6 +43,7 @@ Spawn eggs for all (creative tab: Spawn Eggs). New creatures: `tools/addentity.p
 - Canon extras: `tools/canon_moves.py` generates `entity/CanonData.java` (extra moves ids 40+, mutations, regeneration via `CanonMoves`), `client/canon/CanonClips.java` and `CanonVisuals.java` (mutation parts shown by `BioMonster.getMut()`). `BioMonster.allMoves()` = moves() + canon extras.
 - Canon audit (wiki-verified, see `tools/CANON_NOTES.md`): `tools/rework_entities.py` (re-parent/re-dimension), `tools/variants_canon.py` (models), `tools/canon_moves.py` (moves/mutations). Run order: `rework_entities.py` -> `variants_canon.py` -> `canon_moves.py`. J'avo mutations are a bit-packed slot system in `BioMonster.getMut()`.
 - Character bodies: `tools/variants_char.py` (Krauser, Saddler, Mendez, El Gigante, Ogroman, Executioner, Wesker, Jill, Simmons, Dimitrescu). Full regenerate order: `variantgen.py`, `variants_canon.py`, `variants_char.py`, `variants_remake.py`, `canon_moves.py`.
+- Every creature's own stance, proportions, muscles and gait: `tools/physique.py` (-> `assets/reevil/physique.txt`); own bodies of later forms: `stage()` in `tools/variants_shape.py` (runs last, before `canon_moves.py`). After changing a body measure and rescale it: see the head of `tools/sizes.py`.
 - `BioMonster.retarget()`: creatures switch to whoever is hitting them / a closer enemy instead of chasing a far target.
 - Canonical sizes: `tools/sizes.py` -> `entity/CreatureSizes.java` (hitbox + extra render scale; heights from the wiki where given, e.g. Dimitrescu 2.9 m, Ogroman 30+ ft, El Gigante ~4x human).
 - Config `config/reevil-common.toml`: `factionHostility`, `smartRetarget`, `drops`, `damageScale`. Creatures drop vanilla loot by toughness (`CanonEvents`). Game tests tag mobs `reevil_iso` so neighbouring test cells do not fight.

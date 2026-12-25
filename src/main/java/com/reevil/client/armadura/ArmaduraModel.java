@@ -15,52 +15,89 @@ import net.minecraft.resources.ResourceLocation;
 public class ArmaduraModel extends ZombieModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "armadura"), "main");
     public ArmaduraModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 104); }
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 128); }
     /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
     public static MeshDefinition ownMesh() {
         MeshDefinition mesh = ZombieModel.mesh();
         PartDefinition root = mesh.getRoot();
-        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("helm", CubeListBuilder.create()
-            .texOffs(0, 64).addBox(-4.5f, -7, -4.5f, 9, 7, 9)
-            .texOffs(36, 64).addBox(-1, -9, -4, 2, 3, 8)
-            .texOffs(56, 64).addBox(-3, -4, -4.6f, 6, 1, 1),
-            PartPose.ZERO);
-        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("plate", CubeListBuilder.create()
-            .texOffs(70, 64).addBox(-5, -6, -3, 10, 6, 1)
-            .texOffs(92, 64).addBox(-5, -6, 2, 10, 6, 1)
-            .texOffs(0, 80).addBox(-7.5f, -7, -3, 3, 3, 6)
-            .texOffs(18, 80).addBox(4.5f, -7, -3, 3, 3, 6),
-            PartPose.ZERO);
-        root.getChild("body").getChild("waist").addOrReplaceChild("skirt", CubeListBuilder.create()
-            .texOffs(36, 80).addBox(-4.5f, 0, -2.5f, 9, 3, 5),
-            PartPose.ZERO);
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").addOrReplaceChild("plagaA", CubeListBuilder.create()
-            .texOffs(64, 80).addBox(-2.4f, -5, -2.4f, 4.8f, 6, 4.8f),
+            .texOffs(0, 64).addBox(-2.4f, -5, -2.4f, 4.8f, 6, 4.8f),
             PartPose.offset(0, -1, 0));
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").addOrReplaceChild("whip0", CubeListBuilder.create()
-            .texOffs(84, 80).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
+            .texOffs(20, 64).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
             PartPose.offsetAndRotation(-1.4f, -4f, 0f, 2.7f, -0.9f, 0f));
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").addOrReplaceChild("whip1", CubeListBuilder.create()
-            .texOffs(92, 80).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
+            .texOffs(28, 64).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
             PartPose.offsetAndRotation(1.4f, -4f, 0f, 2.7f, 0.9f, 0f));
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").addOrReplaceChild("whip2", CubeListBuilder.create()
-            .texOffs(100, 80).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
+            .texOffs(36, 64).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
             PartPose.offsetAndRotation(-1.4f, -4f, 0f, 2.2f, -0.9f, 0f));
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").addOrReplaceChild("whip3", CubeListBuilder.create()
-            .texOffs(108, 80).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
+            .texOffs(44, 64).addBox(-0.8f, 0, -0.8f, 1.6f, 9, 1.6f),
             PartPose.offsetAndRotation(1.4f, -4f, 0f, 2.2f, 0.9f, 0f));
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").getChild("whip0").addOrReplaceChild("blade0", CubeListBuilder.create()
-            .texOffs(116, 80).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
+            .texOffs(52, 64).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
             PartPose.offsetAndRotation(0f, 8.4f, 0f, -1.4f, 0f, 0f));
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").getChild("whip1").addOrReplaceChild("blade1", CubeListBuilder.create()
-            .texOffs(122, 80).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
+            .texOffs(58, 64).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
             PartPose.offsetAndRotation(0f, 8.4f, 0f, -1.4f, 0f, 0f));
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").getChild("whip2").addOrReplaceChild("blade2", CubeListBuilder.create()
-            .texOffs(0, 91).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
+            .texOffs(64, 64).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
             PartPose.offsetAndRotation(0f, 8.4f, 0f, -1.4f, 0f, 0f));
         root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("plagaA").getChild("whip3").addOrReplaceChild("blade3", CubeListBuilder.create()
-            .texOffs(6, 91).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
+            .texOffs(70, 64).addBox(-0.5f, 0, -0.8f, 1, 7, 1.6f),
             PartPose.offsetAndRotation(0f, 8.4f, 0f, -1.4f, 0f, 0f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("neck").getChild("head").addOrReplaceChild("helm", CubeListBuilder.create()
+            .texOffs(76, 64).addBox(-3.9f, -7.4f, -4.2f, 7.8f, 7.8f, 8.4f)
+            .texOffs(110, 64).addBox(-0.45f, -8.9f, -3.8f, 0.9f, 2.6f, 8)
+            .texOffs(0, 81).addBox(-3.3f, -4.5f, -4.55f, 6.6f, 0.7f, 0.6f)
+            .texOffs(16, 81).addBox(-2.9f, -3.2f, -5.3f, 5.8f, 3, 1.7f),
+            PartPose.ZERO);
+        root.getChild("body").getChild("waist").getChild("chest").addOrReplaceChild("cuirass", CubeListBuilder.create()
+            .texOffs(32, 81).addBox(-5.1f, -6.3f, -3.3f, 10.2f, 7, 6.6f)
+            .texOffs(68, 81).addBox(-0.4f, -5.6f, -3.9f, 0.8f, 5.8f, 0.9f)
+            .texOffs(72, 81).addBox(-3.6f, -7.3f, -3, 7.2f, 1.9f, 6),
+            PartPose.ZERO);
+        root.getChild("body").getChild("waist").addOrReplaceChild("cuirassW", CubeListBuilder.create()
+            .texOffs(0, 95).addBox(-4.3f, -6, -2.7f, 8.6f, 5.8f, 5.4f)
+            .texOffs(30, 95).addBox(-4.5f, -0.7f, -2.9f, 9, 1.1f, 5.8f),
+            PartPose.ZERO);
+        root.getChild("body").getChild("waist").addOrReplaceChild("tassetL", CubeListBuilder.create()
+            .texOffs(60, 95).addBox(-2.5f, -0.2f, -2.9f, 5, 4.4f, 5.8f),
+            PartPose.offsetAndRotation(2.3f, 0f, 0f, 0f, 0f, -0.14f));
+        root.getChild("body").getChild("waist").addOrReplaceChild("tassetR", CubeListBuilder.create()
+            .texOffs(82, 95).addBox(-2.5f, -0.2f, -2.9f, 5, 4.4f, 5.8f),
+            PartPose.offsetAndRotation(-2.3f, 0f, 0f, 0f, 0f, 0.14f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("leftArm").addOrReplaceChild("pauldronL", CubeListBuilder.create()
+            .texOffs(104, 95).addBox(-2.6f, -1.9f, -2.7f, 5.2f, 4.4f, 5.4f),
+            PartPose.offsetAndRotation(0.3f, -0.4f, 0f, 0f, 0f, -0.2f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("rightArm").addOrReplaceChild("pauldronR", CubeListBuilder.create()
+            .texOffs(0, 107).addBox(-2.6f, -1.9f, -2.7f, 5.2f, 4.4f, 5.4f),
+            PartPose.offsetAndRotation(-0.3f, -0.4f, 0f, 0f, 0f, 0.2f));
+        root.getChild("body").getChild("waist").getChild("chest").getChild("leftArm").getChild("leftForearm").addOrReplaceChild("gauntlet", CubeListBuilder.create()
+            .texOffs(24, 107).addBox(-1.95f, 1.2f, -1.95f, 3.9f, 3.6f, 3.9f)
+            .texOffs(40, 107).addBox(-2.1f, 0.2f, -2.1f, 4.2f, 0.9f, 4.2f),
+            PartPose.ZERO);
+        root.getChild("body").getChild("waist").getChild("chest").getChild("rightArm").getChild("rightForearm").addOrReplaceChild("gauntlet", CubeListBuilder.create()
+            .texOffs(60, 107).addBox(-1.95f, 1.2f, -1.95f, 3.9f, 3.6f, 3.9f)
+            .texOffs(76, 107).addBox(-2.1f, 0.2f, -2.1f, 4.2f, 0.9f, 4.2f),
+            PartPose.ZERO);
+        root.getChild("body").getChild("leftThigh").addOrReplaceChild("greaveT", CubeListBuilder.create()
+            .texOffs(96, 107).addBox(-2.35f, 0.9f, -2.4f, 4.7f, 3.9f, 4.7f),
+            PartPose.ZERO);
+        root.getChild("body").getChild("rightThigh").addOrReplaceChild("greaveT", CubeListBuilder.create()
+            .texOffs(0, 118).addBox(-2.35f, 0.9f, -2.4f, 4.7f, 3.9f, 4.7f),
+            PartPose.ZERO);
+        root.getChild("body").getChild("leftThigh").getChild("leftShin").addOrReplaceChild("greave", CubeListBuilder.create()
+            .texOffs(20, 118).addBox(-2.2f, 1.0f, -2.3f, 4.4f, 3.9f, 4.5f)
+            .texOffs(40, 118).addBox(-1.7f, -1.3f, -2.9f, 3.4f, 2.4f, 1.8f)
+            .texOffs(52, 118).addBox(-2.1f, 4.6f, -4, 4.2f, 1.5f, 6),
+            PartPose.ZERO);
+        root.getChild("body").getChild("rightThigh").getChild("rightShin").addOrReplaceChild("greave", CubeListBuilder.create()
+            .texOffs(74, 118).addBox(-2.2f, 1.0f, -2.3f, 4.4f, 3.9f, 4.5f)
+            .texOffs(94, 118).addBox(-1.7f, -1.3f, -2.9f, 3.4f, 2.4f, 1.8f)
+            .texOffs(106, 118).addBox(-2.1f, 4.6f, -4, 4.2f, 1.5f, 6),
+            PartPose.ZERO);
         return mesh;
     }
 }

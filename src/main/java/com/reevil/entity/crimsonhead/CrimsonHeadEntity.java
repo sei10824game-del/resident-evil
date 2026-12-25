@@ -130,7 +130,7 @@ public class CrimsonHeadEntity extends BioMonster {
         switch (m.id) {
             case SLASH2, SLASH3 -> {
                 if (target == null) return;
-                if (distanceTo(target) <= m.maxRange + 0.9 + target.getBbWidth() * 0.5) {
+                if (gap(target) <= m.maxRange + 0.9 + target.getBbWidth() * 0.5) {
                     target.invulnerableTime = 0;                      // combo hits land inside i-frames
                     boolean last = i == m.hitTicks.length - 1;
                     if (strike(target, last ? m.damage * 1.3f : m.damage, last ? m.knockback * 2 : m.knockback)) bleed(target);
@@ -141,7 +141,7 @@ public class CrimsonHeadEntity extends BioMonster {
                 int last = m.hitTicks.length - 1;
                 if (i == 0) {
                     double reach = m.id == LEAP ? 2.4 : 2.0;
-                    if (target != null && target.isAlive() && distanceTo(target) <= reach + target.getBbWidth() * 0.5) {
+                    if (target != null && target.isAlive() && gap(target) <= reach + target.getBbWidth() * 0.5) {
                         grabbing = true;
                         grabAnchor = target.position();
                         target.invulnerableTime = 0;

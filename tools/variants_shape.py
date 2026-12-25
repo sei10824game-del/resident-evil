@@ -177,6 +177,29 @@ shape(id='blade_molded', pkg='blademolded', C='BladeMolded', ppkg='ganado', pm='
          A('base/torso/armR/foreR/clawBig', R(0, 8.4, 0, -0.35, 0, 0.1), (-1.1, 0, -2, 2.2, 20, 4, 'b')), A('base/torso/armR/foreR/clawMid', R(-1.4, 5, 0, -0.2, 0, 0.75), (-0.9, 0, -1.6, 1.8, 15, 3.2, 'b')), A('base/torso/armR/clawUp', R(-2, 0, 0.6, 0.2, 0, 2.25), (-1, 0, -1.7, 2, 15, 3.4, 'b')),
          A('base/torso/armR/clawTop', R(-1, -1.4, 0.4, 0.3, 0, 2.95), (-0.8, 0, -1.4, 1.6, 10, 2.8, 'b')), A('base/torso/lumpL', Z, (3, -11.4, -2.6, 4.4, 4, 5, 'v'))])
 
+# ================================================================== the molded: no eyes, all mouth - but every kind of them has its own head
+MM = D(c=(30, 28, 32), n=0.14, d='bruise'); MM2 = D(c=(46, 42, 44), n=0.14, d='veins', vc=(20, 18, 22)); MRED = D(c=(74, 16, 18), n=0.1); MTO = D(c=(208, 196, 160), n=0.08, d='spike'); MHD = 'base/torso/neck/head'
+def maw(cranium, up, low, gape, teeth, long_, tilt=0.0):
+    """cranium, upper and lower jaw boxes, how far it gapes, teeth per row, their length"""
+    ux, uy, uz, uw, uh, ud = up; lx, ly, lz, lw, lh, ld = low
+    row = lambda tag, p, y, z, w, d, sg: [A('%s/fang%s%d' % (p, tag, i), R(round(-w / 2 + 0.4 + (w - 0.8) * i / (teeth - 1), 2), y, round(z + 0.5 + 1.6 * abs(2 * i / (teeth - 1) - 1) ** 2, 2), 0.10 * sg, 0, 0), (-0.32, 0 if sg > 0 else -long_ * (0.75 + 0.35 * (i % 2)), -0.32, 0.64, long_ * (0.75 + 0.35 * (i % 2)), 0.64, 't')) for i in range(teeth)]
+    return [A(MHD, R(0, -1.5, 0, tilt, 0, 0), tuple(cranium) + ('m',)), A(MHD + '/muzzleU', Z, tuple(up) + ('m2',), (ux + 0.5, uy + uh - 0.7, uz + 0.5, uw - 1, 1.0, ud - 0.6, 'mr'))] + row('U', MHD + '/muzzleU', uy + uh - 0.1, uz, uw, ud, 1) \
+        + [A(MHD + '/jawM', R(0, ly, -0.4, gape, 0, 0), (lx, 0, lz, lw, lh, ld, 'm2'), (lx + 0.5, -0.3, lz + 0.5, lw - 1, 0.9, ld - 0.8, 'mr'))] + row('L', MHD + '/jawM', 0.1, lz, lw, ld, -1)
+MST = D(m=MM, m2=MM2, mr=MRED, t=MTO)
+def strands(spots): return [A('base/torso/tendM%d' % i, R(x, y, z, a, 0, r), (-0.7, 0, -0.7, 1.4, l, 1.4, 'm')) for i, (x, y, z, a, r, l) in enumerate(spots)]   # ropes of mold hanging off it
+shape(id='molded', pkg='molded', C='Molded', ppkg='ganado', pm='GanadoModel', W=128, H0=64, sty=dict(MST), parts=maw((-2.9, -7.6, -2.8, 5.8, 6.6, 6.4), (-2.8, -4.6, -5.4, 5.6, 2.8, 4.4), (-2.6, -1.4, -4.8, 5.2, 1.6, 5.2), 0.55, 7, 1.3)
+  + strands([(-4.4, -10, 1, 0.3, 0.5, 6), (4.2, -9.6, 1, 0.2, -0.6, 5), (-2.4, -9.8, 2.2, 0.5, 0.2, 8), (2.0, -9.0, 2.2, 0.45, -0.2, 9), (3.4, -3, 1.8, 0.3, -0.3, 7)]))
+shape(id='molded_fang', pkg='moldedfang', C='MoldedFang', ppkg='ganado', pm='GanadoModel', W=128, H0=64, sty=dict(MST), parts=maw((-2.6, -5.8, -1.8, 5.2, 5, 5.6), (-3.2, -4.4, -7.6, 6.4, 3, 6.4), (-3.0, -1.4, -7.2, 6, 1.8, 7.4), 0.85, 6, 3.1)
+  + [A('base/torso/spineM%d' % i, R(0, -9.6 + 2.4 * i, 2, -0.7, 0, 0), (-0.6, 0, -0.6, 1.2, 3.4 - 0.4 * i, 1.2, 't')) for i in range(4)])
+shape(id='molded_eyeless', pkg='moldedeyeless', C='MoldedEyeless', ppkg='ganado', pm='GanadoModel', W=128, H0=64, sty=dict(MST), parts=maw((-2.7, -9.4, -3.2, 5.4, 9.2, 6.8), (-1.6, -2.8, -3.9, 3.2, 1.4, 2.4), (-1.5, -1.3, -3.6, 3, 1.1, 3.2), 0.30, 5, 0.8)
+  + strands([(-3.6, -9.6, 0, 0.0, 0.25, 15), (3.6, -9.6, 0, 0.0, -0.25, 13), (0, -8, 2.0, 0.3, 0, 12)]))
+shape(id='arm_molded', pkg='armmolded', C='ArmMolded', ppkg='ganado', pm='GanadoModel', W=128, H0=64, sty=dict(MST), parts=maw((-2.6, -6.4, -2.6, 5.2, 5.6, 6), (-2.9, -4.2, -4.8, 5.8, 2.4, 3.8), (-2.8, -1.6, -4.4, 5.6, 2, 4.8), 0.42, 6, 1.5)
+  + [A('base/torso/armR/foreR/handR/clawG%d' % i, R(-1.2 + 0.8 * i, 2.4, -0.4, 0.12, 0, 0.18 - 0.12 * i), (-0.42, 0, -0.42, 0.84, 4.2, 0.84, 't')) for i in range(4)] + [A('base/torso/armR/eggM%d' % i, R(x, y, z, 0, 0, 0), (-r, -r, -r, 2 * r, 2 * r, 2 * r, 'm2')) for i, (x, y, z, r) in enumerate([(-1.2, 1, 0.6, 1.5), (0.6, 4.6, -1.2, 1.1), (-0.9, 7.4, 0.8, 1.2)])])
+SPECS['blade_molded']['parts'] += maw((-2.7, -7.2, -2.7, 5.4, 6.2, 6.2), (-2.5, -4.2, -5.0, 5, 2.4, 4), (-2.3, -1.4, -4.4, 4.6, 1.5, 4.8), 0.40, 6, 1.1, 0.10); SPECS['blade_molded']['sty'].update(MST, m=MB)
+for k_, v_ in SPECS['fat_molded']['sty'].items():
+    if v_['c'] in ((18, 24, 20), (30, 38, 32)): SPECS['fat_molded']['sty'][k_] = dict(v_, c=(36, 32, 36) if v_['c'][0] == 18 else (58, 50, 48))   # soot, not moss
+SPECS['fat_molded']['parts'] = [p for p in SPECS['fat_molded']['parts'] if not p['path'].endswith(('/lump', '/spikes'))] + [A('body/waist/chest/eggF%d' % i, R(x, y, z, 0, 0, 0), (-r, -r, -r, 2 * r, 2 * r, 2 * r, 'k')) for i, (x, y, z, r) in enumerate([(-3.4, -5.4, 2.2, 2.2), (2.8, -4.6, 2.6, 2.5), (-0.4, -6.4, 1.6, 1.8), (4.6, -1.0, 1.4, 1.9), (-4.4, 0.6, -2.4, 1.6), (2.4, 2.6, -4.6, 1.4)])]; IDS.append('fat_molded')
+
 # ================================================================== Hunter beta: head and shoulders swollen with tumours
 TB = D(c=(134, 48, 36), n=0.16, d='bruise'); TB2 = D(c=(160, 74, 50), n=0.16, d='bruise'); HB = D(c=(84, 98, 56), n=0.12, d='bruise')
 def tumours(path, tag, spots): return [A('%s/tumor%s' % (path, tag), Z, *[(x - r, y - r, z - r, 2 * r, 2 * r, 2 * r, 't' if i % 2 else 't2') for i, (x, y, z, r) in enumerate(spots)])]
@@ -331,7 +354,7 @@ IDS.append('saddler')
 
 # ================================================================== Moreau: hunchback under a ragged cloak; transformed, a bloated many-eyed fish
 MSN = V(150, 150, 128, n=0.1); MCL = D(c=(66, 66, 54), n=0.12, d='bruise'); MCL2 = D(c=(48, 48, 40), n=0.12); MBC = D(c=(140, 124, 92), n=0.08, d='spike'); FSH = V(92, 104, 82, n=0.14); FSB = V(156, 140, 112, n=0.12); FEY = D(c=(226, 206, 90), n=0.05); FMO = D(c=(104, 40, 44), n=0.12, d='mouth'); FFI = V(76, 82, 66)
-fish = [A('base/fish', 'PartPose.offset(0, 0, 0)', (-19, -22, -26, 38, 34, 32, 'fs'), (-15, 4, -28, 30, 12, 34, 'fb')), A('base/fish/fHead', R(0, -2, -24, 0, 0, 0), (-17, -16, -20, 34, 18, 22, 'fs'), (-13, 0, -17, 26, 4, 18, 'mo')),
+fish = [A('base/fish', 'PartPose.offset(0, -5.6f, 0)', (-19, -22, -26, 38, 34, 32, 'fs'), (-15, 4, -28, 30, 12, 34, 'fb')), A('base/fish/fHead', R(0, -2, -24, 0, 0, 0), (-17, -16, -20, 34, 18, 22, 'fs'), (-13, 0, -17, 26, 4, 18, 'mo')),
    A('base/fish/fHead/fJaw', R(0, 5, 0, 0.35, 0, 0), (-15, 0, -20, 30, 9, 22, 'fb'), (-12, -2, -18, 24, 3, 18, 'mo')), A('base/fish/fBack', R(0, -2, 4, -0.08, 0, 0), (-15, -16, 0, 30, 28, 24, 'fs')), A('base/fish/fBack/fTail', R(0, 0, 22, -0.1, 0, 0), (-10, -10, 0, 20, 20, 22, 'fs')),
    A('base/fish/fBack/fTail/caudalF', R(0, 0, 20, 0, 0, 0), (-1, -18, 0, 2, 34, 20, 'fi')), A('base/fish/dorsalF', R(0, -20, -14, -0.2, 0, 0), (-1, -14, 0, 2, 16, 28, 'fi')),
    A('base/fish/fHead/orbsF', Z, *[(x - r, y - r, z - r, 2 * r, 2 * r, 2 * r, 'ey') for x, y, z, r in ((-14, -13, -14, 3), (14, -13, -14, 3), (-9, -16, -8, 2.4), (8, -16.4, -10, 2.6), (-16, -8, -6, 2.4), (16, -7, -7, 2.6), (0, -16, -15, 2.2))] + [(x * 1.04 - 0.8, y - 0.8, z - r - 0.4, 1.6, 1.6, 1.4, 'pu') for x, y, z, r in ((-14, -13, -14, 3), (14, -13, -14, 3), (-9, -16, -8, 2.4), (8, -16.4, -10, 2.6), (0, -16, -15, 2.2))]),
@@ -361,6 +384,15 @@ for a_ in ('armadura', 're4r_armadura'):
     sp = SPECS[a_]; sp['sty'].update(D(pl=PLA, pb=PLB)); cm.VIS.pop(a_, None)
     sp['parts'] = [p for p in sp['parts'] if 'plagaA' not in p['path']] + [A(ZC + '/neck/plagaA', 'PartPose.offset(0, -1, 0)', (-2.4, -5, -2.4, 4.8, 6, 4.8, 'pl'))] + [A(ZC + '/neck/plagaA/whip%d' % k, R(1.4 * (1 if k % 2 else -1), -4, 0, 2.7 - 0.5 * (k // 2), 0.9 * (1 if k % 2 else -1), 0), (-0.8, 0, -0.8, 1.6, 9, 1.6, 'pl')) for k in range(4)] \
         + [A(ZC + '/neck/plagaA/whip%d/blade%d' % (k, k), R(0, 8.4, 0, -1.4, 0, 0), (-0.5, 0, -0.8, 1, 7, 1.6, 'pb')) for k in range(4)]
+    # forged plate around the body instead of boards in front of it
+    steel, dark, edge = (D(c=(150, 152, 158), n=0.1), D(c=(18, 18, 20), n=0.03), D(c=(120, 100, 62), n=0.08)) if a_ == 'armadura' else (D(c=(112, 114, 124), n=0.12), D(c=(18, 18, 20), n=0.03), D(c=(134, 40, 36), n=0.1)); sp['sty'].update(D(pa=steel, pd=dark, pe=edge))
+    sp['texfrom'] = ('zombie_labcoat', tone((14, 14, 16), (66, 66, 72)))   # mail between the plates
+    sp['parts'] = [p for p in sp['parts'] if p['path'].split('/')[-1] not in ('plate', 'helm', 'skirt')] + [
+        A(ZC + '/neck/head/helm', Z, (-3.9, -7.4, -4.2, 7.8, 7.8, 8.4, 'pa'), (-0.45, -8.9, -3.8, 0.9, 2.6, 8, 'pe'), (-3.3, -4.5, -4.55, 6.6, 0.7, 0.6, 'pd'), (-2.9, -3.2, -5.3, 5.8, 3, 1.7, 'pa')),
+        A(ZC + '/cuirass', Z, (-5.1, -6.3, -3.3, 10.2, 7, 6.6, 'pa'), (-0.4, -5.6, -3.9, 0.8, 5.8, 0.9, 'pe'), (-3.6, -7.3, -3, 7.2, 1.9, 6, 'pa')), A('body/waist/cuirassW', Z, (-4.3, -6, -2.7, 8.6, 5.8, 5.4, 'pa'), (-4.5, -0.7, -2.9, 9, 1.1, 5.8, 'pe'))] \
+        + [A('body/waist/tasset' + n, R(2.3 * s, 0, 0, 0, 0, -0.14 * s), (-2.5, -0.2, -2.9, 5, 4.4, 5.8, 'pa')) for n, s in (('L', 1), ('R', -1))] + [A(ZC + '/%sArm/pauldron%s' % (w, w[0].upper()), R(0.3 * s, -0.4, 0, 0, 0, -0.2 * s), (-2.6, -1.9, -2.7, 5.2, 4.4, 5.4, 'pa')) for w, s in (('left', 1), ('right', -1))] \
+        + [A(ZC + '/%sArm/%sForearm/gauntlet' % (w, w), Z, (-1.95, 1.2, -1.95, 3.9, 3.6, 3.9, 'pa'), (-2.1, 0.2, -2.1, 4.2, 0.9, 4.2, 'pe')) for w in ('left', 'right')] + [A('body/%sThigh/greaveT' % w, Z, (-2.35, 0.9, -2.4, 4.7, 3.9, 4.7, 'pa')) for w in ('left', 'right')] \
+        + [A('body/%sThigh/%sShin/greave' % (w, w), Z, (-2.2, 1.0, -2.3, 4.4, 3.9, 4.5, 'pa'), (-1.7, -1.3, -2.9, 3.4, 2.4, 1.8, 'pe'), (-2.1, 4.6, -4, 4.2, 1.5, 6, 'pa')) for w in ('left', 'right')]
     IDS.append(a_)
 
 # ================================================================== RE3R / RE4R versions of the rebuilt creatures: same anatomy, own skin
@@ -406,9 +438,12 @@ shape(id='plant42', pkg='plant42', C='Plant42Flower', ppkg='plant42', pm='Plant4
   parts=[A(H42, 'PartPose.offset(0, -20, 0)', (-15, -27, -7, 30, 28, 26, 'b'), (-5, -14, -12, 10, 10, 7, 'i'))] + petals(8, 26, 12, 5, -1.05, 'p', z=-8) + tips('b', 't')
    + [A(H42 + '/whip%d' % k, R(round(3 * math.sin(k * 1.257), 2), -9 + round(3 * math.cos(k * 1.257), 2), -11, -1.2 + 0.25 * math.cos(k * 1.257), round(0.4 * math.sin(k * 1.257), 2), 0), (-0.6, 0, -0.6, 1.2, 14, 1.2, 'i')) for k in range(5)])
 IRD = D(c=(186, 30, 26), n=0.12, d='veins', vc=(110, 10, 14)); IPU = D(c=(132, 40, 140), n=0.16, d='bruise'); IGR = D(c=(60, 104, 64), n=0.12, d='veins', vc=(28, 60, 36)); ITP = D(c=(196, 40, 66), n=0.1)
-shape(id='ivy', pkg='ivy', C='Ivy', ppkg='plant42', pm='Plant42Model', W=256, H0=256, clear=OLDP, sty=D(r=IRD, p=IPU, g=IGR, t=ITP),
-  parts=[A(H42, 'PartPose.offset(0, -20, 0)', (-13, -22, -10, 26, 20, 26, 'r'), (-10, -27, -6, 20, 8, 19, 'r'), (-5, -8, -14, 10, 9, 8, 'p'))] + petals(5, 24, 14, 6, -1.75, 'p', y=-6, z=-9) + tips('t', 't', 2.8)
-   + [A(S42 + '/stem2/arm%d' % k, R(4 * s, -18, 0, 0.3 - 0.6 * (k % 2), 0, -0.7 * s), (-1.6, 0, -1.6, 3.2, 22, 3.2, 'g')) for k, s in enumerate((1, 1, -1, -1))])
+ISH = D(c=(128, 18, 20), n=0.12, d='veins', vc=(74, 6, 10)); IST = D(c=(40, 62, 40), n=0.18, d='bruise')
+shape(id='ivy', pkg='ivy', C='Ivy', ppkg='plant42', pm='Plant42Model', W=256, H0=256, clear=OLDP + [S42 + '/leaf%d' % k for k in range(4)], sty=D(r=IRD, r2=ISH, p=IPU, g=IGR, g2=IST, t=ITP),
+  parts=[A(H42, 'PartPose.offset(0, -20, 0)', (-7, -9, -8, 14, 13, 13, 'p'), (-4.5, -5, -13, 9, 8, 7, 'p'))] + petals(6, 17, 11, 5, -1.35, 'p', y=-2, z=-9) + tips('t', 't', 2.8)
+   + [A(S42 + '/stem2/eggShell%d' % k, R(0, y, z, t, 0, 0), (-w, -l, -3.5, 2 * w, 2 * l, 7, 'r' if k % 2 else 'r2')) for k, (y, z, w, l, t) in enumerate([(2, 5.5, 9, 9, -0.15), (-6, 7.5, 11.5, 10, 0.0), (-14, 7.5, 12.5, 10, 0.2), (-22, 5.0, 11.5, 9.5, 0.55), (-28.5, -0.5, 9.5, 9, 1.0), (-31.5, -8, 7, 8, 1.4)])]
+   + [A(S42 + '/stem2/eggRim%d%d' % (k, s > 0), R(s * x, y, z, t, 0, -0.35 * s), (-3.2, -7, -5, 6.4, 14, 10, 'r')) for k, (x, y, z, t) in enumerate([(10, -8, 3.5, 0.1), (10.5, -18, 2.5, 0.4), (8, -26, -4, 0.9)]) for s in (1, -1)]
+   + [A(S42 + '/stem2/arm%d' % k, R(5 * s, -12 - 6 * (k % 2), -2, -0.5 + 0.35 * (k % 2), 0, -0.25 * s), (-1.1, 0, -1.1, 2.2, 15, 2.2, 'g2')) for k, s in enumerate((1, 1, -1, -1))])
 QFL = V(150, 96, 88, n=0.14); QFD = V(108, 60, 60, n=0.14); QBN = D(c=(210, 196, 160), n=0.08, d='spike'); QEY = D(c=(226, 180, 50), n=0.05); QMO = D(c=(90, 20, 26), n=0.1)
 queen = [A(H42, 'PartPose.offset(0, -22, 0)', (-9, -16, -9, 18, 15, 20, 'q'), (-7, -10, -20, 14, 6, 13, 'q')), A(H42 + '/jawQ', R(0, -3, -8, 0.4, 0, 0), (-6.4, 0, -13, 12.8, 4, 15, 'q2')), A(H42 + '/orbQ', R(0, -14, -9, 0, 0, 0), (-4, -4, -4, 8, 8, 8, 'e'), (-1.2, -1.2, -4.7, 2.4, 2.4, 1.4, 'pu'))] \
    + [A(H42 + '/fangQ%d' % k, R(x, -4.4, z, 0, 0, 0), (-0.7, 0, -0.7, 1.4, 5, 1.4, 'b')) for k, (x, z) in enumerate([(-6, -19), (-2.4, -20), (2.4, -20), (6, -19), (-6.4, -14), (6.4, -14)])] \
@@ -416,6 +451,20 @@ queen = [A(H42, 'PartPose.offset(0, -22, 0)', (-9, -16, -9, 18, 15, 20, 'q'), (-
 QST = D(q=QFL, q2=QFD, b=QBN, e=QEY, m=QMO, pu=DARK, cl=D(c=(60, 44, 88), n=0.1), sf=face((206, 196, 182), (196, 192, 186), (200, 60, 40)), sh=D(c=(196, 192, 186), n=0.08, d='fur'))
 shape(id='salazar', pkg='salazar', C='Salazar', ppkg='plant42', pm='Plant42Model', W=256, H0=256, texfrom=('plant42', tone((44, 16, 18), (188, 126, 108))), clear=OLDP + [S42 + '/leaf%d' % k for k in range(4)], sty=QST, parts=queen)
 like('re4r_salazar', 'salazar', D(q=V(132, 84, 88), q2=V(88, 52, 60)), texfrom=('plant42', tone((34, 14, 20), (160, 108, 104))))
+
+# ================================================================== RE7 insects: every one its own animal
+BUG = D(c=(74, 54, 34), n=0.16, d='bruise'); BUE = D(c=(104, 66, 30), n=0.14, d='veins', vc=(58, 34, 16)); BUL = D(c=(48, 34, 22), n=0.1, d='spike'); EYB = D(c=(24, 16, 14), n=0.04)
+def bug_leg(seg, k, z, h, l=1.0): return both('head/%s/thighB%s%d' % (seg, '%s', k), lambda s: R(3.6 * s, -1.6, z, -0.55 * h, 0, -1.95 * s), (-0.7, 0, -0.7, 1.4, 6 * l, 1.4, 'l')) + both('head/%s/thighB%s%d/shinB%s%d' % (seg, '%s', k, '%s', k), lambda s: R(0, 6 * l - 0.4, 0, 0, 0, 1.75 * s), (-0.45, 0, -0.45, 0.9, 9.5 * l, 0.9, 'l'))
+S1 = 's1'; S2 = 's1/s2'; S3 = 's1/s2/s3'
+shape(id='bug_adult', pkg='bugadult', C='BugAdult', ppkg='larva', pm='LarvaModel', W=64, H0=64, texfrom=('larva', tone((30, 22, 14), (128, 92, 52))), sty=D(b=BUG, e=BUE, l=BUL, y=EYB),
+  parts=both('head/chelB%s', lambda s: R(1.6 * s, -1.4, -4.2, 0.25, 0.45 * s, 0), (-0.7, -0.5, -7, 1.4, 1.2, 7.4, 'l')) + both('head/antB%s', lambda s: R(1.2 * s, -3.6, -3.6, -0.55, -0.5 * s, 0), (-0.2, -0.2, -13, 0.4, 0.4, 13, 'l'))
+   + both('head/' + S1 + '/wingE%s', lambda s: R(0.3 * s, -5.8, 2, 0.02, 0.10 * s, 0.30 * s), (0, -0.6, 0, 4.6, 1.3, 20, 'e'))
+   + bug_leg(S1, 0, 1.5, 0.75, 1.15) + bug_leg(S2, 1, 2.5, 0.05) + bug_leg(S3, 2, 3.0, -0.70, 1.25))
+cm.GAIT['bug_adult'] = [('head/%s/thighB%s%d' % (g, n, k), 'x', -0.55 * h, 0.03, 0.11 + 0.02 * k, 0.55, (k + (n == 'R')) % 2 * math.pi, {}) for k, (g, h) in enumerate(((S1, 0.75), (S2, 0.05), (S3, -0.70))) for n in 'LR']
+HV1 = D(c=(150, 118, 76), n=0.2, d='bruise'); HV2 = D(c=(112, 82, 48), n=0.2, d='bruise'); HVH = D(c=(26, 16, 10), n=0.05); HVL = D(c=(212, 186, 112), n=0.1)
+shape(id='insect_nest', pkg='insectnest', C='InsectNest', ppkg='plant42', pm='Plant42Model', W=256, H0=256, clear=OLDP, sty=D(a=HV1, b=HV2, h=HVH, l=HVL),
+  parts=[A('base/hive', Z, (-12, -14, -11, 24, 16, 22, 'a'), (-10, -22, -9, 21, 15, 19, 'b'), (-7, -31, -8, 16, 16, 15, 'a'), (-2, -37, -4, 9, 12, 9, 'b'), (-17, -8, -4, 11, 10, 12, 'b'), (7, -10, -13, 11, 12, 11, 'b'))]
+   + [A('base/hive/eggH%d' % i, R(x, y, z, 0, 0, 0), (-w, -w, -w, 2 * w, 2 * w, 2 * w, c)) for i, (x, y, z, w, c) in enumerate([(-5, -10, -10.5, 2.6, 'h'), (3, -18, -9.5, 2.3, 'h'), (-11, -15, 1, 2.4, 'h'), (11.5, -9, -9, 2.2, 'h'), (1, -27, -8, 1.9, 'h'), (8.5, -21, 3, 2.2, 'h'), (-3, -16, 9.5, 2.6, 'h'), (-9.5, -7, -9, 1.7, 'l'), (5, -9, -11.5, 1.8, 'l'), (9, -15, -8, 1.6, 'l'), (-4, -23, -9, 1.5, 'l'), (4, -11, 10, 1.9, 'l'), (-10, -11, 7, 1.7, 'l')])])
 
 # ================================================================== whole-body transformations: the person disappears inside a new, far bigger body (tools/sizes.py MUT enlarges it)
 def morph(sid, root, parts, sty, drop):
@@ -474,11 +523,105 @@ cm.GAIT['heisenberg'] = [(MR + '/plateT%s%d' % (n, k), 'x', -0.35 + 0.7 * k, 0.0
 cm.GAIT['moreau'] = [('base/fish/legF%s%d' % (n, k), 'x', 0.0, 0.0, 0.05, 0.6, 0.0 if (n == 'L') == (k == 0) else 3.14, {}) for n in 'LR' for k in (0, 1)] + [('base/fish/fBack', 'y', 0.0, 0.05, 0.06, 0.12, 0.0, {42: 0.2, 45: 0.2}), ('base/fish/fBack/fTail', 'y', 0.0, 0.12, 0.06, 0.25, 0.8, {42: 0.4, 45: 0.4})]
 cm.GAIT['saddler'] = []
 
+# ================================================================== bodies of later forms: each one its own skeleton, shown only in its form
+def stage(sid, forms, parts, sty, gait, human_until):
+    """forms = {root: form shown in}; the human-shaped body disappears from form `human_until` on"""
+    sp = SPECS[sid]; body = [p for p in sp['parts'] if p['path'] == 'base']; hips = body[0]['cubes'] if body else [(-4.5, -1.5, -2, 9, 3, 4, 'hipM')]
+    sp['parts'] = [A('base', 'PartPose.offset(0, 6, 0)'), A('base/hipsM', Z, *hips)] + [p for p in sp['parts'] if p['path'] != 'base'] + parts; 
+    if sid != 'simmons': sp['parts'].append(A('base/torso/neck/head/hatBrim', 'PartPose.offset(0, -8, 0)'))
+    sp['sty'].setdefault('hipM', D(c=(24, 22, 24), n=0.1)); sp['sty'].update(sty)
+    cm.VIS[sid] = [v for v in cm.VIS.get(sid, []) if v[0] not in forms and v[0] not in ('base/hipsM', 'base/torso', 'base/thighL', 'base/thighR')] + [(r, 'form %s' % f) for r, f in forms.items()] + [(h, 'form < %d' % human_until) for h in ('base/hipsM', 'base/torso', 'base/thighL', 'base/thighR')]
+    cm.GAIT[sid] = gait
+    if sid not in IDS: IDS.append(sid)
+def walk4(root, rests, amp, atk):   # diagonal gait of legF/legB; atk swings the front pair
+    return [('%s/leg%s%s' % (root, fb, n), 'x', rests[fb], 0.0, 0.05, amp, 0.0 if (n == 'L') == (fb == 'F') else 3.14, atk if fb == 'F' else {}) for fb in 'FB' for n in 'LR']
+def claws(xs, y, z, w, l, c): return [(x - w / 2, y, z - l, w, w * 1.3, l, c) for x in xs]
+def eggs(path, *balls): return [A('%s/egg%s%d' % (path, path.split('/')[-1].capitalize(), k), Z, (x - rx, y - ry, z - rz, 2 * rx, 2 * ry, 2 * rz, c)) for k, (x, y, z, rx, ry, rz, c) in enumerate(balls)]
+
+# Simmons (RE6): the Centaur (canine body, its head a bony human torso, a spear for a spine), the Giganotosaurus with an eyeball in its mouth, the Mega Fly
+SMU = D(c=(124, 70, 62), n=0.14, d='veins', vc=(74, 32, 34)); SMB = D(c=(196, 182, 152), n=0.1, d='veins', vc=(140, 116, 92)); SCL = D(c=(66, 58, 56), n=0.14, d='bruise'); SFL = D(c=(168, 40, 38), n=0.14, d='veins', vc=(96, 14, 20)); SEY = D(c=(226, 176, 60), n=0.05, d='eye'); SMO = D(c=(96, 22, 28), n=0.12, d='mouth')
+SFX = D(c=(58, 54, 58), n=0.12, d='bruise'); SFA = D(c=(112, 78, 66), n=0.14, d='veins', vc=(66, 34, 34)); SFE = D(c=(150, 24, 20), n=0.16, d='bruise'); SWG = D(c=(176, 164, 138), n=0.1, d='veins', vc=(92, 70, 58)); BSM, RXM, FLM = 'base/beast', 'base/rex', 'base/fly'
+centaur = [A(BSM, 'PartPose.offset(0, -8, 0)', (-6, -6, -11, 12, 13, 13, 'mu'), (-4.4, -4.6, 0, 8.8, 9, 12, 'mu'), (-5, -5.6, 10, 10, 10, 8, 'mu')),
+  A(BSM + '/ridge', Z, *[(-1 + 0.3 * (k % 2), -8.4 - 1.2 * (k % 3), -8 + 4 * k, 1.6, 5, 2, 'sb') for k in range(6)]), A(BSM + '/ribsB', Z, *[(s * 5.7 - 0.6, -3 + 0.6 * k, -8 + 3 * k, 1.2, 8 - k, 1.2, 'sb') for s in (1, -1) for k in range(4)]),
+  A(BSM + '/spear', R(0, -6, 8, 0.75, 0, 0), (-1.1, -1.1, 0, 2.2, 2.2, 12, 'sb')), A(BSM + '/spear/spearT', R(0, 0, 11.4, 1.25, 0, 0), (-0.9, -0.9, 0, 1.8, 1.8, 12, 'sb'), (-0.45, -0.45, 11, 0.9, 0.9, 8, 'sb')),
+  A(BSM + '/trunkB', R(0, -2, -8.5, 0.18, 0, 0), (-3.6, -7, -3, 7.2, 9, 6.6, 'mu'), (-5.2, -14, -3.2, 10.4, 8, 6.6, 'sb'), (-1, -13, -3.8, 2, 11, 1.2, 'mu')), A(BSM + '/trunkB/ribF', Z, *[(s * 2.8 - 1.7, -12.6 + 2 * k, -4, 3.4, 0.9, 1.2, 'sb') for s in (1, -1) for k in range(4)]),
+  A(BSM + '/trunkB/faceB', R(0, -13.4, -0.6, 0.1, 0, 0), (-2.9, -6.6, -3, 5.8, 6.6, 6, 'fc')), A(BSM + '/trunkB/faceB/hairB', Z, (-3.1, -7, -2.4, 6.2, 1.4, 5.6, 'hr'), (-3.1, -6, 0.8, 6.2, 4, 2.4, 'hr'))] \
+ + both(BSM + '/trunkB/stump%s', lambda s: R(5 * s, -13, 0, 0.3, 0, -0.9 * s), (-1.4, 0, -1.4, 2.8, 7, 2.8, 'sb'), (-0.6, 6, -0.6, 1.2, 5, 1.2, 'sb')) \
+ + both(BSM + '/legF%s', lambda s: R(5.6 * s, 1, -7, 0.32, 0, -0.10 * s), (-2.6, -3, -3, 5.2, 14, 6, 'mu')) + both(BSM + '/legF%s/lowF%s', lambda s: R(0, 10, 0, -0.55, 0, 0.10 * s), (-1.8, 0, -2, 3.6, 13, 4, 'mu')) + both(BSM + '/legF%s/lowF%s/pawF%s', lambda s: R(0, 12, 0, 0.23, 0, 0), (-2.8, 0, -4.4, 5.6, 2.8, 7, 'mu'), *claws((-2, 0, 2), 0.9, -4, 1.1, 5, 'sb')) \
+ + both(BSM + '/legB%s', lambda s: R(4.6 * s, 1, 14, -0.45, 0, -0.08 * s), (-2.8, -3.4, -3.4, 5.6, 13, 7, 'mu')) + both(BSM + '/legB%s/lowB%s', lambda s: R(0, 8.6, -0.6, 1.0, 0, 0), (-1.7, 0, -1.9, 3.4, 11, 3.8, 'mu')) + both(BSM + '/legB%s/lowB%s/hockB%s', lambda s: R(0, 10, 0, -0.75, 0, 0.08 * s), (-1.3, 0, -1.4, 2.6, 7.4, 2.8, 'mu'), (-2.3, 6, -4.6, 4.6, 2.4, 6.6, 'mu'), *claws((-1.6, 0, 1.6), 6.8, -4, 0.9, 3.6, 'sb'))
+giga = [A(RXM, 'PartPose.offset(0, -10, 0)', (-7, -8, -11, 14, 16, 15, 'mu'), (-6, -6.6, 2, 12, 13, 12, 'mu')), A(RXM + '/scalesR', Z, *[(x, -9.6 + 0.8 * abs(x + 3) / 3, z, 6, 4, 6.6, 'sc') for x in (-7, -0.4) for z in (-10, -2.6, 5)]), A(RXM + '/fleshR', Z, (-6.4, -8.9, -5.4, 5, 3, 4, 'sf'), (1.6, -8.8, 2.4, 4.6, 3, 4, 'sf')),
+  A(RXM + '/neckR', R(0, -3, -9, -0.42, 0, 0), (-5, -5, -11, 10, 11, 14, 'mu'), (-4, -6.4, -9, 8, 3, 9, 'sc')), A(RXM + '/neckR/headR', R(0, 0, -10, 0.5, 0, 0), (-5.4, -6, -9, 10.8, 9, 11, 'mu'), (-4, -4.6, -21, 8, 6, 13, 'mu'), (-4.6, -7, -8, 9.2, 2.4, 9, 'sc'), (-3.4, 1, -20, 6.8, 0.9, 18, 'mo')),
+  A(RXM + '/neckR/headR/eggEyeR', Z, (-2.3, 0.4, -12.6, 4.6, 4.6, 4.6, 'ey')), A(RXM + '/neckR/headR/teethR', Z, *[(x - 0.45, 1, z, 0.9, 3 + (k % 2), 0.9, 'sb') for x in (-3.5, 3.5) for k, z in enumerate((-20.4, -17.8, -15.2, -12.6, -10, -7.4))], *[(x - 0.45, 1, -20.6, 0.9, 3.4, 0.9, 'sb') for x in (-1.5, 1.5)]),
+  A(RXM + '/neckR/headR/jawR', R(0, 3, -2, 0.42, 0, 0), (-3.7, 0, -17, 7.4, 3, 18, 'mu'), (-3, -0.5, -16, 6, 0.9, 15, 'mo'), *[(x - 0.4, -2.6, z, 0.8, 3, 0.8, 'sb') for x in (-3, 3) for z in (-15.6, -12.4, -9.2, -6)])] \
+ + [A(RXM + '/tailR' + ''.join('/tailR%d' % j for j in range(1, k + 1)), R(0, -2 if k == 0 else 0, 12 if k == 0 else 11, -0.10 if k == 0 else 0.03, 0, 0), (-w / 2, -w / 2, -1, w, w * 1.05, 13, 'mu'), (-w / 4, -w / 2 - 1.2, 1, w / 2, 2, 5, 'sc')) for k, w in enumerate((10, 7.8, 5.6, 3.8, 2.2))] \
+ + both(RXM + '/armR%s', lambda s: R(6.6 * s, 3, -8, -0.5, 0, -0.35 * s), (-1.7, 0, -1.7, 3.4, 7, 3.4, 'mu')) + both(RXM + '/armR%s/foreR%s', lambda s: R(0, 6.4, 0, -0.9, 0, 0.2 * s), (-1.3, 0, -1.3, 2.6, 6, 2.6, 'mu'), *[(x, 5.4, -0.5, 0.8, 4, 0.9, 'sb') for x in (-1.2, 0.4)]) \
+ + both(RXM + '/legB%s', lambda s: R(6.6 * s, 2, 5, -0.5, 0, -0.06 * s), (-3.8, -5, -5, 7.6, 17, 10, 'mu')) + both(RXM + '/legB%s/lowR%s', lambda s: R(0, 10.6, -0.6, 1.05, 0, 0), (-2.7, -1, -3, 5.4, 12, 6, 'mu')) + both(RXM + '/legB%s/lowR%s/hockR%s', lambda s: R(0, 10, 0, -0.95, 0, 0), (-2, -1, -2.2, 4, 9.4, 4.4, 'mu')) \
+ + both(RXM + '/legB%s/lowR%s/hockR%s/toeR%s', lambda s: R(0, 7, 0, 0.4, 0, 0.06 * s), (-3.8, 0, -7, 7.6, 3, 10, 'mu'), *claws((-2.8, 0, 2.8), 0.6, -6, 1.5, 5, 'sb'))
+megafly = [A(FLM, 'PartPose.offset(0, -10, 0)', (-1, -1, -1, 2, 2, 2, 'sa'))] + eggs(FLM, (0, 0, -2, 8.4, 8, 9.4, 'sx'), (0, -1, 7, 4.4, 4.4, 4, 'sa')) \
+ + [A(FLM + '/abdF', R(0, 0, 9, -0.22, 0, 0), (-1, -1, 0, 2, 2, 2, 'sa'))] + eggs(FLM + '/abdF', (0, 1, 7, 8.8, 8.2, 8, 'sa'), (0, 1.4, 14, 8, 7.4, 7.6, 'sx'), (0, 2, 20, 6, 5.6, 7, 'sa'), (0, 2.6, 26, 3.4, 3.2, 5, 'sx')) \
+ + [A(FLM + '/headF', R(0, 0.6, -11, 0.12, 0, 0), (-4, -5, -6.6, 8, 8.4, 7, 'sx')), A(FLM + '/headF/eggEyeL', Z, (2, -6, -6.4, 7, 9.6, 8, 'se')), A(FLM + '/headF/eggEyeR', Z, (-9, -6, -6.4, 7, 9.6, 8, 'se')),
+    A(FLM + '/headF/probF', R(0, 3, -4.4, -0.25, 0, 0), (-1.6, -1, -1.6, 3.2, 7, 3.2, 'sa')), A(FLM + '/headF/probF/eggLip', Z, (-3, 5, -2.6, 6, 3, 5.2, 'sf')), A(FLM + '/bristles', Z, *[(x, -11.6 - (k % 2), z, 0.5, 5, 0.5, 'sx') for k, (x, z) in enumerate(((-4, -6), (-1.6, -3), (1.4, -7), (4, -4), (-3, 1), (2.6, 1.6), (0, 4)))])] \
+ + both(FLM + '/wingF%s', lambda s: R(4.6 * s, -6.6, -2, 0.16, 0, -0.32 * s), (0, -0.2, -3, 40, 0.4, 15, 'sw'), (0, -0.7, -3.4, 38, 1.4, 1.4, 'sx'), (4, -0.45, 1.6, 28, 0.9, 0.9, 'sx'), (6, -0.45, 6, 22, 0.8, 0.8, 'sx')) \
+ + [q for k, (z, yaw, pit) in enumerate(((-7, 0.62, 0), (-1.5, 0.0, 0), (4, -0.62, 0))) for q in both(FLM + '/legF%d%%s' % k, lambda s: R(5.4 * s, 4, z, -yaw, 0, -2.2 * s), (-1.5, 0, -1.5, 3, 12, 3, 'sx')) + both(FLM + '/legF%d%%s/tibF%d%%s' % (k, k), lambda s: R(0, 11.4, 0, 0, 0, 1.75 * s), (-1.1, 0, -1.1, 2.2, 13, 2.2, 'sa'))
+    + both(FLM + '/legF%d%%s/tibF%d%%s/tarF%d%%s' % (k, k, k), lambda s: R(0, 12.6, 0, 0, 0, 0.42 * s), (-0.7, 0, -0.7, 1.4, 11, 1.4, 'sx'), (-0.5, 10, -2, 1, 1, 2.4, 'sb'))]
+SPECS['simmons']['parts'] = [p for p in SPECS['simmons']['parts'] if p['path'].split('/')[-1] not in ('mass', 'lump', 'spines', 'jawmass')]; cm.VIS['simmons'] = []
+stage('simmons', {BSM: '== 1', RXM: '== 2', FLM: '>= 3'}, centaur + giga + megafly, D(mu=SMU, sb=SMB, sc=SCL, sf=SFL, ey=SEY, mo=SMO, sx=SFX, sa=SFA, se=SFE, sw=SWG),
+  walk4(BSM, dict(F=0.32, B=-0.45), 0.55, {1: -1.1, 40: -0.8, 44: 0.2}) + [(BSM + '/trunkB', 'x', 0.18, 0.04, 0.07, 0.06, 0.5, {1: 0.4, 41: -0.3, 40: 0.5}), (BSM + '/spear', 'x', 0.75, 0.06, 0.06, 0.05, 0.0, {44: 1.6, 41: 0.7}), (BSM + '/spear/spearT', 'x', 1.25, 0.05, 0.06, 0.05, 1.0, {44: -0.9})]
+  + [(RXM + '/legBL', 'x', -0.5, 0.0, 0.05, 0.5, 0.0, {43: -0.9}), (RXM + '/legBR', 'x', -0.5, 0.0, 0.05, 0.5, 3.14, {}), (RXM + '/neckR', 'x', -0.42, 0.05, 0.06, 0.05, 0.0, {1: 0.5, 42: 0.75, 46: -0.45, 47: -0.35}), (RXM + '/neckR/headR/jawR', 'x', 0.42, 0.05, 0.05, 0.0, 0.0, {1: 0.4, 42: 0.5, 46: 0.6, 47: 0.6}),
+     (RXM + '/neckR/headR', 'y', 0.0, 0.08, 0.04, 0.05, 0.0, {}), (RXM + '/tailR', 'y', 0.0, 0.14, 0.05, 0.18, 0.4, {45: 0.3}), (RXM + '/tailR/tailR1', 'y', 0.0, 0.16, 0.05, 0.18, 1.0, {}), (RXM + '/tailR/tailR1/tailR2', 'y', 0.0, 0.18, 0.05, 0.18, 1.6, {})]
+  + [(FLM + '/wingFL', 'z', -0.32, 0.42, 2.1, 0.0, 0.0, {}), (FLM + '/wingFR', 'z', 0.32, -0.42, 2.1, 0.0, 0.0, {}), (FLM + '/headF', 'x', 0.12, 0.06, 0.08, 0.0, 0.0, {48: -0.5, 49: 0.4}), (FLM + '/headF/probF', 'x', -0.25, 0.1, 0.1, 0.0, 0.0, {48: -0.7}), (FLM + '/abdF', 'x', -0.22, 0.05, 0.07, 0.0, 0.0, {50: 0.5})]
+  + [(FLM + '/legF%d%s' % (k, n), 'x', -y, 0.03, 0.09, 0.22, 0.0 if (k + (n == 'R')) % 2 else 3.14, {49: -0.9 if k == 0 else 0}) for k, y in enumerate((0.62, 0.0, -0.62)) for n in 'LR'], 1)
+
+# Nemesis (RE3): after the acid the parasite drags the remains along - a mound of flesh on four stumps, the old head still in front, tentacles all over its back
+NFL = D(c=(150, 74, 70), n=0.14, d='veins', vc=(92, 34, 40)); NF2 = D(c=(176, 128, 112), n=0.12, d='bruise'); NBN = D(c=(206, 194, 164), n=0.08, d='spike'); NSK = D(c=(150, 132, 118), n=0.1, d='bruise'); NPU = D(c=(226, 128, 132), n=0.1, d='veins', vc=(190, 60, 76)); NMO = D(c=(92, 18, 26), n=0.12, d='mouth')
+NFC = face((158, 140, 124), (120, 104, 92), (226, 226, 214), mc=(200, 186, 150)); MND = 'base/mound'
+def feeler(root, n, x, y, z, rx, rz, segs=4, l=8, w=2.6, c='nf'):
+    return [A(root + ''.join('/%s%d' % (n, j) for j in range(k + 1)), R(x, y, z, rx, 0, rz) if k == 0 else R(0, l - 0.6, 0, -0.34, 0, 0), (-(w - 0.4 * k) / 2, 0, -(w - 0.4 * k) / 2, w - 0.4 * k, l, w - 0.4 * k, c)) for k in range(segs)]
+def feel_gait(root, n, rx, amp, atk): return [(root + ''.join('/%s%d' % (n, j) for j in range(k + 1)), 'x', rx if k == 0 else -0.34, amp, 0.08 + 0.01 * k, 0.06, k * 0.8, atk if k < 2 else {}) for k in range(3)]
+mound = [A(MND, 'PartPose.offset(0, 0, 0)', (-2, -2, -2, 4, 4, 4, 'nf'))] + eggs(MND, (0, -1, 1, 11.5, 10, 13, 'nf'), (1, -8, 5, 9, 8.6, 10, 'n2'), (-6.5, -4, -5, 6, 7, 7, 'nf'), (7, -2, -4, 5.4, 7.4, 7, 'nf'), (0, 3, 14, 8, 7, 9, 'n2')) \
+ + [A(MND + '/ribsN', Z, *[(s * 9.6 - 0.7, -7 + k, -4 + 3.6 * k, 1.4, 11 - k, 1.4, 'nb') for s in (1, -1) for k in range(4)]), A(MND + '/neckN', R(0, -5, -11, 0.55, 0, 0), (-3, -4, -3, 6, 7, 6, 'nf')), A(MND + '/neckN/faceN', R(0, -3, -1, -0.35, 0, 0), (-3.5, -7, -3.6, 7, 7.4, 7, 'nk')), A(MND + '/neckN/faceN/teethN', Z, *[(-2.7 + 1.1 * k, -2.4, -4.2, 0.8, 1.8, 0.9, 'nb') for k in range(5)]),
+    A(MND + '/mawN', Z, (-4, 0.5, -13.4, 8, 5, 3, 'nm')), A(MND + '/fangsN', Z, *[(x - 0.5, y, -14, 1, 2.8, 1.2, 'nb') for y in (-0.2, 3.4) for x in (-3, -1, 1, 3)])] \
+ + both(MND + '/legF%s', lambda s: R(9 * s, 2, -7, -0.3, 0, -0.42 * s), (-3, -2, -3, 6, 12, 6, 'nf')) + both(MND + '/legF%s/lowF%s', lambda s: R(0, 9, 0, 0.1, 0, 0.40 * s), (-2.4, 0, -2.4, 4.8, 10, 4.8, 'n2'), *claws((-2, 0, 2), 8, -2, 1.2, 5, 'nb')) \
+ + both(MND + '/legB%s', lambda s: R(8 * s, 4, 12, 0.25, 0, -0.36 * s), (-3, -2, -3, 6, 10, 6, 'nf')) + both(MND + '/legB%s/lowB%s', lambda s: R(0, 7.6, 0, -0.25, 0, 0.36 * s), (-2.4, 0, -2.4, 4.8, 8.6, 4.8, 'n2'), *claws((-1.6, 0.4), 7, -2, 1.1, 3.6, 'nb'))
+MFE = [('feA', -5, -13, 2, 2.6, 0.7), ('feB', 5, -14, 3, 2.5, -0.7), ('feC', -7, -9, 10, 2.2, 1.1), ('feD', 8, -9, 9, 2.2, -1.1), ('feE', 0, -15, 9, 2.1, 0.1), ('feF', -3, -14, -3, 2.9, 0.35)]
+for f in MFE: mound += feeler(MND, *f)
+MOUND = D(nf=NFL, n2=NF2, nb=NBN, nk=NFC, nm=NMO); MGAIT = walk4(MND, dict(F=-0.3, B=0.25), 0.4, {1: -1.0}) + [g for f in MFE for g in feel_gait(MND, f[0], f[4], 0.16, {5: 0.9, 6: 0.8, 8: 0.7})] + [(MND + '/neckN', 'x', 0.55, 0.06, 0.07, 0.04, 0.0, {1: 0.3, 40: -0.6}), (MND + '/neckN/faceN', 'y', 0.0, 0.2, 0.05, 0.0, 0.0, {})]
+SPECS['nemesis'] = dict(id='nemesis', pkg='nemesis', C='NemesisBody', ppkg='nemesis', pm='NemesisModel', W=128, H0=64, clear=[], sty=D(), parts=both('base/torso/arm%s/shed%s', lambda s: Z, (-2.7, -1.4, -2.7, 5.4, 6, 5.4, 'nf')) + tumours('base/torso', 'NM', ((-6.4, -10.4, 1, 3), (-3.4, -11, 3, 2.6), (3, -7, 3.4, 2.4))))
+cm.VIS['nemesis'] = [(p, 'form >= 1') for p in ('base/torso/armL/shedL', 'base/torso/armR/shedR', 'base/torso/tumorNM')] + [('base/thighL/coatL', 'form == 0'), ('base/thighR/coatR', 'form == 0')]
+SPECS['nemesis']['sty'].update(t=NFL, t2=NF2)
+stage('nemesis', {MND: '>= 2'}, mound, MOUND, MGAIT, 2)
+SPECS['re2r_nemesis']['H0'] = 64; stage('re2r_nemesis', {MND: '>= 2'}, mound, D(MOUND, nf=D(c=(128, 52, 52), n=0.14, d='veins', vc=(70, 20, 26)), n2=D(c=(98, 84, 82), n=0.12, d='bruise')), MGAIT, 2)
+
+# RE3 Remake: a hound-like runner whose arms became forelegs, then the wall of flesh in the NEST-2 test range: a gaping maw between two huge claws, studded with pink pustules
+HND, WLL = 'base/hound', 'base/hulk'; RFL = D(c=(138, 60, 56), n=0.14, d='veins', vc=(76, 22, 28)); RSK = D(c=(96, 82, 78), n=0.14, d='bruise'); RDK = D(c=(52, 34, 38), n=0.16, d='veins', vc=(24, 12, 18))
+hound = [A(HND, 'PartPose.offset(0, -9, 0)', (-8, -8, -12, 16, 15, 14, 'nf'), (-6, -5, 0, 12, 11, 11, 'rs'), (-5, -4, 9, 10, 9, 8, 'nf'), (-6.6, -10.4, -9, 13.2, 5, 9, 'rs')), A(HND + '/spineH', Z, *[(-0.9, -11.6 + 0.5 * k, -8 + 3.4 * k, 1.8, 4.6, 1.8, 'nb') for k in range(7)]),
+  A(HND + '/neckH', R(0, -2, -11, 0.2, 0, 0), (-4.4, -4, -5, 8.8, 9, 8, 'nf')), A(HND + '/neckH/faceH', R(0, 0, -4.6, 0.05, 0, 0), (-4, -4.6, -6.4, 8, 6, 8, 'rs'), (-3.4, 0.4, -7, 6.8, 1.6, 5, 'nm'), *[(-3.2 + 1.15 * k, 0.6, -7.4, 0.85, 2.6, 1, 'nb') for k in range(6)]), A(HND + '/neckH/faceH/jawH', R(0, 2, -1.4, 0.4, 0, 0), (-3.6, 0, -6, 7.2, 2.6, 8, 'nf'), *[(-3 + 1.2 * k, -2, -6.2, 0.85, 2.6, 1, 'nb') for k in range(5)]), A(HND + '/neckH/faceH/eggEyeH', Z, (1, -3, -7.2, 2, 1.7, 1.7, 'ne'))] \
+ + both(HND + '/legF%s', lambda s: R(7.6 * s, -2, -7, -0.25, 0, -0.30 * s), (-3.6, -3, -3.6, 7.2, 15, 7.2, 'nf')) + both(HND + '/legF%s/lowF%s', lambda s: R(0, 11, 0, -0.1, 0, 0.30 * s), (-3, 0, -3, 6, 14, 6, 'rs')) + both(HND + '/legF%s/lowF%s/pawF%s', lambda s: R(0, 13, 0, 0.35, 0, 0), (-3.8, -0.5, -4.4, 7.6, 3.4, 7.4, 'nf'), *claws((-2.8, 0, 2.8), 0.4, -4, 1.4, 7, 'nb')) \
+ + both(HND + '/legB%s', lambda s: R(4.8 * s, 1, 12, -0.4, 0, -0.10 * s), (-2.8, -3, -3.2, 5.6, 13, 6.4, 'nf')) + both(HND + '/legB%s/lowB%s', lambda s: R(0, 9, 0, 0.85, 0, 0.1 * s), (-2, 0, -2.2, 4, 10, 4.4, 'rs')) + both(HND + '/legB%s/lowB%s/hockH%s', lambda s: R(0, 9, 0, -0.45, 0, 0), (-1.8, 0, -1.8, 3.6, 7.6, 3.6, 'nf'), (-2.6, 6.6, -4.6, 5.2, 2.4, 6.6, 'nf'), *claws((-1.7, 0, 1.7), 7.2, -4, 1, 3.6, 'nb'))
+HFE = [('hfA', -7, -9, -6, 2.3, 0.7), ('hfB', 7, -9, -6, 2.3, -0.7), ('hfC', -5, -9, 0, 1.9, 0.5), ('hfD', 5, -9, 0, 1.9, -0.5)]
+for f in HFE: hound += feeler(HND, *f, segs=4, l=7, w=2.2)
+hulk = [A(WLL, 'PartPose.offset(0, -2, 0)', (-3, -3, -3, 6, 6, 6, 'nf'))] + eggs(WLL, (0, 8, 5, 17, 11, 15, 'rd'), (0, -4, 3, 13.4, 13, 11, 'nf'), (0, -18, 2, 11, 10.5, 9.4, 'nf'), (-10, -16, 2, 7, 7.6, 7.6, 'rs'), (10, -16, 2, 7, 7.6, 7.6, 'rs')) \
+ + [A(WLL + '/headW', R(0, -24, -4, 0.12, 0, 0), (-7, -9, -8, 14, 9, 13, 'nf'), (-6, -1.6, -8.6, 12, 2, 11, 'nm'), *[(-5.8 + 1.7 * k, -1, -9, 1.2, 4.6 + (k % 2) * 1.4, 1.3, 'nb') for k in range(7)]), A(WLL + '/headW/eggEyeW', Z, (2, -7.4, -9, 3, 2.6, 2.6, 'ne')),
+    A(WLL + '/headW/jawW', R(0, 1, 0, 0.62, 0, 0), (-6.6, 0, -9, 13.2, 5, 13, 'nf'), (-5.6, -0.6, -8, 11.2, 1.2, 11, 'nm'), *[(-5.4 + 1.8 * k, -4.2, -9, 1.2, 5, 1.3, 'nb') for k in range(7)]),
+    A(WLL + '/chestMaw', Z, (-5, -13, -9.4, 10, 12, 4, 'nm'), *[(s * 5.4 - 0.8, -13 + 2.8 * k, -11.4, 1.6, 1.4, 5, 'nb') for s in (1, -1) for k in range(5)]), A(WLL + '/hornsW', Z, *[(s * (4 + 3.4 * k) - 0.9, -31 + 3 * k, 5, 1.8, 9, 1.8, 'nb') for s in (1, -1) for k in range(3)])] \
+ + eggs(WLL + '/pust', *[(x, y, z, r, r, r, 'np') for x, y, z, r in ((-8, -8, -6, 3.2), (9, -5, -5, 2.8), (-13, -19, -3, 2.8), (6, -24, -5, 2.4), (-4, 6, -9, 3.4), (12, 6, -6, 3), (13, -20, -2, 2.6))]) \
+ + both(WLL + '/legF%s', lambda s: R(14 * s, -17, 0, -0.55, 0, -0.62 * s), (-4.4, -3, -4.4, 8.8, 20, 8.8, 'nf')) + both(WLL + '/legF%s/lowF%s', lambda s: R(0, 15, 0, -0.5, 0, 0.55 * s), (-3.8, 0, -3.8, 7.6, 19, 7.6, 'rs')) + both(WLL + '/legF%s/lowF%s/clawW%s', lambda s: R(0, 18, 0, 0.5, 0, 0), (-5, -1, -4.6, 10, 5, 8, 'nf'), *claws((-3.8, -1.3, 1.3, 3.8), 1, -3.6, 1.7, 11, 'nb'))
+hulk.insert(1, A(WLL + '/pust', Z))
+WFE = [('wfA', -9, -22, 6, 2.3, 0.8), ('wfB', 9, -22, 6, 2.3, -0.8), ('wfC', 0, -24, 9, 2.1, 0.0), ('wfD', -13, 10, 0, -0.9, 1.0), ('wfE', 13, 10, 0, -0.9, -1.0), ('wfF', -8, 12, -4, -1.15, 0.4), ('wfG', 8, 12, -4, -1.15, -0.4)]
+for f in WFE: hulk += feeler(WLL, *f, segs=4, l=10, w=4.2)
+stage('re3r_nemesis', {HND: '== 1', WLL: '>= 2'}, hound + hulk, D(nf=RFL, rs=RSK, rd=RDK, nb=NBN, nm=NMO, ne=D(c=(232, 226, 200), n=0.04, d='eye'), np=NPU),
+  walk4(HND, dict(F=-0.25, B=-0.4), 0.6, {1: -1.2, 42: -1.0}) + [(HND + '/neckH', 'x', 0.2, 0.05, 0.08, 0.06, 0.0, {1: 0.3, 41: 0.4}), (HND + '/neckH/faceH/jawH', 'x', 0.4, 0.08, 0.06, 0.0, 0.0, {41: 0.5, 42: 0.4})] + [g for f in HFE for g in feel_gait(HND, f[0], f[4], 0.14, {5: 0.9, 6: 0.8, 8: 0.7})]
+  + [(WLL + '/legF' + n, 'x', -0.55, 0.05, 0.05, 0.25, 0.0 if n == 'L' else 3.14, {1: -0.9 if n == 'R' else 0, 43: -1.5}) for n in 'LR'] + [(WLL + '/headW', 'x', 0.12, 0.06, 0.05, 0.0, 0.0, {41: 0.5, 43: -0.3, 44: -0.5}), (WLL + '/headW/jawW', 'x', 0.62, 0.1, 0.05, 0.0, 0.0, {41: 0.3, 44: 0.35})] + [g for f in WFE[:3] for g in feel_gait(WLL, f[0], f[4], 0.14, {5: 0.9, 6: 0.8, 8: 0.7})], 1)
+
 # ================================================================== weapons that reached through the floor
 def edit(sid, f): SPECS[sid]['parts'] = [q for q in map(f, SPECS[sid]['parts']) if q]; IDS.append(sid)
 edit('re4r_krauser', lambda p: None if p['path'].endswith('/blade') else p)   # knife first; the arm blade is his mutation (mutBlade)
 edit('re4r_el_gigante', lambda p: dict(p, pose=R(0, 1.5, 0, CARRY, 0, 0)) if p['path'].endswith('/club') else p)
 edit('soldat', lambda p: dict(p, cubes=[(c[0], c[1] * 0.6, c[2], c[3], c[4] * 0.6) + tuple(c[5:]) for c in p['cubes']]) if '/drill' in p['path'] else p)
+
+edit('colmillos', lambda p: None if p['path'].split('/')[-1] in ('spines', 'spines2', 'horns', 'tent') else p)   # a wolf ...
+SPECS['colmillos']['parts'] += [A('body/chest/backT%d' % k, R(1.6 * x, -3, -7 + 1.5 * k, 2.5 - 0.25 * k, 0, 0.35 * x), (-0.55, 0, -0.55, 1.1, 9, 1.1, 'tn')) for k, x in enumerate((-1, 1, -0.6, 0.8))] + [A('body/chest/backT%d/tipT%d' % (k, k), R(0, 8.6, 0, -0.9, 0, 0), (-0.4, 0, -0.4, 0.8, 9, 0.8, 'tn')) for k in range(4)]
+cm.VIS['colmillos'] = [('body/chest/backT%d' % k, 'move == 40') for k in range(4)]   # ... until the Plaga lashes out of its back
 
 if __name__ == '__main__':
     for i in sys.argv[1:] or IDS: vgen(SPECS[i])

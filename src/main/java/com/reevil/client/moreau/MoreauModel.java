@@ -113,7 +113,7 @@ public class MoreauModel extends MrXModel {
         root.getChild("base").addOrReplaceChild("fish", CubeListBuilder.create()
             .texOffs(4, 100).addBox(-19, -22, -26, 38, 34, 32)
             .texOffs(0, 166).addBox(-15, 4, -28, 30, 12, 34),
-            PartPose.offset(0, 0, 0));
+            PartPose.offset(0, -5.6f, 0));
         root.getChild("base").getChild("fish").addOrReplaceChild("fHead", CubeListBuilder.create()
             .texOffs(128, 166).addBox(-17, -16, -20, 34, 18, 22)
             .texOffs(0, 212).addBox(-13, 0, -17, 26, 4, 18),

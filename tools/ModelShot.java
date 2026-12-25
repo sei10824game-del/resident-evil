@@ -191,7 +191,8 @@ public class ModelShot {
                     for (Class<?> k = ec; dm == null; k = k.getSuperclass()) try { dm = k.getDeclaredMethod("defineSynchedData"); } catch (NoSuchMethodException x) { }
                     dm.setAccessible(true); dm.invoke(e);
                     try { ((com.reevil.entity.BioMonster) e).setMut(vars.get("mut")); } catch (NullPointerException poseless) { }   // the value is stored; only the hitbox refresh needs a real entity
-                    ((com.reevil.entity.BioMonster) e).setForm(vars.get("form"));
+                    try { ((com.reevil.entity.BioMonster) e).setForm(vars.get("form")); } catch (NullPointerException poseless) { }
+                    if (e instanceof com.reevil.entity.tyrant.TyrantEntity t) t.getEntityData().set(com.reevil.entity.tyrant.TyrantEntity.DATA_DORMANT, false);
                     if (vars.get("move") > 0) {   // attack pose: move id at pct% of its clip
                         var ed = ((net.minecraft.world.entity.Entity) e).getEntityData(); int[] val = {vars.get("move"), pct, 100}; String[] fn = {"DATA_MOVE", "DATA_MOVE_TICK", "DATA_MOVE_DUR"};
                         for (int i = 0; i < 3; i++) { Field f = com.reevil.entity.BioMonster.class.getDeclaredField(fn[i]); f.setAccessible(true); ed.set((net.minecraft.network.syncher.EntityDataAccessor<Integer>) f.get(null), val[i]); }

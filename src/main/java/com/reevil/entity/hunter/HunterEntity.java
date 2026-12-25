@@ -171,7 +171,7 @@ public class HunterEntity extends BioMonster {
                 break;
             case PIN:
                 if (t == 8) leapAt(target, 0.42, 0.6);
-                if (t >= 19 && t <= 52 && target != null && distanceTo(target) < 2.6) {
+                if (t >= 19 && t <= 52 && target != null && gap(target) < 2.6) {
                     // pinned: prey cannot escape while being mauled
                     target.setDeltaMovement(0, Math.min(0, target.getDeltaMovement().y), 0);
                     target.hurtMarked = true;
@@ -180,8 +180,8 @@ public class HunterEntity extends BioMonster {
                 break;
             case DECAP:
                 // stalk forward into scissor range, then drag the prey in ("grab")
-                if (t >= 10 && t < 20 && target != null && distanceTo(target) > 1.5) lunge(0.2, 0);
-                if (t >= 16 && t < 21 && target != null && distanceTo(target) < 3.0) {
+                if (t >= 10 && t < 20 && target != null && gap(target) > 1.5) lunge(0.2, 0);
+                if (t >= 16 && t < 21 && target != null && gap(target) < 3.0) {
                     Vec3 pull = position().subtract(target.position()).multiply(1, 0, 1).normalize().scale(0.12);
                     target.setDeltaMovement(pull.x, target.getDeltaMovement().y, pull.z);
                     target.hurtMarked = true;
@@ -243,7 +243,7 @@ public class HunterEntity extends BioMonster {
             case DECAP: reach = 2.8; break;
             default: reach = m.maxRange + 0.8; break;
         }
-        if (distanceTo(target) > reach + target.getBbWidth() * 0.5) {
+        if (gap(target) > reach + target.getBbWidth() * 0.5) {
             playSound(SoundEvents.PLAYER_ATTACK_NODAMAGE, 0.8f, 0.7f);
             return;
         }

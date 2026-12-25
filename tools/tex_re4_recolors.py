@@ -10,8 +10,8 @@ def colorize(im, black, white, mid=None):
     out = ImageOps.colorize(g, black, white, mid=mid).convert('RGBA'); out.putalpha(a); return out
 def save(im, n): im.save(D + n + '.png'); print(n)
 
-# Colmillos: grey-brown wolf, no glow
-save(colorize(load('cerberus'), (24, 22, 20), (176, 168, 150), (96, 86, 74)), 'colmillos')
+# Colmillos: grey wolf, no glow
+save(colorize(load('cerberus'), (46, 46, 48), (214, 212, 206), (128, 126, 124)), 'colmillos')
 # Novistador: translucent-looking pale insect
 save(colorize(load('giant_moth'), (30, 44, 40), (190, 214, 200), (110, 140, 128)), 'novistador')
 # Regenerador: sallow stitched skin, dark straps

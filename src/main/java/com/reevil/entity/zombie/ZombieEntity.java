@@ -270,7 +270,7 @@ public class ZombieEntity extends BioMonster {
             case GRAB_BITE, ANKLE_BITE -> {
                 int last = m.hitTicks.length - 1;
                 if (i == 0) {
-                    if (target != null && target.isAlive() && distanceTo(target) <= 1.9 + target.getBbWidth() * 0.5) {
+                    if (target != null && target.isAlive() && gap(target) <= 1.9 + target.getBbWidth() * 0.5) {
                         grabbing = true;
                         grabAnchor = target.position();
                         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 3), this);

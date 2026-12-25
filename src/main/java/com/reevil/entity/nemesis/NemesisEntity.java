@@ -57,7 +57,7 @@ public class NemesisEntity extends BioMonster {
     private static final AttackMove M_STAGGER = new AttackMove(STAGGER, "stagger_kneel", 90, new int[]{}, 0, 99, 20, 0).face(0);
     private static final List<AttackMove> F0 = List.of(M_PUNCH, M_COMBO, M_CHOKE, M_KICK, M_WHIP, M_ROCKET);
     private static final List<AttackMove> F1 = List.of(M_PUNCH, M_COMBO, M_CHOKE, M_KICK, M_WHIP, M_ROCKET, M_SNARE);
-    private static final List<AttackMove> F2 = List.of(M_PUNCH, M_COMBO, M_KICK, M_WHIP, M_ROCKET, M_SNARE, M_BARRAGE);
+    private static final List<AttackMove> F2 = List.of(M_PUNCH, M_WHIP, M_SNARE, M_BARRAGE) /* no hands left for the launcher */;
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(getDisplayName(), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
     private final List<double[]> rockets = new ArrayList<>(); // {ticksLeft, x, y, z}
@@ -108,7 +108,8 @@ public class NemesisEntity extends BioMonster {
         return r;
     }
 
-    private boolean shouldMutate() {
+    /** health share at which the next form breaks out */
+    protected boolean shouldMutate() {
         float f = getHealth() / getMaxHealth();
         return (getForm() == 0 && f < 0.6f) || (getForm() == 1 && f < 0.25f);
     }
@@ -215,14 +216,14 @@ public class NemesisEntity extends BioMonster {
                 if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 1.5, getZ(), 4, 0.8, 0.8, 0.8, 0.0);
             }
             case CHOKE -> {
-                if (hitIndex == 0) { if (target != null && distanceTo(target) <= 3.0) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.5f, 0.5f); } }
+                if (hitIndex == 0) { if (target != null && gap(target) <= 3.0) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.5f, 0.5f); } }
                 else if (held != null && held.isAlive()) {
                     if (hitIndex < 3) strike(held, 3f, 0);
                     else { Vec3 f = Vec3.directionFromRotation(0, getYRot()); strike(held, 11f, 0); held.setDeltaMovement(f.x * 1.5, 0.5, f.z * 1.5); held.hurtMarked = true; held = null; playSound(SoundEvents.GENERIC_EXPLODE, 1f, 1.4f); }
                 }
             }
             case SNARE -> {
-                if (hitIndex == 0) { if (target != null && distanceTo(target) <= m.maxRange + 1) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.LEASH_KNOT_PLACE, 1.5f, 0.5f); } }
+                if (hitIndex == 0) { if (target != null && gap(target) <= m.maxRange + 1) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.LEASH_KNOT_PLACE, 1.5f, 0.5f); } }
                 else if (held != null && held.isAlive()) { Vec3 f = Vec3.directionFromRotation(0, getYRot()); strike(held, 12f, 0.3); held.setDeltaMovement(f.x * 0.8, 0.4, f.z * 0.8); held.hurtMarked = true; held = null; }
             }
             case BARRAGE -> {

@@ -231,8 +231,8 @@ public class ChimeraEntity extends BioMonster {
                 break;
             case CHEW:
                 if (target == null) break;
-                if (t < 12 && distanceTo(target) > 1.2) lunge(0.25, 0);
-                if (t == 12) latched = distanceTo(target) < 2.2;
+                if (t < 12 && gap(target) > 1.2) lunge(0.25, 0);
+                if (t == 12) latched = gap(target) < 2.2;
                 if (latched && t >= 12 && t < 58) {
                     Vec3 away = position().subtract(target.position()).multiply(1, 0, 1);
                     if (away.lengthSqr() < 1.0e-4) away = new Vec3(0, 0, 1);
@@ -245,7 +245,7 @@ public class ChimeraEntity extends BioMonster {
                 if (t == 58 && latched) lunge(-0.6, 0.3);
                 break;
             case DROP:
-                if (t >= 13 && t <= 24 && target != null && distanceTo(target) < 1.8) {
+                if (t >= 13 && t <= 24 && target != null && gap(target) < 1.8) {
                     target.setDeltaMovement(0, Math.min(0, target.getDeltaMovement().y), 0);
                     target.hurtMarked = true;
                 }
@@ -260,7 +260,7 @@ public class ChimeraEntity extends BioMonster {
                     if (d.lengthSqr() > 1.0e-4) d = d.normalize().scale(0.42);
                     double vy = horizontalCollision ? 0.3 : getDeltaMovement().y;
                     setDeltaMovement(d.x, vy, d.z);
-                    if (distanceTo(target) < 2.0) setDeltaMovement(0, getDeltaMovement().y, 0);
+                    if (gap(target) < 2.0) setDeltaMovement(0, getDeltaMovement().y, 0);
                 }
                 break;
             case ASCEND: {
@@ -284,7 +284,7 @@ public class ChimeraEntity extends BioMonster {
             case CHEW: reach = latched ? 2.6 : 0; break;
             default: reach = m.maxRange + 0.6; break;
         }
-        if (distanceTo(target) > reach + target.getBbWidth() * 0.5) return;
+        if (gap(target) > reach + target.getBbWidth() * 0.5) return;
         if (!strike(target, m.damage, m.knockback)) return;
         switch (m.id) {
             case DROP:

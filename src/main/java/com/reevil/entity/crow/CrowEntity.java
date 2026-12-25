@@ -191,7 +191,7 @@ public class CrowEntity extends BioMonster {
     protected void onMoveHit(AttackMove m, int i, LivingEntity target) {
         if (target == null) return;
         double reach = (m == M_DIVE ? 1.6 : m == M_TALON ? 1.5 : 1.3) + (target.getBbWidth() + getBbWidth()) * 0.5;
-        if (distanceTo(target) <= reach) strike(target, m.damage, m.knockback);
+        if (gap(target) <= reach) strike(target, m.damage, m.knockback);
     }
 
     @Override

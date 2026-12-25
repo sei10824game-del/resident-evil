@@ -132,11 +132,11 @@ public class GanadoEntity extends BioMonster {
                 if (level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.ITEM_SLIME, getX(), getY() + getBbHeight() * 0.9, getZ(), 30, 0.3, 0.3, 0.3, 0.2);
             }
             case GRAB -> {
-                if (hitIndex == 0) { if (target != null && distanceTo(target) <= 2.3) { held = target; strike(target, m.damage, 0); } }
+                if (hitIndex == 0) { if (target != null && gap(target) <= 2.3) { held = target; strike(target, m.damage, 0); } }
                 else if (held != null && held.isAlive()) { strike(held, hitIndex == 2 ? 6f : 2f, hitIndex == 2 ? 0.6 : 0); if (hitIndex == 2) held = null; playSound(SoundEvents.PLAYER_HURT, 0.9f, 0.6f); }
             }
             case LASH, SCYTHE, PIERCE, SWING, STAB -> {
-                if (target != null && distanceTo(target) <= m.maxRange + 0.9 && strike(target, m.damage * (m.id == SWING && getWeapon() == W_AXE ? 1.3f : 1f), m.knockback)) {
+                if (target != null && gap(target) <= m.maxRange + 0.9 && strike(target, m.damage * (m.id == SWING && getWeapon() == W_AXE ? 1.3f : 1f), m.knockback)) {
                     playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.0f, m.id == LASH ? 0.7f : 1.1f);
                     if (m.id == SWING && getWeapon() == W_TORCH) target.setSecondsOnFire(3);
                 }

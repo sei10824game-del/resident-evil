@@ -76,7 +76,7 @@ public class CerberusEntity extends BioMonster {
         // Window ambush: BioCombatGoal needs line of sight, glass blocks it -> trigger the dive here.
         if (t != null && t.isAlive() && !isMoving() && getMoveCooldown() <= 0 && onGround() && tickCount % 5 == 0
             && level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
-            && distanceTo(t) < 10f && glassBetween(t)) {
+            && gap(t) < 10f && glassBetween(t)) {
             startMove(M_DIVE);
         }
     }
@@ -122,7 +122,7 @@ public class CerberusEntity extends BioMonster {
     }
 
     private boolean inReach(LivingEntity t, double extra) {
-        return distanceTo(t) <= extra + (t.getBbWidth() + getBbWidth()) * 0.5;
+        return gap(t) <= extra + (t.getBbWidth() + getBbWidth()) * 0.5;
     }
 
     private void halt() {

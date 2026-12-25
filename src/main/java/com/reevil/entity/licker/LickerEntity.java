@@ -255,7 +255,7 @@ public class LickerEntity extends BioMonster {
                 } else if (t > 16) snared = null;
                 break;
             case DROP:
-                if (t >= 12 && t <= 22 && target != null && distanceTo(target) < 1.8) {
+                if (t >= 12 && t <= 22 && target != null && gap(target) < 1.8) {
                     target.setDeltaMovement(0, Math.min(0, target.getDeltaMovement().y), 0);
                     target.hurtMarked = true;
                 }
@@ -289,7 +289,7 @@ public class LickerEntity extends BioMonster {
             case DROP: reach = 2.2; break;
             default: reach = m.maxRange + 0.6; break;
         }
-        if (distanceTo(target) > reach + target.getBbWidth() * 0.5) return;
+        if (gap(target) > reach + target.getBbWidth() * 0.5) return;
         if (m.id == GRAB) {
             if (hitIndex == 0) {
                 snared = target;

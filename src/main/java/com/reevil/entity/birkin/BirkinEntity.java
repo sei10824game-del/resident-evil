@@ -158,7 +158,7 @@ public class BirkinEntity extends BioMonster {
             }
             case GRAB -> {
                 if (hitIndex == 0) {
-                    if (target != null && distanceTo(target) <= 3.4) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.5f, 0.4f); }
+                    if (target != null && gap(target) <= 3.4) { held = target; strike(target, m.damage, 0); playSound(SoundEvents.PLAYER_ATTACK_STRONG, 1.5f, 0.4f); }
                 } else if (held != null && held.isAlive()) {
                     if (hitIndex < 3) { strike(held, 4f, 0); playSound(SoundEvents.PLAYER_HURT, 1f, 0.5f); }
                     else {
@@ -177,13 +177,13 @@ public class BirkinEntity extends BioMonster {
                 stomp(m, 3.5);
             }
             case BITE -> {
-                if (target != null && distanceTo(target) <= m.maxRange + 1 && strike(target, m.damage, m.knockback)) {
+                if (target != null && gap(target) <= m.maxRange + 1 && strike(target, m.damage, m.knockback)) {
                     target.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1));
                     playSound(SoundEvents.GENERIC_EAT, 1.5f, 0.4f);
                 }
             }
             case CHARGE -> {
-                if (target != null && distanceTo(target) <= 3.2 && strike(target, m.damage, m.knockback)) playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.4f, 0.5f);
+                if (target != null && gap(target) <= 3.2 && strike(target, m.damage, m.knockback)) playSound(SoundEvents.IRON_GOLEM_ATTACK, 1.4f, 0.5f);
             }
             default -> {
                 super.onMoveHit(m, hitIndex, target);

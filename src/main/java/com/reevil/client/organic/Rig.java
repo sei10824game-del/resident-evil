@@ -25,9 +25,13 @@ public final class Rig {
     /** extra anatomy: an ellipsoid added to (or carved out of) a bone's volume; local pixels */
     static final class Blob {
         final float x, y, z, rx, ry, rz; final boolean carve;
+        float tilt, roll;   // rotation about x and z, for muscles that run diagonally
         Blob(float x, float y, float z, float rx, float ry, float rz, boolean carve) { this.x = x; this.y = y; this.z = z; this.rx = rx; this.ry = ry; this.rz = rz; this.carve = carve; }
         float sdf(float px, float py, float pz) {
-            float ax = (px - x) / rx, ay = (py - y) / ry, az = (pz - z) / rz, k0 = (float) Math.sqrt(ax * ax + ay * ay + az * az), bx = ax / rx, by = ay / ry, bz = az / rz;
+            px -= x; py -= y; pz -= z;
+            if (roll != 0) { float c = (float) Math.cos(roll), q = (float) Math.sin(roll), t = px * c + py * q; py = py * c - px * q; px = t; }
+            if (tilt != 0) { float c = (float) Math.cos(tilt), q = (float) Math.sin(tilt), t = py * c + pz * q; pz = pz * c - py * q; py = t; }
+            float ax = px / rx, ay = py / ry, az = pz / rz, k0 = (float) Math.sqrt(ax * ax + ay * ay + az * az), bx = ax / rx, by = ay / ry, bz = az / rz;
             return k0 < 1e-4f ? -Math.min(rx, Math.min(ry, rz)) : k0 * (k0 - 1) / (float) Math.sqrt(bx * bx + by * by + bz * bz);
         }
     }
@@ -64,7 +68,11 @@ public final class Rig {
             if (shell != null) { float a = shell.sdf(x, y, z) - shellDist, e = round(x - c[0], y - c[1], z - c[2], 0.5f), m = Math.max(0.6f - Math.abs(a - e), 0) / 0.6f; return Math.max(a, e) + m * m * 0.15f; }
             float px = x - c[0], py = y - c[1], pz = z - c[2], s = 1;
             if (gown) {   // flares towards the hem, hangs in folds
-                float t = hem ? 1 : Noise.clamp(py / h[1], -1, 1), an = (float) Math.atan2(pz, px); s = 0.97f + 0.07f * t + 0.035f * (t + 1) * (float) Math.sin(an * 9 + 1.5f * Math.sin(an * 2 + 1)); px /= s; pz /= s;
+                float t = hem ? 1 : Noise.clamp(py / h[1], -1, 1), an = (float) Math.atan2(pz, px); s = hem ? 1.04f : 0.93f + 0.09f * t; s += 0.035f * (t + 1) * (float) Math.sin(an * 9 + 1.5f * Math.sin(an * 2 + 1)); px /= s; pz /= s;
+                if (!hem) {   // cut straight at waist and hem instead of closing like a balloon
+                    float qx = Math.abs(px) - h[0] + r, qz = Math.abs(pz) - h[2] + r, mx = Math.max(qx, 0), mz = Math.max(qz, 0), a = (float) Math.sqrt(mx * mx + mz * mz) + Math.min(Math.max(qx, qz), 0) - r + 0.5f, b = Math.abs(py) - h[1] + 0.5f, ma = Math.max(a, 0), mb = Math.max(b, 0);
+                    return ((float) Math.sqrt(ma * ma + mb * mb) + Math.min(Math.max(a, b), 0) - 0.5f) * Math.min(s, 1);
+                }
             } else if (skull) {   // round cranium, narrower jaw, hollow under the back of the head
                 float t = Noise.clamp(py / h[1], -1, 1), sx = t < 0 ? 1 - 0.05f * t * t : 1 - 0.27f * t * (float) Math.sqrt(t), sz = pz > 0 ? 1 - 0.30f * Math.max(0, t) : 1 - 0.04f * Math.max(0, t);
                 px /= sx; pz /= sz; s = Math.min(sx, sz);
@@ -106,19 +114,24 @@ public final class Rig {
     public final int n;
 
     final String creature;
+    private final Physique.Body body;
 
     public Rig(ModelPart root, String creature) {
-        this.creature = creature;
+        this.creature = creature; Physique.pose(root, creature); body = Physique.of(creature);
         add(root, "", -1, new Matrix4f());
         // ModelPart hides its cubes and children: visit() hands both out with their path
         root.visit(new PoseStack(), (pose, path, i, cube) -> {
             int b = bone(root, path);
-            Box box = new Box(); box.bone = b; box.name = path.substring(path.lastIndexOf('/') + 1);
+            Box box = new Box(); box.bone = b; box.name = path.substring(path.lastIndexOf('/') + 1); if (creature.equals("chimera")) box.name = box.name.replace("blade", "claw");   // a hook of chitin, not a sword
             Capture cap = new Capture(); cube.compile(new PoseStack().last(), cap, 0, 0, 1, 1, 1, 1);
             for (int q = 0; q + 3 < cap.v.size(); q += 4) {
                 float[][] v = {cap.v.get(q), cap.v.get(q + 1), cap.v.get(q + 2), cap.v.get(q + 3)};
                 for (float[] p : v) for (int a = 0; a < 3; a++) { box.lo[a] = Math.min(box.lo[a], p[a]); box.hi[a] = Math.max(box.hi[a], p[a]); }
                 Face f = face(v); if (f != null) box.faces[f.axis * 2 + (f.sign > 0 ? 1 : 0)] = f;
+            }
+            if (body != null) {   // this creature's own thickness, texture and all
+                float[] g = Physique.girth(body, path);
+                for (int a = 0; a < 3; a++) { box.lo[a] *= g[a]; box.hi[a] *= g[a]; for (Face f : box.faces) if (f != null) { f.uc[a] /= g[a]; f.vc[a] /= g[a]; } }
             }
             classify(box); boxes.add(box);
         });
@@ -128,6 +141,7 @@ public final class Rig {
         for (int i = 0; i < n; i++) blobs.add(new ArrayList<>());
         for (String q : paths) sprouts |= q.endsWith("handR/clawD");
         anatomy();
+        if (body != null) for (int i = 0; i < n; i++) { Physique.Bone o = body.bones.get(paths.get(i)); if (o != null) for (float[] v : o.blobs) { Blob q = new Blob(v[0], v[1], v[2], v[3], v[4], v[5], v[8] > 0); q.tilt = v[6]; q.roll = v[7]; blobs.get(i).add(q); } }
         if (skull != null) for (Box b : boxes) if (b.name.equals("helm") && b.kind == Kind.ORGANIC) { for (int a = 0; a < 3; a++) skull.h[a] *= 0.72f; skull.r *= 0.72f; break; }   // must not show through the iron
         fuseEnds();
     }
@@ -194,7 +208,7 @@ public final class Rig {
         else if (POINTED.matcher(b.name).matches() && !MACHINE.matcher(b.name).matches() && lopsided && mid <= 3.1f && max >= 1.5f * mid && min > 0.2f) { b.kind = Kind.TUBE; b.r = 0.1f; }
         else if (min > 0.2f && mid <= 1.35f && max >= 2.5f) { b.kind = Kind.TUBE; b.r = 1f; }
         else if (min <= 1.3f) { b.kind = min > 0.45f && !MACHINE.matcher(b.name).matches() ? Kind.BEVEL : Kind.BOX; b.r = min * 0.40f; }   // paws, toes, teeth, plates: soft edges
-        else if (min > 5 && b.name.matches("(helm|cage).*")) { b.kind = Kind.ORGANIC; b.r = min / 2 * 0.62f; }   // hammered iron grown together with the body
+        else if (min > 5 && b.name.matches("(helm|cage).*") || min > 2.5f && b.name.matches("(cuirass|pauldron|greave|gauntlet|tasset).*")) { b.kind = Kind.ORGANIC; b.r = min / 2 * (b.name.startsWith("cu") ? 0.55f : 0.7f); }   // hammered iron grown together with the body
         else if (MACHINE.matcher(b.name).matches()) { b.kind = Kind.BEVEL; b.r = Math.min(0.9f, min * 0.16f); }
         else {
             b.kind = Kind.ORGANIC;
@@ -239,14 +253,16 @@ public final class Rig {
             if (q.matches("torso|chest|body") && b.size(1) >= b.size(2) && b.size(0) > b.size(2) && (chest == null || b.size(0) * b.size(1) > chest.size(0) * chest.size(1))) chest = b;
         }
         for (Box b : boxes) if (b.kind == Kind.ORGANIC && b.name.startsWith("tumor")) b.egg = 0.85f;
-        if (BULKY.matcher(creature).matches()) for (Box b : boxes) if (b.kind == Kind.ORGANIC && b.size(0) * b.size(1) * b.size(2) > 30) b.egg = b.limb ? 0.3f : 0.55f;
+        float egg = body != null && body.egg >= 0 ? body.egg : BULKY.matcher(creature).matches() ? 0.55f : 0;
+        for (Box b : boxes) if (b.kind == Kind.ORGANIC) { if (b.name.startsWith("egg")) b.egg = 1; else if (egg > 0 && b.size(0) * b.size(1) * b.size(2) > 30) b.egg = Math.max(b.egg, b.limb ? egg * 0.55f : egg); }
         human = hands && legs && skull != null && !HUMAN_NOT.matcher(creature).matches();
         if (!human) { skull = null; return; }
-        boolean gown = false; for (Box b : boxes) if (b.kind == Kind.ORGANIC && b.name.toLowerCase().matches(".*(skirt|dress|gown).*") && Math.min(b.size(0), b.size(2)) > 5) { gown = b.gown = true; b.r = Math.min(b.h[0], b.h[2]) * 0.95f; b.r = Math.min(b.r, b.h[1]); }
+        boolean gown = false; for (Box b : boxes) if (b.kind == Kind.ORGANIC && b.name.toLowerCase().matches(".*(skirt|dress|gown|robe).*") && Math.min(b.size(0), b.size(2)) > 4) { gown = b.gown = true; b.r = Math.min(b.h[0], b.h[2]) * 0.95f; b.r = Math.min(b.r, b.h[1]); }
         face(skull);
+        boolean own = body != null && body.own;   // sculpted by hand: no stock muscles on top
         if (chest != null) {
             chest.trunk = true; boolean hips = false; for (Box b : boxes) hips |= b.name.toLowerCase().matches(".*(base|pelvis|hip|waist|belly|abdomen).*"); if (!hips) chest.waist = 0.25f; float x = chest.h[0], y = chest.h[1], z = chest.h[2], cx = chest.c[0], cy = chest.c[1], cz = chest.c[2]; List<Blob> l = blobs.get(chest.bone);
-            for (int s = -1; s <= 1; s += 2) {
+            if (!own) for (int s = -1; s <= 1; s += 2) {
                 l.add(new Blob(cx + s * 0.44f * x, cy - 0.48f * y, cz - 0.80f * z, 0.44f * x, 0.25f * y, 0.36f * z, false));   // chest
                 l.add(new Blob(cx + s * 0.46f * x, cy - 0.40f * y, cz + 0.80f * z, 0.40f * x, 0.32f * y, 0.32f * z, false));   // shoulder blades
                 l.add(new Blob(cx + s * 0.34f * x, cy - 0.94f * y, cz + 0.12f * z, 0.46f * x, 0.13f * y, 0.62f * z, false));   // neck muscles
@@ -262,6 +278,7 @@ public final class Rig {
             if (b.kind != Kind.ORGANIC || b.longAxis != 1) { if (b.kind == Kind.ORGANIC) hand(b); continue; }
             String q = b.name.toLowerCase(); float x = b.h[0], y = b.h[1], z = b.h[2], cx = b.c[0], cy = b.c[1], cz = b.c[2]; List<Blob> l = blobs.get(b.bone);
             if (y < 1.4f * x) { hand(b); continue; }
+            if (own && !(q.matches(".*shin.*") && !shoes) && !(gown && q.matches(".*(shin|thigh).*"))) continue;
             if (gown && q.matches(".*(shin|thigh).*")) { b.h[0] *= 0.72f; b.h[2] *= 0.72f; b.r *= 0.72f; continue; }
             if (q.matches(".*shin.*")) {
                 if (!shoes) { l.add(new Blob(cx, cy + 0.86f * y, cz - 0.62f * z, 0.92f * x, 0.17f * y, 1.25f * z, false)); l.add(new Blob(cx, cy + 0.74f * y, cz - 0.25f * z, 0.80f * x, 0.22f * y, 0.95f * z, false)); }
@@ -308,25 +325,30 @@ public final class Rig {
         }
     }
 
+    /** most of b's end face at out along axis a lies inside o */
+    private boolean covers(Box b, Box o, int a, float out, Vector3f p) {
+        int u = (a + 1) % 3, v = (a + 2) % 3, hit = 0; float[] q = new float[3];
+        for (int g = 0; g < 9; g++) {
+            q[a] = out; q[u] = b.lo[u] + b.size(u) * (0.2f + 0.3f * (g % 3)); q[v] = b.lo[v] + b.size(v) * (0.2f + 0.3f * (g / 3));
+            inverse.get(o.bone).transformPosition(bind.get(b.bone).transformPosition(p.set(q[0], q[1], q[2])));
+            if (p.x > o.lo[0] - .2f && p.x < o.hi[0] + .2f && p.y > o.lo[1] - .2f && p.y < o.hi[1] + .2f && p.z > o.lo[2] - .2f && p.z < o.hi[2] + .2f) hit++;
+        }
+        return hit >= 6;
+    }
+
     /** Rounded ends would pinch the body at every joint: push an end that is covered by a connected box into that box. */
     private void fuseEnds() {
         Vector3f p = new Vector3f();
         float[][] ext = new float[boxes.size()][6];
         for (int i = 0; i < boxes.size(); i++) {
             Box b = boxes.get(i); if (b.kind != Kind.ORGANIC) continue;
-            for (int s = 0; s < 6; s++) {
-                int a = s / 2, u = (a + 1) % 3, v = (a + 2) % 3; float out = (s & 1) == 1 ? b.hi[a] + 0.35f : b.lo[a] - 0.35f; int best = 0;
-                for (Box o : boxes) {
-                    if (o == b || o.kind != Kind.ORGANIC || b.skull && s != 2 || !(o.bone == b.bone || parent.get(o.bone) == b.bone || parent.get(b.bone) == o.bone)) continue;
-                    int hit = 0;
-                    for (int g = 0; g < 9; g++) {
-                        float[] q = new float[3]; q[a] = out; q[u] = b.lo[u] + b.size(u) * (0.2f + 0.3f * (g % 3)); q[v] = b.lo[v] + b.size(v) * (0.2f + 0.3f * (g / 3));
-                        inverse.get(o.bone).transformPosition(bind.get(b.bone).transformPosition(p.set(q[0], q[1], q[2])));
-                        if (p.x > o.lo[0] - .2f && p.x < o.hi[0] + .2f && p.y > o.lo[1] - .2f && p.y < o.hi[1] + .2f && p.z > o.lo[2] - .2f && p.z < o.hi[2] + .2f) hit++;
-                    }
-                    best = Math.max(best, hit);
+            for (Box o : boxes) {
+                if (o == b || o.kind != Kind.ORGANIC || !(o.bone == b.bone || parent.get(o.bone) == b.bone || parent.get(b.bone) == o.bone)) continue;
+                for (int a = 0; a < 3; a++) {
+                    boolean lo = covers(b, o, a, b.lo[a] - 0.35f, p), hi = covers(b, o, a, b.hi[a] + 0.35f, p); if (lo == hi) continue;   // both ends inside: o is worn over b (plate, vest), nothing to push into
+                    int s = a * 2 + (hi ? 1 : 0); if (b.skull && s != 2 || b.hand != 0 && s == 3) continue;
+                    ext[i][s] = Math.min(b.r * 0.75f, b.size(a) * 0.3f);
                 }
-                if (best >= 6 && !(b.hand != 0 && s == 3)) ext[i][s] = Math.min(b.r * 0.75f, b.size(a) * 0.3f);
             }
         }
         for (int i = 0; i < boxes.size(); i++) for (int a = 0; a < 3; a++) {
