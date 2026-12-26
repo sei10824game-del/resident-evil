@@ -15,7 +15,9 @@ import net.minecraft.resources.ResourceLocation;
 public class JavoModel extends GanadoModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "javo"), "main");
     public JavoModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() {
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 216); }
+    /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
+    public static MeshDefinition ownMesh() {
         MeshDefinition mesh = GanadoModel.mesh();
         PartDefinition root = mesh.getRoot();
         root.getChild("base").getChild("torso").getChild("neck").getChild("head").addOrReplaceChild("eyes", CubeListBuilder.create()
@@ -99,6 +101,17 @@ public class JavoModel extends GanadoModel {
         root.getChild("base").addOrReplaceChild("mChr", CubeListBuilder.create()
             .texOffs(74, 160).addBox(-6, -26, -5, 12, 28, 10),
             PartPose.ZERO);
-        return LayerDefinition.create(mesh, 128, 200);
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").addOrReplaceChild("smg", CubeListBuilder.create()
+            .texOffs(0, 198).addBox(-0.8f, -1.3f, -6, 1.6f, 2.4f, 8)
+            .texOffs(20, 198).addBox(-0.4f, -0.8f, -10, 0.8f, 0.8f, 4)
+            .texOffs(30, 198).addBox(-0.6f, 1, -4.4f, 1.2f, 4.6f, 1.6f)
+            .texOffs(38, 198).addBox(-0.6f, 0.8f, -0.6f, 1.2f, 3, 1.4f)
+            .texOffs(46, 198).addBox(-0.5f, -1, 2, 1, 1.4f, 4),
+            PartPose.offsetAndRotation(0, 2, -1, -1.5f, 0, 0));
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").addOrReplaceChild("machete", CubeListBuilder.create()
+            .texOffs(56, 198).addBox(-0.6f, -2, -0.6f, 1.2f, 3.4f, 1.2f)
+            .texOffs(64, 198).addBox(-0.35f, 1.2f, -1.1f, 0.7f, 10, 2.2f),
+            PartPose.offsetAndRotation(0f, 1.5f, 0f, -1.6f, 0f, 0f));
+        return mesh;
     }
 }

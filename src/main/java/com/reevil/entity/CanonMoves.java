@@ -47,6 +47,7 @@ public final class CanonMoves {
     private static final Map<String, List<Consumer<BioMonster>>> PASSIVES = new HashMap<>();
     private static final Map<List<AttackMove>, Map<String, List<AttackMove>>> MERGED = new IdentityHashMap<>();
     private static final Set<String> REPLACE = new HashSet<>();
+    private static final Map<String, Predicate<BioMonster>> OWN = new HashMap<>();
     private static final Map<String, List<BiFunction<BioMonster, DamageSource, Float>>> DMG = new HashMap<>();
     private static final Map<String, List<BiConsumer<BioMonster, DamageSource>>> HURT = new HashMap<>();
     private static final Map<String, List<Consumer<BioMonster>>> DEATH = new HashMap<>();
@@ -55,6 +56,8 @@ public final class CanonMoves {
 
     // ------------------------------------------------------------------ registry
     public static Def add(String entity, AttackMove m) { Def d = new Def(m); DEFS.computeIfAbsent(entity, k -> new ArrayList<>()).add(d); return d; }
+    /** while the predicate holds the creature is a different body (dragon, machine, beast): nothing inherited fits it any more. */
+    public static void ownBody(String entity, Predicate<BioMonster> p) { OWN.put(entity, p); }
     /** this creature uses ONLY its canon moves (the inherited ones do not fit it). */
     public static void replaceBase(String entity) { REPLACE.add(entity); }
     public static void damage(String entity, BiFunction<BioMonster, DamageSource, Float> f) { DMG.computeIfAbsent(entity, k -> new ArrayList<>()).add(f); }
@@ -69,11 +72,20 @@ public final class CanonMoves {
         return null;
     }
 
+    /** Moves of the creature's current body: inherited ones + canon ones; REPLACE drops the inherited ones, an OWN body drops even the remake ones (they belong to the human shape). */
     public static synchronized List<AttackMove> merge(BioMonster s, List<AttackMove> base) {
-        List<Def> l = DEFS.get(key(s));
-        if (l != null && REPLACE.contains(key(s))) return MERGED.computeIfAbsent(base, b -> new HashMap<>()).computeIfAbsent(key(s), k -> { List<AttackMove> r = new ArrayList<>(); for (AttackMove m : base) if (m.id >= 30) r.add(m); for (Def d : l) r.add(d.move); return List.copyOf(r); });   // remake moves (30+) are canon, too
-        if (l == null || base.size() < 2) return base;
-        return MERGED.computeIfAbsent(base, b -> new HashMap<>()).computeIfAbsent(key(s), k -> { List<AttackMove> r = new ArrayList<>(base); for (Def d : l) r.add(d.move); return List.copyOf(r); });
+        String id = key(s);
+        List<Def> l = DEFS.get(id);
+        if (l == null) return base;
+        Predicate<BioMonster> own = OWN.get(id);
+        boolean body = own != null && own.test(s), repl = REPLACE.contains(id);
+        if (!body && !repl && base.size() < 2) return base;   // crawling, feigning...: one move only
+        return MERGED.computeIfAbsent(base, b -> new HashMap<>()).computeIfAbsent(body ? id + "*" : id, k -> {
+            List<AttackMove> r = new ArrayList<>();
+            if (!body) for (AttackMove m : base) if (!repl || m.id >= 30) r.add(m);
+            for (Def d : l) r.add(d.move);
+            return List.copyOf(r);
+        });
     }
 
     // ------------------------------------------------------------------ dispatch from BioMonster

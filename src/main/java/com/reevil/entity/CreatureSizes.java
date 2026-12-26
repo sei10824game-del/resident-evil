@@ -99,6 +99,7 @@ public final class CreatureSizes {
     );
     /** bodies of later stages, key creature:stage, same layout */
     private static final Map<String, float[]> STAGES = Map.ofEntries(
+        Map.entry("jack_baker:m2", new float[]{3.6f, 5.0f, 1.472f, 1.472f}),
         Map.entry("dimitrescu:m1", new float[]{4.2f, 5.8f, 1.299f, 1.299f}),
         Map.entry("heisenberg:m1", new float[]{4.6f, 8.6f, 2.302f, 2.302f}),
         Map.entry("moreau:m1", new float[]{5.6f, 6.0f, 2.094f, 2.094f}),

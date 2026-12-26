@@ -623,6 +623,56 @@ edit('colmillos', lambda p: None if p['path'].split('/')[-1] in ('spines', 'spin
 SPECS['colmillos']['parts'] += [A('body/chest/backT%d' % k, R(1.6 * x, -3, -7 + 1.5 * k, 2.5 - 0.25 * k, 0, 0.35 * x), (-0.55, 0, -0.55, 1.1, 9, 1.1, 'tn')) for k, x in enumerate((-1, 1, -0.6, 0.8))] + [A('body/chest/backT%d/tipT%d' % (k, k), R(0, 8.6, 0, -0.9, 0, 0), (-0.4, 0, -0.4, 0.8, 9, 0.8, 'tn')) for k in range(4)]
 cm.VIS['colmillos'] = [('body/chest/backT%d' % k, 'move == 40') for k in range(4)]   # ... until the Plaga lashes out of its back
 
+# J'avo (RE6) go armed: every other one with a submachine gun, the rest with a machete - until the arm itself mutates
+JH = 'base/torso/armR/foreR/handR/'; SPECS['javo']['sty'].update(gn=D(c=(44, 46, 52), n=0.06), gm=D(c=(86, 90, 98), n=0.06), bd=D(c=(168, 172, 178), n=0.1, d='metal'), gp=D(c=(52, 38, 28), n=0.08))
+SPECS['javo']['parts'] += [A(JH + 'smg', 'PartPose.offsetAndRotation(0, 2, -1, -1.5f, 0, 0)', (-0.8, -1.3, -6, 1.6, 2.4, 8, 'gn'), (-0.4, -0.8, -10, 0.8, 0.8, 4, 'gm'), (-0.6, 1, -4.4, 1.2, 4.6, 1.6, 'gn'), (-0.6, 0.8, -0.6, 1.2, 3, 1.4, 'gp'), (-0.5, -1, 2, 1, 1.4, 4, 'gm')),
+                           grip('machete', (-0.6, -2, -0.6, 1.2, 3.4, 1.2, 'gp'), (-0.35, 1.2, -1.1, 0.7, 10, 2.2, 'bd'))]
+cm.VIS['javo'] = cm.VIS['javo'] + [(JH + 'smg', 'e.getId() % 2 == 0 && (mut & 15) == 0'), (JH + 'machete', 'e.getId() % 2 != 0 && (mut & 15) == 0')]; IDS.append('javo')
+
+# Mutated Jack (RE7 boat house): a storey-high heap of mould on two dragging arms, his own face stuck in front of it, orange nodules all over - the weak spots
+JR = 'base/jmass'; JM = D(c=(52, 48, 48), n=0.14, d='veins', vc=(26, 22, 24)); JM2 = D(c=(98, 74, 66), n=0.14, d='veins', vc=(58, 34, 34)); JOR = D(c=(246, 142, 34), n=0.06, d='eye'); JFE = [('jfA', -6, -20, 6, 2.4, 0.7), ('jfB', 7, -19, 6, 2.4, -0.7), ('jfC', 0, -24, 5, 2.2, 0.0)]
+jmass = [A(JR, 'PartPose.offset(0, -6, 0)', (-3, -3, -3, 6, 6, 6, 'jm'))] + eggs(JR, (0, 9, 4, 13, 12, 14, 'jm'), (0, -7, -1, 12.4, 12, 10.6, 'jm'), (2, -18, 3, 9.4, 8.4, 8.6, 'j2'), (0, 13, 15, 9, 8.6, 9, 'j2'), (-11, -11, -2, 6.6, 7.4, 7.2, 'j2'), (11.4, -12, -2, 7.4, 8, 7.4, 'jm')) \
+ + [A(JR + '/neckJ', R(-1, -16, -8, 0.6, 0, 0.12), (-3.6, -6, -3.6, 7.2, 9, 7.2, 'j2')), A(JR + '/neckJ/faceJ', R(0, -5, -1, -0.5, 0, 0), (-4, -8.4, -4.2, 8, 8.6, 8.4, 'fc')), A(JR + '/neckJ/faceJ/hairJ', Z, (-4.5, -7.6, 0.8, 9, 6, 4, 'gh'), (-3, -1.6, -5, 6, 3, 2.2, 'gh')),
+    A(JR + '/mawJ', Z, (-4.6, -8, -12.4, 9.2, 13, 4, 'jo'), *[(q * 4.8 - 0.8, -8 + 2.6 * k, -14.4, 1.6, 1.4, 5, 'jb') for q in (1, -1) for k in range(5)])] \
+ + both(JR + '/legF%s', lambda q: R(13.6 * q, -12, -3, -0.5, 0, -0.42 * q), (-4, -3, -4, 8, 21, 8, 'jm')) + both(JR + '/legF%s/lowF%s', lambda q: R(0, 16.6, 0, -0.32, 0, 0.40 * q), (-3.4, 0, -3.4, 6.8, 19, 6.8, 'j2')) \
+ + both(JR + '/legF%s/lowF%s/pawF%s', lambda q: R(0, 17.6, 0, 0.75, 0, 0), (-4, 0, -5, 8, 4, 8, 'jm'), *claws((-2.8, 0, 2.8), 1.4, -4, 1.3, 6, 'jb')) \
+ + both(JR + '/armS%s', lambda q: R(8.6 * q, 1, -9, -0.95, 0, -0.55 * q), (-1.7, -1, -1.7, 3.4, 11, 3.4, 'sk')) + both(JR + '/armS%s/foreS%s', lambda q: R(0, 9.4, 0, -0.8, 0, 0.5 * q), (-1.4, 0, -1.4, 2.8, 10, 2.8, 'sk'), *[(x, 9, -0.4, 0.7, 4, 0.8, 'jb') for x in (-1.4, -0.35, 0.7)]) \
+ + both(JR + '/legB%s', lambda q: R(8.6 * q, 14, 12, 0.25, 0, -0.3 * q), (-3.4, -3, -3.4, 6.8, 9, 6.8, 'jm')) + both(JR + '/legB%s/lowB%s', lambda q: R(0, 4.6, 0, -0.4, 0, 0.3 * q), (-2.8, 0, -4, 5.6, 6.6, 7, 'j2')) \
+ + [A(JR + '/orbsJ', Z)] + eggs(JR + '/orbsJ', *[(x, y, z, r, r, r, 'jy') for x, y, z, r in ((-8, -1, -9.4, 3), (8.6, 5, -8.4, 3.4), (-12, -16, -6.6, 2.7), (8, -23, -2.4, 3), (-6.4, 14, -8, 2.9), (13, -4, 5, 3), (3, -14, -10.6, 2.4), (-9, 6, 11, 3.2))])
+for f in JFE: jmass += feeler(JR, *f, segs=4, l=9, w=3, c='jm')
+sp = SPECS['jack_baker']; sp['parts'] = [q for q in sp['parts'] if q['path'].split('/')[-1] not in ('maw', 'tendL', 'tendR')]; hips = [c for q in sp['parts'] if q['path'] == 'base' for c in q['cubes']]
+sp['parts'] = [dict(q, cubes=[]) if q['path'] == 'base' else q for q in sp['parts']] + ([A('base/hipsM', Z, *hips)] if hips else []) + jmass; sp['sty'].update(jm=JM, j2=JM2, jo=D(c=(112, 22, 26), n=0.12, d='mouth'), jb=D(c=(206, 194, 164), n=0.08, d='spike'), jy=JOR); sp['W'] = 256
+cm.VIS['jack_baker'] = [v for v in cm.VIS['jack_baker'] if v[0].split('/')[-1] not in ('maw', 'tendL', 'tendR', 'mass', 'lump')] + [(JR, 'mut == 2')] + [(h, 'mut != 2') for h in ('base/hipsM', 'base/torso', 'base/thighL', 'base/thighR')]
+cm.GAIT['jack_baker'] = walk4(JR, dict(F=-0.5, B=0.25), 0.4, {}) + [(JR + '/neckJ', 'x', 0.6, 0.06, 0.06, 0.05, 0.0, {}), (JR + '/neckJ/faceJ', 'z', 0.0, 0.10, 0.04, 0.0, 0.0, {})] + [g for f in JFE for g in feel_gait(JR, f[0], f[4], 0.15, {})] + [(JR + '/armS' + n, 'x', -0.95, 0.12, 0.09, 0.05, 0.0 if n == 'L' else 1.7, {}) for n in 'LR']
+IDS.append('jack_baker')
+
+# Lady Dimitrescu's claws slide out of her fingertips only for the blows that use them
+SPECS['dimitrescu']['sty']['cw'] = D(c=(196, 188, 172), n=0.08, d='spike')
+SPECS['dimitrescu']['parts'] += [A('base/torso/arm%s/fore%s/hand%s/talons%s' % (n, n, n, n), R(0, 2.6, 0, -0.12, 0, 0), *[(-1.7 + 0.95 * k, 0, -0.5, 0.55, 12.5 - abs(k - 1.4) * 1.2, 1.0, 'cw') for k in range(4)]) for n in 'LR']
+cm.VIS['dimitrescu'] = cm.VIS.get('dimitrescu', []) + [('base/torso/arm%s/fore%s/hand%s/talons%s' % (n, n, n, n), 'mut == 0 && (move == 40 || move == 48 || move == 50 || move == 51)') for n in 'LR']; IDS.append('dimitrescu')
+
+# mould and Uroboros tentacle out of the right hand, there for that blow only (the nemesis rig has its own)
+WHIP = 'base/torso/armR/foreR/handR'
+def whip(sid, col, cond, n=5, l=8.5, w=2.6):
+    sp = SPECS[sid]; sp['parts'] = [q for q in sp['parts'] if '/whip0' not in q['path']]; sp['sty']['wh'] = V(*col, n=0.14)
+    sp['parts'] += [A(WHIP + ''.join('/whip%d' % j for j in range(k + 1)), R(0, 2 if k == 0 else l - 0.7, 0, 0.1, 0, 0), (-(w - 0.42 * k) / 2, 0, -(w - 0.42 * k) / 2, w - 0.42 * k, l, w - 0.42 * k, 'wh')) for k in range(n)]
+    cm.VIS[sid] = cm.VIS.get(sid, []) + [(WHIP + '/whip0', cond)]
+    if sid not in IDS: IDS.append(sid)
+whip('eveline', (34, 32, 34), 'move == 42'); whip('wesker', (44, 34, 36), 'mut == 1 && move == 41', n=6, l=9, w=3.2)
+# Mendez: the back limbs are as long as he is tall, three joints and a hook
+mz = SPECS['mendez']; mz['parts'] = [q for q in mz['parts'] if '/bk' not in q['path']]; mz['sty']['bh'] = D(c=(206, 192, 164), n=0.08, d='spike')
+mz['parts'] += both('base/torso/bk%s', lambda q: R(3 * q, -8, 3, 0.6, 0.35 * q, 0), (-1.5, -1.5, 0, 3, 3, 13, 'f2')) + both('base/torso/bk%s/s2', lambda q: R(0, 0, 12.4, -1.0, 0, 0), (-1.2, -1.2, 0, 2.4, 2.4, 15, 'f2')) + both('base/torso/bk%s/s2/s3', lambda q: R(0, 0, 14.4, -0.7, 0, 0), (-0.9, -0.9, 0, 1.8, 1.8, 7, 'f2'), (-0.5, -0.5, 6, 1, 1, 6, 'bh'))
+if 'mendez' not in IDS: IDS.append('mendez')
+
+# Miranda (RE8), spider shape: three pairs of black legs carry her and stab; the lower wings fold into them
+mi = SPECS['miranda']; mi['parts'] = [q for q in mi['parts'] if '/spL' not in q['path'] and '/spR' not in q['path']]; mi['sty'].update(sl=V(38, 34, 38, n=0.14), sb=D(c=(118, 104, 92), n=0.08, d='spike'))
+SPID = [(k, z, ry) for k, z, ry in ((0, 0, 0.75), (1, 2, 0.05), (2, 4, -0.65))]
+for k, z, ry in SPID:
+    P_ = 'base/sp%s' + str(k); mi['parts'] += both(P_, lambda q: R(3.4 * q, -7, z, 0, ry * q, -2.15 * q), (-1.6, 0, -1.6, 3.2, 21, 3.2, 'sl')) + both(P_ + '/sq%s' + str(k), lambda q: R(0, 20.2, 0, 0, 0, 1.75 * q), (-1.3, 0, -1.3, 2.6, 23, 2.6, 'sl')) + both(P_ + '/sq%s' + str(k) + '/sr%s' + str(k), lambda q: R(0, 22.2, 0, 0, 0, 0.3 * q), (-0.8, 0, -0.8, 1.6, 12, 1.6, 'sb'))
+cm.VIS['miranda'] = [v for v in cm.VIS['miranda'] if '/sp' not in v[0] and '/wingC' not in v[0]] + [('base/torso/wingC' + n, 'mut == 1') for n in 'LR'] + [('base/sp%s%d' % (n, k), 'mut == 2') for n in 'LR' for k in range(3)]
+cm.GAIT['miranda'] = [('base/sp%s%d' % (n, k), 'y', (1 if n == 'L' else -1) * ry, 0.03, 0.06, 0.32, k * 2.1 + (0 if n == 'L' else 3.14), {}) for n in 'LR' for k, z, ry in SPID]
+if 'miranda' not in IDS: IDS.append('miranda')
+
 if __name__ == '__main__':
     for i in sys.argv[1:] or IDS: vgen(SPECS[i])
     import json; json.dump({'VIS': cm.VIS, 'SPIN': cm.SPIN, 'SWING': cm.SWING, 'HOLD': cm.HOLD, 'GAIT': cm.GAIT}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'canon_vis.json'), 'w'), indent=1)

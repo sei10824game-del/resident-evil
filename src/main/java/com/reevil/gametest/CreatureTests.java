@@ -355,4 +355,25 @@ public class CreatureTests {
             if (gone >= 6 && gone < 80 && floor && x > 12) h.succeed(); else h.fail(id + " broken blocks=" + gone + " floor=" + floor + " x=" + x + " move=" + g.getMoveId());
         });
     }
+    /** every transformed body fights with several attacks of its own and with none of the human shape's */
+    @GameTest(template = "empty", timeoutTicks = 60) public static void transformedBodiesOwnAttacks(GameTestHelper h) {
+        flat(h);
+        String[] stages = {"simmons 0 1 centaur_claw", "simmons 0 2 devour", "simmons 0 3 toxic_glob", "nemesis 0 2 body_slam", "re2r_nemesis 0 2 rib_scissor", "re3r_nemesis 0 1 foreclaw_swipe", "re3r_nemesis 0 2 claw_sweep", "dimitrescu 1 0 dragon_bite",
+            "heisenberg 1 0 saw_sweep", "moreau 1 0 lunge_bite", "krauser 1 0 double_roundhouse", "re4r_krauser 1 0 lunging_stab", "mendez 1 0 talon_rake", "jack_baker 2 0 arm_smash_combo", "saddler 1 0 leg_trample"};
+        java.util.Set<String> human = java.util.Set.of("punch", "jab_hook", "haymaker", "throat_choke", "kick", "stomp_kick", "claw", "staff_punch", "rocket_launcher", "machine_gun_burst", "flamethrower", "knife_slash", "bow_shot", "hammer_swing", "hammer_toss", "shovel_swing", "crushing_grab_slam", "barrage_swing");
+        for (String st : stages) {
+            String[] a = st.split(" "); BioMonster m = (BioMonster) h.spawn(ent(a[0]), new BlockPos(12, 1, 12)); m.setNoAi(true); m.setMut(Integer.parseInt(a[1])); m.setForm(Integer.parseInt(a[2]));
+            var names = m.allMoves().stream().filter(v -> com.reevil.entity.CanonMoves.can(m, v)).map(v -> v.name).toList(); m.discard();
+            if (names.size() < 3 || !names.contains(a[3]) || names.stream().anyMatch(human::contains)) { h.fail(st + ": " + names); return; }
+        }
+        h.succeed();
+    }
+    /** the mould and the C-virus carry no Plaga; a cultist's neck hatches the bladed one */
+    @GameTest(template = "empty", timeoutTicks = 200) public static void onlyPlagaHostsHatch(GameTestHelper h) {
+        flat(h);
+        java.util.Map<String, BioMonster> all = new java.util.HashMap<>(); int k = 0;
+        for (String id : new String[]{"molded", "molded_fang", "molded_eyeless", "blade_molded", "arm_molded", "javo", "zealot"}) { BioMonster m = (BioMonster) h.spawn(ent(id), new BlockPos(3 + 3 * k++, 1, 12)); m.addTag("reevil_iso"); all.put(id, m); }
+        for (int t = 1; t < 120; t++) h.runAfterDelay(t, () -> all.values().forEach(m -> { m.setHealth(m.getMaxHealth() * 0.45f); m.invulnerableTime = 0; m.hurt(m.damageSources().generic(), 4f); }));
+        h.runAfterDelay(170, () -> { for (var e : all.entrySet()) if (e.getValue().getForm() != (e.getKey().equals("zealot") ? 2 : 0)) { h.fail(e.getKey() + " form " + e.getValue().getForm()); return; } h.succeed(); });
+    }
 }

@@ -24,6 +24,10 @@
    [
     "base/torso/armR/foreR/handR/magnum",
     "move == 43"
+   ],
+   [
+    "base/torso/armR/foreR/handR/whip0",
+    "mut == 1 && move == 41"
    ]
   ],
   "jack_baker": [
@@ -36,20 +40,24 @@
     "mut == 1"
    ],
    [
-    "base/torso/maw",
+    "base/jmass",
     "mut == 2"
    ],
    [
-    "base/torso/tendL",
-    "mut == 2"
+    "base/hipsM",
+    "mut != 2"
    ],
    [
-    "base/torso/tendR",
-    "mut == 2"
+    "base/torso",
+    "mut != 2"
    ],
    [
-    "base/torso/lump",
-    "mut == 2"
+    "base/thighL",
+    "mut != 2"
+   ],
+   [
+    "base/thighR",
+    "mut != 2"
    ]
   ],
   "fat_molded": [
@@ -288,6 +296,14 @@
    [
     "base/mChr",
     "((mut >> 12) & 15) == 4"
+   ],
+   [
+    "base/torso/armR/foreR/handR/smg",
+    "e.getId() % 2 == 0 && (mut & 15) == 0"
+   ],
+   [
+    "base/torso/armR/foreR/handR/machete",
+    "e.getId() % 2 != 0 && (mut & 15) == 0"
    ]
   ],
   "mendez": [
@@ -340,6 +356,14 @@
    [
     "base/torso",
     "mut != 1"
+   ],
+   [
+    "base/torso/armL/foreL/handL/talonsL",
+    "mut == 0 && (move == 40 || move == 48 || move == 50 || move == 51)"
+   ],
+   [
+    "base/torso/armR/foreR/handR/talonsR",
+    "mut == 0 && (move == 40 || move == 48 || move == 50 || move == 51)"
    ]
   ],
   "heisenberg": [
@@ -407,11 +431,35 @@
    ],
    [
     "base/torso/wingCL",
-    "mut >= 1"
+    "mut == 1"
    ],
    [
     "base/torso/wingCR",
-    "mut >= 1"
+    "mut == 1"
+   ],
+   [
+    "base/spL0",
+    "mut == 2"
+   ],
+   [
+    "base/spL1",
+    "mut == 2"
+   ],
+   [
+    "base/spL2",
+    "mut == 2"
+   ],
+   [
+    "base/spR0",
+    "mut == 2"
+   ],
+   [
+    "base/spR1",
+    "mut == 2"
+   ],
+   [
+    "base/spR2",
+    "mut == 2"
    ]
   ],
   "uroboros": [
@@ -560,6 +608,12 @@
    [
     "body/chest/backT3",
     "move == 40"
+   ]
+  ],
+  "eveline": [
+   [
+    "base/torso/armR/foreR/handR/whip0",
+    "move == 42"
    ]
   ]
  },
@@ -2460,6 +2514,240 @@
     0.1,
     0.06,
     1.6,
+    {}
+   ]
+  ],
+  "jack_baker": [
+   [
+    "base/jmass/legFL",
+    "x",
+    -0.5,
+    0.0,
+    0.05,
+    0.4,
+    0.0,
+    {}
+   ],
+   [
+    "base/jmass/legFR",
+    "x",
+    -0.5,
+    0.0,
+    0.05,
+    0.4,
+    3.14,
+    {}
+   ],
+   [
+    "base/jmass/legBL",
+    "x",
+    0.25,
+    0.0,
+    0.05,
+    0.4,
+    3.14,
+    {}
+   ],
+   [
+    "base/jmass/legBR",
+    "x",
+    0.25,
+    0.0,
+    0.05,
+    0.4,
+    0.0,
+    {}
+   ],
+   [
+    "base/jmass/neckJ",
+    "x",
+    0.6,
+    0.06,
+    0.06,
+    0.05,
+    0.0,
+    {}
+   ],
+   [
+    "base/jmass/neckJ/faceJ",
+    "z",
+    0.0,
+    0.1,
+    0.04,
+    0.0,
+    0.0,
+    {}
+   ],
+   [
+    "base/jmass/jfA0",
+    "x",
+    2.4,
+    0.15,
+    0.08,
+    0.06,
+    0.0,
+    {}
+   ],
+   [
+    "base/jmass/jfA0/jfA1",
+    "x",
+    -0.34,
+    0.15,
+    0.09,
+    0.06,
+    0.8,
+    {}
+   ],
+   [
+    "base/jmass/jfA0/jfA1/jfA2",
+    "x",
+    -0.34,
+    0.15,
+    0.1,
+    0.06,
+    1.6,
+    {}
+   ],
+   [
+    "base/jmass/jfB0",
+    "x",
+    2.4,
+    0.15,
+    0.08,
+    0.06,
+    0.0,
+    {}
+   ],
+   [
+    "base/jmass/jfB0/jfB1",
+    "x",
+    -0.34,
+    0.15,
+    0.09,
+    0.06,
+    0.8,
+    {}
+   ],
+   [
+    "base/jmass/jfB0/jfB1/jfB2",
+    "x",
+    -0.34,
+    0.15,
+    0.1,
+    0.06,
+    1.6,
+    {}
+   ],
+   [
+    "base/jmass/jfC0",
+    "x",
+    2.2,
+    0.15,
+    0.08,
+    0.06,
+    0.0,
+    {}
+   ],
+   [
+    "base/jmass/jfC0/jfC1",
+    "x",
+    -0.34,
+    0.15,
+    0.09,
+    0.06,
+    0.8,
+    {}
+   ],
+   [
+    "base/jmass/jfC0/jfC1/jfC2",
+    "x",
+    -0.34,
+    0.15,
+    0.1,
+    0.06,
+    1.6,
+    {}
+   ],
+   [
+    "base/jmass/armSL",
+    "x",
+    -0.95,
+    0.12,
+    0.09,
+    0.05,
+    0.0,
+    {}
+   ],
+   [
+    "base/jmass/armSR",
+    "x",
+    -0.95,
+    0.12,
+    0.09,
+    0.05,
+    1.7,
+    {}
+   ]
+  ],
+  "miranda": [
+   [
+    "base/spL0",
+    "y",
+    0.75,
+    0.03,
+    0.06,
+    0.32,
+    0.0,
+    {}
+   ],
+   [
+    "base/spL1",
+    "y",
+    0.05,
+    0.03,
+    0.06,
+    0.32,
+    2.1,
+    {}
+   ],
+   [
+    "base/spL2",
+    "y",
+    -0.65,
+    0.03,
+    0.06,
+    0.32,
+    4.2,
+    {}
+   ],
+   [
+    "base/spR0",
+    "y",
+    -0.75,
+    0.03,
+    0.06,
+    0.32,
+    3.14,
+    {}
+   ],
+   [
+    "base/spR1",
+    "y",
+    -0.05,
+    0.03,
+    0.06,
+    0.32,
+    5.24,
+    {}
+   ],
+   [
+    "base/spR2",
+    "y",
+    0.65,
+    0.03,
+    0.06,
+    0.32,
+    7.34,
     {}
    ]
   ]

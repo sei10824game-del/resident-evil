@@ -20,7 +20,7 @@ public class DimitrescuModel extends MrXModel {
         com.reevil.anim.AnimClip c = com.reevil.client.mrx.SignatureClips.claws(id);
         return c != null ? c : super.clip(e, id);
     }
-    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 256, 272); }
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 256, 280); }
     /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
     public static MeshDefinition ownMesh() {
         MeshDefinition mesh = MrXModel.mesh();
@@ -256,6 +256,18 @@ public class DimitrescuModel extends MrXModel {
             .texOffs(36, 260).addBox(-0.4f, 0, -0.4f, 0.8f, 7, 0.8f)
             .texOffs(40, 260).addBox(0.5f, 0, -0.4f, 0.8f, 7, 0.8f),
             PartPose.offsetAndRotation(0f, 8.6f, 0f, 0f, 0f, 0f));
+        root.getChild("base").getChild("torso").getChild("armL").getChild("foreL").getChild("handL").addOrReplaceChild("talonsL", CubeListBuilder.create()
+            .texOffs(44, 260).addBox(-1.7f, 0, -0.5f, 0.55f, 10.82f, 1.0f)
+            .texOffs(48, 260).addBox(-0.75f, 0, -0.5f, 0.55f, 12.02f, 1.0f)
+            .texOffs(52, 260).addBox(0.19999999999999996f, 0, -0.5f, 0.55f, 11.78f, 1.0f)
+            .texOffs(56, 260).addBox(1.1499999999999997f, 0, -0.5f, 0.55f, 10.58f, 1.0f),
+            PartPose.offsetAndRotation(0f, 2.6f, 0f, -0.12f, 0f, 0f));
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").addOrReplaceChild("talonsR", CubeListBuilder.create()
+            .texOffs(60, 260).addBox(-1.7f, 0, -0.5f, 0.55f, 10.82f, 1.0f)
+            .texOffs(64, 260).addBox(-0.75f, 0, -0.5f, 0.55f, 12.02f, 1.0f)
+            .texOffs(68, 260).addBox(0.19999999999999996f, 0, -0.5f, 0.55f, 11.78f, 1.0f)
+            .texOffs(72, 260).addBox(1.1499999999999997f, 0, -0.5f, 0.55f, 10.58f, 1.0f),
+            PartPose.offsetAndRotation(0f, 2.6f, 0f, -0.12f, 0f, 0f));
         return mesh;
     }
 }

@@ -88,6 +88,8 @@ public class GanadoEntity extends BioMonster {
     }
 
     protected boolean canBurst() { return true; }
+    /** which Plaga comes out: 1 whips, 2 scythe blade, 3 walking spider. */
+    protected int burstForm() { return 1 + random.nextInt(3); }
     /** force the Plaga to erupt now (used by the aggressive J'avo). */
     protected void triggerBurst() { if (getForm() == 0 && getMoveId() != BURST && !level().isClientSide) { cancelMove(); startMove(M_BURST); } }
     public boolean hasHat() { return true; }
@@ -123,7 +125,7 @@ public class GanadoEntity extends BioMonster {
     protected void onMoveHit(AttackMove m, int hitIndex, LivingEntity target) {
         switch (m.id) {
             case BURST -> {
-                setForm(1 + random.nextInt(3));
+                setForm(burstForm());
                 bursting = false;
                 setHealth(Math.min(getMaxHealth() * 1.4f, getHealth() + 14f));
                 var hp = getAttribute(Attributes.MAX_HEALTH); if (hp != null) hp.setBaseValue(40.0);

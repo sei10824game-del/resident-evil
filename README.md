@@ -49,3 +49,4 @@ Spawn eggs for all (creative tab: Spawn Eggs). New creatures: `tools/addentity.p
 - Config `config/reevil-common.toml`: `factionHostility`, `smartRetarget`, `drops`, `damageScale`. Creatures drop vanilla loot by toughness (`CanonEvents`). Game tests tag mobs `reevil_iso` so neighbouring test cells do not fight.
 - Shape audit: `tools/variants_shape.py [ids]` runs after every other variant tool and owns the body of each creature it lists (own rig choice, silhouette, whole-body transformations via `morph()`); then run `canon_moves.py`. `GAIT` moves legs/wings of transformed bodies, `sizes.py` `MUT` sets their hitbox and scale.
 - Size audit: `SHOT="-Dshot.sizes=true" tools/shots.sh <dir> [ids] [mut]` prints for every creature the height as drawn, how far it sinks into the floor, its hitbox and its attacks.
+- Attack audit: `tools/anim_report.py` (usage in its header) plays every attack of every stage and lists those that hardly move or whose named limb stays still.

@@ -33,7 +33,7 @@ public class CerberusEntity extends BioMonster {
     public static final int LEAP = 1, SNAP = 2, CLAW = 3, SHAKE = 4, DIVE = 5, HOWL = 6, YELP = 7;
 
     // hitTicks are mirrored by the impact keys in CerberusModel (hitTick / duration).
-    static final AttackMove M_LEAP = new AttackMove(LEAP, "leap_bite", 30, new int[]{14, 20}, 2.5, 7.5, 18, 4).dmg(4f).kb(0.2).face(8).move();
+    static final AttackMove M_LEAP = new AttackMove(LEAP, "leap_bite", 30, new int[]{14, 20}, 1.5, 7.5, 18, 4).dmg(4f).kb(0.2).face(8).move();
     static final AttackMove M_SNAP = new AttackMove(SNAP, "snap_bite", 14, new int[]{7}, 0, 1.6, 8, 5).dmg(3f).kb(0.25).face(7).move();
     static final AttackMove M_CLAW = new AttackMove(CLAW, "rear_claw", 22, new int[]{12}, 0, 1.5, 14, 2).dmg(3.5f).kb(0.55).face(11);
     static final AttackMove M_SHAKE = new AttackMove(SHAKE, "shake_bite", 40, new int[]{10, 16, 22, 28}, 0, 1.2, 30, 2).dmg(1.5f).kb(0).face(40);

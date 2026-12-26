@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 public class MirandaModel extends NemesisModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "miranda"), "main");
     public MirandaModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 328); }
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 384); }
     /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
     public static MeshDefinition ownMesh() {
         MeshDefinition mesh = NemesisModel.mesh();
@@ -175,6 +175,60 @@ public class MirandaModel extends NemesisModel {
         root.getChild("base").getChild("torso").addOrReplaceChild("tentB", CubeListBuilder.create()
             .texOffs(34, 306).addBox(-1.5f, -1.5f, 0, 3, 3, 14),
             PartPose.offsetAndRotation(0, -8, 4, 0.5f, -0.6f, 0));
+        root.getChild("base").addOrReplaceChild("spL0", CubeListBuilder.create()
+            .texOffs(68, 306).addBox(-1.6f, 0, -1.6f, 3.2f, 21, 3.2f),
+            PartPose.offsetAndRotation(3.4f, -7f, 0f, 0f, 0.75f, -2.15f));
+        root.getChild("base").addOrReplaceChild("spR0", CubeListBuilder.create()
+            .texOffs(84, 306).addBox(-1.6f, 0, -1.6f, 3.2f, 21, 3.2f),
+            PartPose.offsetAndRotation(-3.4f, -7f, 0f, 0f, -0.75f, 2.15f));
+        root.getChild("base").getChild("spL0").addOrReplaceChild("sqL0", CubeListBuilder.create()
+            .texOffs(100, 306).addBox(-1.3f, 0, -1.3f, 2.6f, 23, 2.6f),
+            PartPose.offsetAndRotation(0f, 20.2f, 0f, 0f, 0f, 1.75f));
+        root.getChild("base").getChild("spR0").addOrReplaceChild("sqR0", CubeListBuilder.create()
+            .texOffs(112, 306).addBox(-1.3f, 0, -1.3f, 2.6f, 23, 2.6f),
+            PartPose.offsetAndRotation(0f, 20.2f, 0f, 0f, 0f, -1.75f));
+        root.getChild("base").getChild("spL0").getChild("sqL0").addOrReplaceChild("srL0", CubeListBuilder.create()
+            .texOffs(0, 332).addBox(-0.8f, 0, -0.8f, 1.6f, 12, 1.6f),
+            PartPose.offsetAndRotation(0f, 22.2f, 0f, 0f, 0f, 0.3f));
+        root.getChild("base").getChild("spR0").getChild("sqR0").addOrReplaceChild("srR0", CubeListBuilder.create()
+            .texOffs(8, 332).addBox(-0.8f, 0, -0.8f, 1.6f, 12, 1.6f),
+            PartPose.offsetAndRotation(0f, 22.2f, 0f, 0f, 0f, -0.3f));
+        root.getChild("base").addOrReplaceChild("spL1", CubeListBuilder.create()
+            .texOffs(16, 332).addBox(-1.6f, 0, -1.6f, 3.2f, 21, 3.2f),
+            PartPose.offsetAndRotation(3.4f, -7f, 2f, 0f, 0.05f, -2.15f));
+        root.getChild("base").addOrReplaceChild("spR1", CubeListBuilder.create()
+            .texOffs(32, 332).addBox(-1.6f, 0, -1.6f, 3.2f, 21, 3.2f),
+            PartPose.offsetAndRotation(-3.4f, -7f, 2f, 0f, -0.05f, 2.15f));
+        root.getChild("base").getChild("spL1").addOrReplaceChild("sqL1", CubeListBuilder.create()
+            .texOffs(48, 332).addBox(-1.3f, 0, -1.3f, 2.6f, 23, 2.6f),
+            PartPose.offsetAndRotation(0f, 20.2f, 0f, 0f, 0f, 1.75f));
+        root.getChild("base").getChild("spR1").addOrReplaceChild("sqR1", CubeListBuilder.create()
+            .texOffs(60, 332).addBox(-1.3f, 0, -1.3f, 2.6f, 23, 2.6f),
+            PartPose.offsetAndRotation(0f, 20.2f, 0f, 0f, 0f, -1.75f));
+        root.getChild("base").getChild("spL1").getChild("sqL1").addOrReplaceChild("srL1", CubeListBuilder.create()
+            .texOffs(72, 332).addBox(-0.8f, 0, -0.8f, 1.6f, 12, 1.6f),
+            PartPose.offsetAndRotation(0f, 22.2f, 0f, 0f, 0f, 0.3f));
+        root.getChild("base").getChild("spR1").getChild("sqR1").addOrReplaceChild("srR1", CubeListBuilder.create()
+            .texOffs(80, 332).addBox(-0.8f, 0, -0.8f, 1.6f, 12, 1.6f),
+            PartPose.offsetAndRotation(0f, 22.2f, 0f, 0f, 0f, -0.3f));
+        root.getChild("base").addOrReplaceChild("spL2", CubeListBuilder.create()
+            .texOffs(88, 332).addBox(-1.6f, 0, -1.6f, 3.2f, 21, 3.2f),
+            PartPose.offsetAndRotation(3.4f, -7f, 4f, 0f, -0.65f, -2.15f));
+        root.getChild("base").addOrReplaceChild("spR2", CubeListBuilder.create()
+            .texOffs(104, 332).addBox(-1.6f, 0, -1.6f, 3.2f, 21, 3.2f),
+            PartPose.offsetAndRotation(-3.4f, -7f, 4f, 0f, 0.65f, 2.15f));
+        root.getChild("base").getChild("spL2").addOrReplaceChild("sqL2", CubeListBuilder.create()
+            .texOffs(0, 358).addBox(-1.3f, 0, -1.3f, 2.6f, 23, 2.6f),
+            PartPose.offsetAndRotation(0f, 20.2f, 0f, 0f, 0f, 1.75f));
+        root.getChild("base").getChild("spR2").addOrReplaceChild("sqR2", CubeListBuilder.create()
+            .texOffs(12, 358).addBox(-1.3f, 0, -1.3f, 2.6f, 23, 2.6f),
+            PartPose.offsetAndRotation(0f, 20.2f, 0f, 0f, 0f, -1.75f));
+        root.getChild("base").getChild("spL2").getChild("sqL2").addOrReplaceChild("srL2", CubeListBuilder.create()
+            .texOffs(24, 358).addBox(-0.8f, 0, -0.8f, 1.6f, 12, 1.6f),
+            PartPose.offsetAndRotation(0f, 22.2f, 0f, 0f, 0f, 0.3f));
+        root.getChild("base").getChild("spR2").getChild("sqR2").addOrReplaceChild("srR2", CubeListBuilder.create()
+            .texOffs(32, 358).addBox(-0.8f, 0, -0.8f, 1.6f, 12, 1.6f),
+            PartPose.offsetAndRotation(0f, 22.2f, 0f, 0f, 0f, -0.3f));
         return mesh;
     }
 }

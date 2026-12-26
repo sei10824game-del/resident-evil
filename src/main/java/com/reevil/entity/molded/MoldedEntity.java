@@ -7,7 +7,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.Level;
 
-/** Molded (RE7): the black-goo humanoid. Ganado grabs and strikes, and its body erupts into tendril, blade-arm or many-legged forms once wounded. */
+/** Molded (RE7): the black-goo humanoid. claws, bites and drags itself at its victim; it carries no tools and hatches no Plaga. */
 public class MoldedEntity extends GanadoEntity {
     public MoldedEntity(EntityType<MoldedEntity> type, Level level) { super(unchecked(type), level); xpReward = 12; }
 
@@ -21,10 +21,5 @@ public class MoldedEntity extends GanadoEntity {
 
     @Override protected int defaultWeapon() { return W_NONE; }
     @Override public boolean hasHat() { return false; }
-    /** the mould is unstable: it can erupt into whip, blade-arm or spider forms soon after being hurt. */
-    @Override
-    public void aiStep() {
-        super.aiStep();
-        if (!level().isClientSide && isAlive() && getForm() == 0 && getHealth() < getMaxHealth() * 0.8f && random.nextInt(80) == 0) triggerBurst();
-    }
+    @Override protected boolean canBurst() { return false; }   // RE7: no Plaga in the mould
 }

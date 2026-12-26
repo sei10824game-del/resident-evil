@@ -132,6 +132,59 @@ public class ModelShot {
         System.out.printf("%nSIZE %s head=%.2f h=%.2f sunk=%.2f w=%.2f d=%.2f hit=%s moves%s%n", id, top, floor - lo[1], hi[1] - floor, hi[0] - lo[0], hi[2] - lo[2], cs == null ? "type" : cs[0] + "x" + cs[1], b);
     }
 
+    static Object mdl;
+    /**
+     * -Dshot.anim=true: plays every attack of every stage tick by tick and measures what the visible body does. Columns, all in body heights:
+     * bent = parts that turn in their own joint by more than 20 degrees or appear for the blow; far = furthest a part gets from where the idle animation has it at the same moment, all = mean over the whole body, hit = the same furthest part on the hit tick, fwd = how much further forward the body reaches, snap = biggest step in one tick.
+     */
+    static void anim(String id, Rig rig, com.reevil.client.BioModel model, com.reevil.entity.BioMonster e) throws Exception {
+        Field pf = Rig.class.getDeclaredField("parts"), rf = Rig.class.getDeclaredField("parent"), bf = Rig.class.getDeclaredField("boxes"); pf.setAccessible(true); rf.setAccessible(true); bf.setAccessible(true);
+        List<ModelPart> parts = (List<ModelPart>) pf.get(rig); List<Integer> parent = (List<Integer>) rf.get(rig); List<?> boxes = (List<?>) bf.get(rig);
+        Class<?> bc = Class.forName("com.reevil.client.organic.Rig$Box"); Field fb = bc.getDeclaredField("bone"), fc = bc.getDeclaredField("c"), fh = bc.getDeclaredField("h"); fb.setAccessible(true); fc.setAccessible(true); fh.setAccessible(true);
+        var ed = e.getEntityData(); net.minecraft.network.syncher.EntityDataAccessor<Integer>[] acc = new net.minecraft.network.syncher.EntityDataAccessor[3]; String[] fn = {"DATA_MOVE", "DATA_MOVE_TICK", "DATA_MOVE_DUR"};
+        for (int i = 0; i < 3; i++) { Field f = com.reevil.entity.BioMonster.class.getDeclaredField(fn[i]); f.setAccessible(true); acc[i] = (net.minecraft.network.syncher.EntityDataAccessor<Integer>) f.get(null); }
+        Method setup = null; for (Method sm : model.getClass().getMethods()) if (sm.getName().equals("setupAnim") && sm.getParameterCount() == 6 && sm.getParameterTypes()[0] == com.reevil.entity.BioMonster.class) setup = sm;
+        Set<String> seen = new HashSet<>(); StringBuilder out = new StringBuilder(); Path file = Paths.get(System.getProperty("shot.animout", "build/anim"), id + ".txt"); Files.createDirectories(file.getParent());
+        for (int form = 0; form < 4; form++) for (int mut = 0; mut < 4; mut++) {
+            try { e.setMut(mut); } catch (NullPointerException x) { } try { e.setForm(form); } catch (NullPointerException x) { }
+            List<com.reevil.entity.AttackMove> moves; try { moves = e.allMoves(); } catch (Throwable x) { System.out.println("ANIMERR " + id + " " + x); return; }
+            int age = 100; for (int i = 0; i < 3; i++) ed.set(acc[i], 0); e.tickCount = age; setup.invoke(model, e, 0f, 0f, (float) age, 0f, 0f);
+            boolean[] hid = new boolean[rig.n]; rig.hidden(hid); StringBuilder sig = new StringBuilder(Arrays.toString(hid));
+            List<com.reevil.entity.AttackMove> ok = new ArrayList<>(); for (var m : moves) { boolean c = true; try { if (m.id >= 40) c = com.reevil.entity.CanonMoves.can(e, m); } catch (Throwable x) { } if (c) { ok.add(m); sig.append(m.id).append(','); } }
+            if (!seen.add(sig.toString())) continue;
+            for (var m : ok) {
+                int n = boxes.size(), a0 = age; float[][] rest = null, prev = null; List<float[][]> idle = new ArrayList<>(), idleRot = new ArrayList<>(); float[] bent = new float[rig.n]; float far = 0, all = 0, hit = 0, snap = 0, fwd = 0, H = 1, z0 = 0; int peak = 0; String who = "";
+                int lead = 12;
+                for (int run = 0; run < 2; run++) { e.motion = null; age = a0;
+                for (int t = -lead; t <= m.duration + 10; t++) {
+                    boolean on = run == 1 && t >= 0 && t < m.duration; ed.set(acc[0], on ? m.id : 0); ed.set(acc[1], on ? t : 0); ed.set(acc[2], on ? m.duration : 0); e.tickCount = ++age;
+                    setup.invoke(model, e, 0f, 0f, (float) age, 0f, 0f); boolean[] h2 = new boolean[rig.n]; rig.hidden(h2);
+                    PoseStack[] at = new PoseStack[rig.n]; float[][] p = new float[n][]; float front = 1e9f, lo = 1e9f, hi = -1e9f;
+                    for (int i = 0; i < n; i++) {
+                        int b = fb.getInt(boxes.get(i)); if (h2[b] || hid[b]) continue;
+                        if (at[b] == null) { List<Integer> chain = new ArrayList<>(); for (int k = b; k >= 0; k = parent.get(k)) chain.add(0, k); PoseStack ps = new PoseStack(); for (int k : chain) parts.get(k).translateAndRotate(ps); at[b] = ps; }
+                        float[] c = (float[]) fc.get(boxes.get(i)), h = (float[]) fh.get(boxes.get(i)); if (h[0] * h[1] * h[2] < 0.05f) continue;
+                        var v = new org.joml.Vector4f(c[0] / 16, c[1] / 16, c[2] / 16, 1).mul(at[b].last().pose()); p[i] = new float[]{v.x, v.y, v.z}; front = Math.min(front, v.z); lo = Math.min(lo, v.y); hi = Math.max(hi, v.y);
+                    }
+                    float[][] ro = new float[rig.n][]; for (int k = 0; k < rig.n; k++) { ModelPart q = parts.get(k); ro[k] = new float[]{q.xRot, q.yRot, q.zRot}; }
+                    if (run == 0) { idle.add(p); idleRot.add(ro); continue; }
+                    if (t >= 0) for (int k = 0; k < rig.n; k++) if (!h2[k]) bent[k] = Math.max(bent[k], hid[k] ? 1f : dist(ro[k], idleRot.get(t + lead)[k]));
+                    rest = idle.get(t + lead);
+                    if (t == -1) { z0 = front; H = Math.max(0.2f, hi - lo); }
+                    if (t >= 0) {
+                        float mx = 0, sum = 0; int cnt = 0, w = -1; for (int i = 0; i < n; i++) if (p[i] != null && rest[i] != null) { float d = dist(p[i], rest[i]); sum += d; cnt++; if (d > mx) { mx = d; w = i; } if (prev[i] != null) snap = Math.max(snap, dist(p[i], prev[i])); }
+                        if (mx > far) { far = mx; peak = t; who = pathsOf(rig).get(fb.getInt(boxes.get(w))); } all = Math.max(all, sum / Math.max(1, cnt)); for (int q : m.hitTicks) if (Math.abs(q - t) <= 1) hit = Math.max(hit, mx); fwd = Math.max(fwd, z0 - front);
+                    }
+                    prev = p;
+                } }
+                out.append(String.format("ANIM %s m%d f%d %d %s dur=%d hits=%s range=%.1f-%.1f dmg=%.1f far=%.2f all=%.2f hit=%.2f fwd=%.2f snap=%.2f peak=%d by=%s bent=%s%n", id, mut, form, m.id, m.name, m.duration, Arrays.toString(m.hitTicks).replace(" ", ""), m.minRange, m.maxRange, m.damage, far / H, all / H, hit / H, fwd / H, snap / H, peak, who, java.util.stream.IntStream.range(0, rig.n).filter(k -> bent[k] > 0.35f).mapToObj(k -> pathsOf(rig).get(k)).map(x -> x.substring(x.lastIndexOf('/') + 1)).collect(java.util.stream.Collectors.joining(","))));
+            }
+        }
+        Files.writeString(file, out);
+    }
+    static List<String> pathsOf(Rig r) { try { Field f = Rig.class.getDeclaredField("paths"); f.setAccessible(true); return (List<String>) f.get(r); } catch (ReflectiveOperationException x) { throw new RuntimeException(x); } }
+    static float dist(float[] a, float[] b) { float x = a[0] - b[0], y = a[1] - b[1], z = a[2] - b[2]; return (float) Math.sqrt(x * x + y * y + z * z); }
+
     static Map<String, Integer> vars;
     static sun.misc.Unsafe unsafe;
     static int bad, pct;
@@ -186,6 +239,7 @@ public class ModelShot {
                     Field tf = net.minecraft.world.entity.Entity.class.getDeclaredField("type"); tf.setAccessible(true); tf.set(e, typeFor(id));
                     Field df = net.minecraft.world.entity.Entity.class.getDeclaredField("entityData"); df.setAccessible(true);
                     Field pf = net.minecraft.world.entity.Entity.class.getDeclaredField("position"); pf.setAccessible(true); pf.set(e, net.minecraft.world.phys.Vec3.ZERO);
+                    if (id.equals("neptune") || id.equals("del_lago")) { Field wt = net.minecraft.world.entity.Entity.class.getDeclaredField("wasTouchingWater"); wt.setAccessible(true); wt.set(e, true); }   // asks the level otherwise
                     df.set(e, new net.minecraft.network.syncher.SynchedEntityData((net.minecraft.world.entity.Entity) e));
                     Method dm = null;
                     for (Class<?> k = ec; dm == null; k = k.getSuperclass()) try { dm = k.getDeclaredMethod("defineSynchedData"); } catch (NoSuchMethodException x) { }
@@ -194,10 +248,10 @@ public class ModelShot {
                     try { ((com.reevil.entity.BioMonster) e).setForm(vars.get("form")); } catch (NullPointerException poseless) { }
                     if (e instanceof com.reevil.entity.tyrant.TyrantEntity t) t.getEntityData().set(com.reevil.entity.tyrant.TyrantEntity.DATA_DORMANT, false);
                     if (vars.get("move") > 0) {   // attack pose: move id at pct% of its clip
-                        var ed = ((net.minecraft.world.entity.Entity) e).getEntityData(); int[] val = {vars.get("move"), pct, 100}; String[] fn = {"DATA_MOVE", "DATA_MOVE_TICK", "DATA_MOVE_DUR"};
+                        var ed = ((net.minecraft.world.entity.Entity) e).getEntityData(); int dur = ((com.reevil.entity.BioMonster) e).allMoves().stream().filter(mv -> mv.id == vars.get("move")).mapToInt(mv -> mv.duration).findFirst().orElse(100); int[] val = {vars.get("move"), pct * dur / 100, dur}; String[] fn = {"DATA_MOVE", "DATA_MOVE_TICK", "DATA_MOVE_DUR"};
                         for (int i = 0; i < 3; i++) { Field f = com.reevil.entity.BioMonster.class.getDeclaredField(fn[i]); f.setAccessible(true); ed.set((net.minecraft.network.syncher.EntityDataAccessor<Integer>) f.get(null), val[i]); }
                     }
-                    Object model = Class.forName(cls).getConstructor(ModelPart.class).newInstance(root);
+                    Object model = mdl = Class.forName(cls).getConstructor(ModelPart.class).newInstance(root);
                     for (Method sm : model.getClass().getMethods()) if (sm.getName().equals("setupAnim") && sm.getParameterCount() == 6 && sm.getParameterTypes()[0] == com.reevil.entity.BioMonster.class) { sm.invoke(model, e, 0f, 0f, 0f, 0f, 0f); break; }
                 } catch (Throwable x) { System.out.println("bind pose only: " + id + " " + (x.getCause() != null ? x.getCause() : x)); }
                 Path t = texDir.resolve(m.group(2) + ".png");
@@ -207,6 +261,7 @@ public class ModelShot {
                 if (Boolean.getBoolean("shot.heads")) { System.out.println("HEAD " + id + " " + t.getFileName() + " " + rig.headRect(tw, th)); continue; }
                 Q q = new Q();
                 long t0 = System.nanoTime();
+                if (Boolean.getBoolean("shot.anim")) { rig.dropInvisible(px, tw, th); anim(id, rig, (com.reevil.client.BioModel) mdl, (com.reevil.entity.BioMonster) ent); continue; }
                 if (Boolean.getBoolean("shot.sizes")) { sizes(id, src, renderers.get(reg.group(2)), rig, px, tw, th, (com.reevil.entity.BioMonster) ent); continue; }
                 if (CUBES || tex == null) root.render(new PoseStack(), q, 0, 0);
                 else {

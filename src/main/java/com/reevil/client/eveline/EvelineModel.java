@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 public class EvelineModel extends NemesisModel {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(new ResourceLocation(ReEvilMod.MODID, "eveline"), "main");
     public EvelineModel(ModelPart root) { super(root); }
-    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 128); }
+    public static LayerDefinition createBodyLayer() { return LayerDefinition.create(ownMesh(), 128, 144); }
     /** this model's full mesh; variants that set truepar build on it (the inherited static mesh() is the base rig's). */
     public static MeshDefinition ownMesh() {
         MeshDefinition mesh = NemesisModel.mesh();
@@ -86,6 +86,21 @@ public class EvelineModel extends NemesisModel {
             .texOffs(96, 105).addBox(-4.1f, -6.4f, -3.6f, 1.5f, 13, 4)
             .texOffs(108, 105).addBox(2.6f, -6.4f, -3.6f, 1.5f, 13, 4),
             PartPose.ZERO);
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").addOrReplaceChild("whip0", CubeListBuilder.create()
+            .texOffs(0, 126).addBox(-1.3f, 0, -1.3f, 2.6f, 8.5f, 2.6f),
+            PartPose.offsetAndRotation(0f, 2f, 0f, 0.1f, 0f, 0f));
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").getChild("whip0").addOrReplaceChild("whip1", CubeListBuilder.create()
+            .texOffs(12, 126).addBox(-1.09f, 0, -1.09f, 2.18f, 8.5f, 2.18f),
+            PartPose.offsetAndRotation(0f, 7.8f, 0f, 0.1f, 0f, 0f));
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").getChild("whip0").getChild("whip1").addOrReplaceChild("whip2", CubeListBuilder.create()
+            .texOffs(24, 126).addBox(-0.8800000000000001f, 0, -0.8800000000000001f, 1.7600000000000002f, 8.5f, 1.7600000000000002f),
+            PartPose.offsetAndRotation(0f, 7.8f, 0f, 0.1f, 0f, 0f));
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").getChild("whip0").getChild("whip1").getChild("whip2").addOrReplaceChild("whip3", CubeListBuilder.create()
+            .texOffs(32, 126).addBox(-0.67f, 0, -0.67f, 1.34f, 8.5f, 1.34f),
+            PartPose.offsetAndRotation(0f, 7.8f, 0f, 0.1f, 0f, 0f));
+        root.getChild("base").getChild("torso").getChild("armR").getChild("foreR").getChild("handR").getChild("whip0").getChild("whip1").getChild("whip2").getChild("whip3").addOrReplaceChild("whip4", CubeListBuilder.create()
+            .texOffs(40, 126).addBox(-0.4600000000000001f, 0, -0.4600000000000001f, 0.9200000000000002f, 8.5f, 0.9200000000000002f),
+            PartPose.offsetAndRotation(0f, 7.8f, 0f, 0.1f, 0f, 0f));
         return mesh;
     }
 }

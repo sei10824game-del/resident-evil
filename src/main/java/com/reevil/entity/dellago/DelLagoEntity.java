@@ -23,4 +23,9 @@ public class DelLagoEntity extends NeptuneEntity {
             .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
             .add(Attributes.ARMOR, 6.0);
     }
+
+    /** swimmers and boats get everything; someone on the shore only the thrashing body. */
+    @Override public boolean canStartMove(com.reevil.entity.AttackMove m) {
+        return super.canStartMove(m) || m.name.equals("debris_thrash") && getForm() != 1 && isInWater() && getTarget() != null;
+    }
 }

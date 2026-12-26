@@ -34,7 +34,7 @@ public class CrimsonHeadEntity extends BioMonster {
     private static final List<AttackMove> MOVES = List.of(
         new AttackMove(SLASH2, "claw_combo_2", 26, new int[]{9, 17}, 0, 1.8, 10, 5).dmg(5f).kb(0.3).face(17),
         new AttackMove(SLASH3, "claw_combo_3", 38, new int[]{9, 18, 28}, 0, 1.8, 16, 4).dmg(4.5f).kb(0.25).face(28),
-        new AttackMove(LEAP, "leap_tackle_bite", 48, new int[]{18, 28, 37}, 2.8, 7.5, 40, 3).dmg(5f).kb(0).face(10).move(),
+        new AttackMove(LEAP, "leap_tackle_bite", 48, new int[]{18, 28, 37}, 1.8, 7.5, 40, 3).dmg(5f).kb(0).face(10).move(),
         new AttackMove(LUNGE_GRAB, "lunge_grab_bite", 40, new int[]{8, 19, 29}, 0, 2.6, 24, 3).dmg(4f).kb(0.8).face(32),
         new AttackMove(SCREAM, "scream", 30, new int[]{10}, 2.5, 24, 8, 60).face(30)
     );

@@ -20,5 +20,7 @@ public class JavoEntity extends GanadoEntity {
     }
 
     /** J'avo mutate by themselves (CanonMoves.multiMutate): arm / leg / head / torso slots, see CANON_NOTES.md */
+    @Override protected boolean canBurst() { return false; }   // C-virus, not a Plaga
+    @Override protected int defaultWeapon() { return W_NONE; }   // submachine gun or machete are parts of its own model
     @Override public boolean hasHat() { return false; }
 }

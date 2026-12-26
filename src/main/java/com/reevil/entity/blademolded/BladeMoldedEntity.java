@@ -20,10 +20,9 @@ public class BladeMoldedEntity extends GanadoEntity {
             .add(Attributes.MAX_HEALTH, 42.0).add(Attributes.MOVEMENT_SPEED, 0.240).add(Attributes.ATTACK_DAMAGE, 5.2).add(Attributes.FOLLOW_RANGE, 26);
     }
 
-    { setForm(2); }
     @Override protected boolean canBurst() { return false; }
 
     @Override protected int defaultWeapon() { return W_NONE; }
     @Override public boolean hasHat() { return false; }
-    @Override public String getTextureSuffix() { return getForm() == 0 ? "" : "_plaga"; }
+    @Override public String getTextureSuffix() { return ""; }
 }

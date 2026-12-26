@@ -31,7 +31,7 @@ MANUAL = {'del_lago': (6.0, 5.0, 5.5 / 2.6, 5.5 / 2.6), 'neptune': (1.8, 1.5, 1.
   'drain_deimos': (1.1, 1.3, 1.0, 1.0), 'brain_sucker': (1.1, 1.3, 1.0, 1.0), 'novistador': (0.8, 1.8, 1.0, 1.0), 'hunter_gamma': (1.1, 1.4, 1.04, 1.04), 'quick_molded': (0.9, 1.2, 0.6, 0.6), 'garrador': (0.9, 2.2, 0.68, 0.68), 'crow': (0.4, 0.45, 0.65, 0.65),
   'plant42': (3.0, 6.0, 1.0, 1.0), 'ivy': (1.6, 2.0, 0.86, 0.86), 'salazar': (4.4, 9.0, 1.6, 1.6), 're4r_salazar': (4.4, 6.4, 1.5, 1.5), 'insect_nest': (1.4, 1.85, 1.0, 1.0), 'licker': (0.9, 1.15, 0.6, 0.6), 're2r_licker': (1.0, 1.3, 0.52, 0.52)}
 # bodies of later stages: 'creature:m1' = mutation 1, 'creature:f2' = form 2 -> (hitW, hitH, render scale on top of the first body's scale)
-MUT = {'dimitrescu:m1': (4.2, 5.8, 1.6), 'heisenberg:m1': (4.6, 8.6, 3.4), 'moreau:m1': (5.6, 6.0, 2.8), 'saddler:m1': (3.0, 5.6, 2.4),
+MUT = {'jack_baker:m2': (3.6, 5.0, 1.9), 'dimitrescu:m1': (4.2, 5.8, 1.6), 'heisenberg:m1': (4.6, 8.6, 3.4), 'moreau:m1': (5.6, 6.0, 2.8), 'saddler:m1': (3.0, 5.6, 2.4),
   'simmons:f1': (2.2, 3.4, 1.6), 'simmons:f2': (3.8, 6.0, 3.1), 'simmons:f3': (4.2, 4.6, 3.0), 'nemesis:f2': (3.0, 3.6, 1.25), 're2r_nemesis:f2': (2.8, 3.4, 1.35), 're3r_nemesis:f1': (2.4, 3.4, 1.15), 're3r_nemesis:f2': (5.0, 8.2, 1.9)}
 
 # how much of the standing height is left in the stance: 1 = upright
